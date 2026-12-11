@@ -1,4 +1,4 @@
-# SmartNote 同行分享包 · 阅读指南
+# SmartNote 应用指南
 
 > 仓库首页与 GitHub Pages 说明见根目录 **[README.md](README.md)**。
 
