@@ -98,9 +98,10 @@ python3 -B build_preview.py --out ../../01_一眼看懂_离线演示与汇报/�
 | 范围 | 许可 |
 |------|------|
 | `03_技能规范与复现源码/` 内代码、脚本、HTML/CSS/JS 模板 | **MIT** |
-| 说明文档、KP/组块/例题卡、题图及演示中的教学内容 | **CC BY-NC-SA 4.0** |
+| 作者原创说明文档与阅读指南、KP 图谱/结构卡片、组块词表、原创 `pick / link / family / transfer` 策略与迁移卡、自绘 SVG 与分步解析 | **CC BY-NC-SA 4.0** |
+| **第三方引用素材**：走查 JSON 与 Markdown 中引用的习题题干摘录（含 Q20、Q11 案例），以及 `flashcard_builder/assets/m-q*.jpg` 共 10 张题图（及 HTML 内嵌副本） | **不归本仓库许可**；著作权属原权利人；仅限非商业研究/教学引用；异议请提 Issue 或联系维护者，将及时删除或替换 |
 
-详见 [LICENSE](LICENSE)。版权持有者：**netrobin**（2026）。
+详见 [LICENSE](LICENSE)（含「第三方引用素材说明」）。版权持有者：**netrobin**（2026）。
 
 ---
 

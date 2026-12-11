@@ -42,16 +42,28 @@ SOFTWARE.
 
 ## 二、Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International — 教学内容与样本数据
 
-适用于除上一节 MIT 范围外的分享包内容，包括但不限于：
+适用于除上一节 MIT 范围外的、由版权人原创的教学方法与文档内容，包括但不限于：
 
-- 全部说明文档（`README.md`、`README_同行阅读指南.md`、`演示使用说明.md` 及 `01_`、`02_` 目录下的 Markdown）
-- 教材知识点抽象、走查案例、审校摘要、技能规范正文（如 `smartnote_v9_SKILL.md`、`strategy_hook_spec.md`）
-- 组块词表、KP 卡片、演示例题卡 JSON（`block词表_v1.tsv`、`cards/`、`02_原理与案例_全链路走查/*.json`）
-- 题图等资源（`assets/`、`flashcard_builder/assets/`）
-- 由构建脚本生成的单文件演示 HTML 中所嵌入的题面、解析与教学内容（与上列 JSON/文档同源的部分）
+- 全部说明文档与阅读指南（`README.md`、`README_同行阅读指南.md`、`演示使用说明.md` 及 `01_`、`02_` 目录下的 Markdown）
+- 原创知识点（KP）结构卡片、策略组块词表与全链路走查分析（如 `block词表_v1.tsv`、`cards/`、走查 Markdown、`smartnote_v9_SKILL.md`、`strategy_hook_spec.md` 等）
+- 原创编写的 `pick / link / family / transfer` 策略与迁移训练卡、自绘 SVG 图示与分步解析文本（不含下文「第三方引用素材」所列题面摘录与题图）
+- 由构建脚本生成的单文件演示 HTML 中所嵌入的、与上列原创内容同源的教学框架与作者撰写解析（不含第三方题图）
 
 你可在 **署名、非商业、相同方式共享** 的前提下使用、改编与再分发。完整法律文本见：
 
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 建议署名格式：`SmartNote 同行分享包 © 2026 netrobin，CC BY-NC-SA 4.0`
+
+---
+
+## 三、第三方引用素材说明（Third-Party Materials）
+
+为 **非商业教育研究与方法论演示** 之目的，本仓库在走查案例与离线演示中 **引用** 了少量第三方教学/考试素材，其著作权 **不属于** 本仓库版权人，也 **不在** 上文 MIT 或 CC BY-NC-SA 4.0 许可的授予范围内：
+
+1. **题目题干摘录**：出现在 `02_原理与案例_全链路走查/` 中的 `01_solve.json`、`02_strategy.json`，以及 Q20、Q11 精算走查 Markdown 内引用的原始习题表述（仅供溯源与教学研究引用）。
+2. **题图几何示意图**：`03_技能规范与复现源码/flashcard_builder/assets/` 下的 10 张裁剪题图（`m-q3-fig1.jpg`、`m-q7-fig1.jpg`、`m-q8-fig1.jpg`、`m-q10-fig1.jpg`、`m-q11-fig1.jpg`、`m-q12-fig1.jpg`、`m-q18-fig1.jpg`、`m-q20-fig1.jpg`、`m-q21-fig1.jpg`、`m-q21-fig2.jpg`），及其在构建生成的 HTML 中的内嵌副本。
+
+上述第三方题干与题图的著作权仍归 **原作者或权利人** 所有。本仓库仅以研究、教学演示方式有限引用，不构成对这些材料的权利转让或再许可。
+
+若任何权利人认为某一引用题干或题图不应包含在本仓库中，请通过 **GitHub Issue** 联系仓库维护者，或直接与版权持有者 netrobin 取得联系；我们将在合理时间内 **删除或替换** 为原创合成示例。感谢理解与配合。
