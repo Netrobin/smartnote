@@ -41,7 +41,7 @@ The three-pillar loop is mathematically sound, block-aligned, and the offline de
 - Flashcard demo: **0** unknown blocks across 35 cards.
 - `02_smartnote_v9/worked_cards_q20_q11.json`: **0** unknown blocks across 4 cards.
 
-**Preview UI (`preview_template.html` / `错题卡_空间向量公开演示版.html`)**
+**Preview UI (`preview_template.html` / `错题卡_空间向量演示版.html`)**
 
 - **KP + relation badges:** `kprow()` renders mode pill, `kp.primary` (`section` + title), `related` edges (`前置/对比/包含`), and `c.block` tags (`preview_template.html` ~L381–394).
 - **Block filtering:** `#blockflt` select + `FLT` filter in card visibility (~L567–598, ~L808–811).
@@ -80,7 +80,7 @@ Blocks and numeric answers for Q20/Q11 align between pillars; **kp encoding is n
 
 **Mandatory privacy patterns**（见 `README_同行阅读指南.md` 清单）: **0 matches** in shipped share-folder copies (2026-12-10 re-scan).
 
-**Offline HTML (`错题卡_空间向量公开演示版.html`)**
+**Offline HTML (`错题卡_空间向量演示版.html`)**
 
 - `<script src=` / `<link href=` external URLs: **none**
 - Only `http://` occurrence: SVG namespace inside **inline** `data:image/svg+xml` dropdown chevron (not a network fetch).
@@ -142,7 +142,7 @@ No **FAIL**-severity defects identified.
 ```bash
 # Rebuild demo HTML (inside this share folder)
 cd SmartNote_同行分享包/03_技能源码/flashcard_builder
-python3 build_preview.py --out ../../01_功能演示/错题卡_空间向量公开演示版.html
+python3 build_preview.py --out ../../01_功能演示/错题卡_空间向量演示版.html
 ```
 
 Independent math checks were run via Python 3 + NumPy in the audit session (results in table §2).

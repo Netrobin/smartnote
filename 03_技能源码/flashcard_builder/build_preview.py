@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把第一章卡片内联成单文件公开演示页。
+"""把第一章卡片内联成单文件演示页。
 
 用法（在本目录）：
     python3 build_preview.py
@@ -20,7 +20,7 @@ CARDS_DIR = os.path.join(HERE, "cards")
 ASSETS_DIR = os.path.join(HERE, "assets")
 TEMPLATE = os.path.join(HERE, "preview_template.html")
 VOCAB = os.path.join(HERE, "block词表_v1.tsv")
-DEFAULT_OUT = os.path.join(HERE, "错题卡_空间向量公开演示版.html")
+DEFAULT_OUT = os.path.join(HERE, "错题卡_空间向量演示版.html")
 
 MODES = ("solve", "link", "pick", "family", "transfer")
 EDGE_TYPES = ("前置", "对比", "包含")

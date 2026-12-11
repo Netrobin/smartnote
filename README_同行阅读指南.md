@@ -8,7 +8,7 @@ SmartNote 把「错题」当作知识建构的入口，而不是题库标签：
 
 1. **教材知识点（KP, Knowledge Point）与关联**：先把题挂到教科书节段（主 KP + 前置/对比/包含边），术语以教材 `clean.md` 原文为准。
 2. **策略组块抽取**：在 KP 锚定之后，从解题动作里抽取可对齐 `block词表_v1.tsv` 的组块（Strategy Hook），再生成 link/pick/family/transfer 卡。
-3. **五态错题卡闭环**：`solve → link → pick → family → transfer` 五种问法在同一张知识骨架上训练；公开演示用单文件 HTML 离线浏览。
+3. **五态错题卡闭环**：`solve → link → pick → family → transfer` 五种问法在同一张知识骨架上训练；演示用单文件 HTML 离线浏览。
 
 链路：**错题证据 → 教材节点 → 策略组块 → 五态卡片 → 可复现构建脚本**。
 
@@ -18,7 +18,7 @@ SmartNote 把「错题」当作知识建构的入口，而不是题库标签：
 
 | 你想… | 先打开 | 再用 |
 |--------|--------|------|
-| **3 分钟建立直觉** | 根目录 `index.html` 或 `01_功能演示/错题卡_空间向量公开演示版.html`（浏览器双击） | 同目录 `演示使用说明.md` |
+| **3 分钟建立直觉** | 根目录 `index.html` 或 `01_功能演示/错题卡_空间向量演示版.html`（浏览器双击） | 同目录 `演示使用说明.md` |
 | **15 分钟走完数学全链路** | `02_原理说明/02_全链路走查案例_Q20与Q11精算.md` | `01_教材知识点图谱_空间向量.md` + `02_Q20与Q11精算卡片_worked_cards.json` |
 | **看跨学科策略路径** | `02_原理说明/03_跨学科对照_化学18题策略路径案例分析.md` | 同目录案例内引用的组块与策略对照 |
 | **技术人员复现 HTML** | `03_技能源码/flashcard_builder/` | 下文「本地重编译」 |
@@ -35,7 +35,7 @@ SmartNote_同行分享包/
 ├── LICENSE
 ├── index.html                              # 与 01 目录演示 HTML 同源（Pages 入口）
 ├── 01_功能演示/
-│   ├── 错题卡_空间向量公开演示版.html   # 35 张卡，五态齐全，~0.53 MB 单文件离线
+│   ├── 错题卡_空间向量演示版.html   # 35 张卡，五态齐全，~0.53 MB 单文件离线
 │   └── 演示使用说明.md
 ├── 02_原理说明/
 │   ├── 01_教材知识点图谱_空间向量.md
@@ -74,7 +74,7 @@ SmartNote_同行分享包/
 
 | 对象 | 数量 |
 |------|------|
-| 公开演示 FlashCard | **35**（solve 23 / link 2 / pick 3 / family 4 / transfer 3） |
+| 演示 FlashCard | **35**（solve 23 / link 2 / pick 3 / family 4 / transfer 3） |
 | 第一章教材 KP 卡片 | **16** |
 | Q20+Q11 精算 worked 卡 | **4** |
 | 策略组块（词表） | **24**（全词表 70 条跨科条目） |
@@ -91,7 +91,7 @@ SmartNote_同行分享包/
 
 ```bash
 cd SmartNote_同行分享包/03_技能源码/flashcard_builder
-python3 -B build_preview.py --out ../../01_功能演示/错题卡_空间向量公开演示版.html
+python3 -B build_preview.py --out ../../01_功能演示/错题卡_空间向量演示版.html
 ```
 
 需要本机已安装 **Python 3** 与 **Node.js**（`build_preview.py` 会用 `node --check` 校验内联脚本）。
