@@ -141,8 +141,8 @@ No **FAIL**-severity defects identified.
 
 ```bash
 # Rebuild demo HTML (inside this share folder)
-cd SmartNote_同行分享包/03_技能规范与复现源码/flashcard_builder
-python3 build_preview.py --out ../../01_一眼看懂_离线演示与汇报/错题卡_空间向量公开演示版.html
+cd SmartNote_同行分享包/03_技能源码/flashcard_builder
+python3 build_preview.py --out ../../01_功能演示/错题卡_空间向量公开演示版.html
 ```
 
 Independent math checks were run via Python 3 + NumPy in the audit session (results in table §2).

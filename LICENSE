@@ -8,7 +8,7 @@ Copyright (c) 2026 netrobin
 
 ## 一、MIT License — 代码与可复现构建产物
 
-适用于 `03_技能规范与复现源码/` 目录下的全部内容，包括但不限于：
+适用于 `03_技能源码/` 目录下的全部内容，包括但不限于：
 
 - Python 脚本（如 `build_textbook_index.py`、`flashcard_builder/build_preview.py`）
 - HTML/CSS/JS 模板与包装代码（如 `preview_template.html`、根目录 `index.html` 中与构建/演示框架相关的部分）
@@ -61,8 +61,8 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 为 **非商业教育研究与方法论演示** 之目的，本仓库在走查案例与离线演示中 **引用** 了少量第三方教学/考试素材，其著作权 **不属于** 本仓库版权人，也 **不在** 上文 MIT 或 CC BY-NC-SA 4.0 许可的授予范围内：
 
-1. **题目题干摘录**：出现在 `02_原理与案例_全链路走查/` 中的 `01_solve.json`、`02_strategy.json`，以及 Q20、Q11 精算走查 Markdown 内引用的原始习题表述（仅供溯源与教学研究引用）。
-2. **题图几何示意图**：`03_技能规范与复现源码/flashcard_builder/assets/` 下的 10 张裁剪题图（`m-q3-fig1.jpg`、`m-q7-fig1.jpg`、`m-q8-fig1.jpg`、`m-q10-fig1.jpg`、`m-q11-fig1.jpg`、`m-q12-fig1.jpg`、`m-q18-fig1.jpg`、`m-q20-fig1.jpg`、`m-q21-fig1.jpg`、`m-q21-fig2.jpg`），及其在构建生成的 HTML 中的内嵌副本。
+1. **题目题干摘录**：出现在 `02_原理说明/` 中的 `01_solve.json`、`02_strategy.json`，以及 Q20、Q11 精算走查 Markdown 内引用的原始习题表述（仅供溯源与教学研究引用）。
+2. **题图几何示意图**：`03_技能源码/flashcard_builder/assets/` 下的 10 张裁剪题图（`m-q3-fig1.jpg`、`m-q7-fig1.jpg`、`m-q8-fig1.jpg`、`m-q10-fig1.jpg`、`m-q11-fig1.jpg`、`m-q12-fig1.jpg`、`m-q18-fig1.jpg`、`m-q20-fig1.jpg`、`m-q21-fig1.jpg`、`m-q21-fig2.jpg`），及其在构建生成的 HTML 中的内嵌副本。
 
 上述第三方题干与题图的著作权仍归 **原作者或权利人** 所有。本仓库仅以研究、教学演示方式有限引用，不构成对这些材料的权利转让或再许可。
 

@@ -190,7 +190,7 @@ Step 5  错题卡导出与质量门禁
 | 场景 | 字段 | 形态 | 说明 |
 |---|---|---|---|
 | **v9 精讲/流水线导出**（如 `worked_cards.json`） | `kp` / `kp_ids` | `string[]` | 教材 KP 稳定 ID（如 `M-X1-1.2.4-K01`、`M-B4-11.3.3`），与 `math_ch1_kp_cards.json` 及 `textbook_index.json` 节段 ID 对齐 |
-| **公开演示构建器**（`03_技能规范与复现源码/flashcard_builder/`） | `kp` | `{ primary: {section, title}, related: [{type, section, title}] }` | 小节号用 `1.1.1–1.2.5` 字符串；`related.type` 仅 `前置` / `对比` / `包含` |
+| **公开演示构建器**（`03_技能源码/flashcard_builder/`） | `kp` | `{ primary: {section, title}, related: [{type, section, title}] }` | 小节号用 `1.1.1–1.2.5` 字符串；`related.type` 仅 `前置` / `对比` / `包含` |
 
 **转换约定**：以 `kp_id` 为联结键；演示卡的人读标题来自教材卡片库，不必在流水线 JSON 重复展开。本分享包中 `02_Q20与Q11精算卡片_worked_cards.json` 额外附带 `kp_detail`，便于同行对照两种写法。
 
