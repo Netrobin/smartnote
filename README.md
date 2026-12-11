@@ -1,4 +1,4 @@
-# SmartNote · 数学第一章闭环演示（同行分享包）
+# SmartNote · 数学演示包
 
 [![License: MIT + CC BY-NC-SA 4.0](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
