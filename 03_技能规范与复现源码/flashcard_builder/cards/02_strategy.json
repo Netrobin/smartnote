@@ -1,0 +1,682 @@
+{
+  "subject": "数学",
+  "batch": "第一章 · 策略卡",
+  "note": "link 提炼共同结构，pick 判断该用哪一条，family 把同一族动作并置。",
+  "cards": [
+    {
+      "id": "数学 P1 · 空间角三选一（判别题）",
+      "title": "P1 · 空间角三选一（判别题）",
+      "block": [
+        "向量法求异面直线角（用 cos）",
+        "向量法求线面角（用 sin）",
+        "向量法求二面角（判锐钝）"
+      ],
+      "mode": "pick",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">情境</span><span class=\"smeta\">正方体 · 三个角</span></div><div class=\"stxt\">正方体 ABCD-A₁B₁C₁D₁ 中，三条参考线如图。<div style='margin:12px 0 0;text-align:center'><svg viewBox='0 0 300 245' style='width:100%;max-width:300px;height:auto;display:block;margin:0 auto'><g fill='none' stroke='#C9C7BE' stroke-width='1.2' stroke-linejoin='round'><path d='M40 200 L200 200 L255 160 L95 160 Z'/><path d='M40 60 L200 60 L255 20 L95 20 Z'/><path d='M40 200 L40 60 M200 200 L200 60 M255 160 L255 20 M95 160 L95 60'/></g><polygon points='40,200 200,60 255,160' fill='#185FA5' fill-opacity='0.10' stroke='#185FA5' stroke-opacity='0.45' stroke-width='1.1' stroke-dasharray='4 3'/><path d='M40 60 L200 200' stroke='#185FA5' stroke-width='2.4' stroke-linecap='round'/><path d='M255 160 L255 20' stroke='#C77B1E' stroke-width='2.4' stroke-linecap='round'/><circle cx='40' cy='60' r='2.6' fill='#185FA5'/><circle cx='200' cy='200' r='2.6' fill='#185FA5'/><circle cx='255' cy='160' r='2.6' fill='#C77B1E'/><circle cx='255' cy='20' r='2.6' fill='#C77B1E'/><g font-size='13' fill='#3A3A34' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif'><text x='29' y='217'>A</text><text x='211' y='217'>B</text><text x='268' y='167'>C</text><text x='82' y='167'>D</text><text x='26' y='57'>A₁</text><text x='213' y='57'>B₁</text><text x='268' y='17'>C₁</text><text x='82' y='17'>D₁</text></g></svg></div><div style='font-size:12px;color:#8A8A80;text-align:center;margin:6px 0 14px'>蓝线 A₁B　橙线 CC₁　淡蓝面 平面 AB₁C</div>\n① A₁B 与 CC₁ 所成的角\n② A₁B 与平面 AB₁C 所成的角\n③ 平面 AB₁C 与平面 ABCD 所成的角\n\n甲　cos〈方向向量, 方向向量〉，取绝对值\n乙　sin〈方向向量, 法向量〉，取绝对值\n丙　cos〈法向量, 法向量〉，取绝对值后再判锐钝</div></div><div class=\"ask\">这三个角各调哪个结构？不必求值。</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 甲：两条直线，直接夹",
+            "t": "要调的是两条直线的方向向量，公式给的是 cos。\n两直线所成角只在 0° 到 90°，cos 本来就非负。\n加绝对值，是防方向向量取反。\n对应 甲。"
+          },
+          {
+            "h": "② 乙：直线与平面，换成 sin",
+            "t": "线面角是斜线与它在平面内投影的夹角。\n法向量垂直于这个平面，于是线面角与〈方向向量, 法向量〉的夹角互余。\n互余就换名：cos 变 sin。\n对应 乙。"
+          },
+          {
+            "h": "③ 丙：两个平面，绝对值之后还要看图",
+            "t": "两个平面所成角等于两个法向量的夹角，或者等于它的补角。\n|cos| 只给出大小，给不出锐钝。\n算完回图看开口朝哪边。\n对应 丙。"
+          },
+          {
+            "h": "④ 三个公式在哪一步分岔",
+            "t": "只看一件事：这个角的两条边，是「线」还是「面」。\n线—线 → 调 cos。\n线—面 → 调 sin。\n面—面 → 调 |cos|，再判锐钝。\n题面写「异面直线」「所成角」是线—线；写「与平面所成角」是线—面；写「二面角」「两个平面所成角」是面—面。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：三个公式，按「角的两条边是什么」分派",
+          "a": {
+            "t": "角的两条边",
+            "l": [
+              "线 — 线",
+              "线 — 面",
+              "面 — 面"
+            ]
+          },
+          "b": {
+            "t": "调哪个结构",
+            "l": [
+              "cos，取绝对值",
+              "sin，取绝对值",
+              "|cos|，再判锐钝"
+            ]
+          },
+          "note": "三行一一对应：左边是这个角的两条边，右边是这一步要调的公式。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.4",
+          "title": "二面角"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "直线与平面的夹角（1.2.3）"
+          },
+          {
+            "type": "对比",
+            "title": "线线、线面、面面三套公式"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 S1 · 几何法求二面角的共同第一步",
+      "title": "S1 · 几何法二面角：共同的第一步",
+      "block": [
+        "几何法求二面角"
+      ],
+      "mode": "link",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q11</span><span class=\"smeta\">刍甍二面角</span></div><div class=\"stxt\">刍甍（chúméng）是底面为矩形的屋脊状楔体。现有一个刍甍，底面 BCDE 为矩形，BC = 3，BD = √13，AF ∥ 平面 BCDE，△ABE 和 △CDF 为全等的正三角形，AF = 1，则平面 ABE 和底面 BCDE 的夹角的余弦值为（　　）\n\nA. ⅓　B. √3/3　C. √2/2　D. √3/2<div class=\"figwrap\"><img src=\"assets/m-q11-fig1.jpg\" alt=\"刍甍\"><div class=\"cap\">图：底面 BCDE 为矩形，屋脊 AF ∥ 底面；△ABE、△CDF 是立在 BE、CD 上的全等正三角形。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q17</span><span class=\"smeta\">正三棱锥的二面角</span></div><div class=\"stxt\">已知正三棱锥底面边长为 2，侧棱长为 3，则它的侧面与底面所成二面角的余弦值为 ______。</div></div><div class=\"ask\">这两道题动笔之后的头一个几何动作，是同一件事。是什么？</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 先定公共棱，再在棱上取一点",
+            "t": "两题要的都是两个平面之间的角，而两个平面的角由它们的公共棱决定。\n所以第一步永远是：找公共棱，在棱上取一点。\nQ11 的公共棱是 BE，取中点 G。\nQ17 的公共棱是 BC，取中点 D。"
+          },
+          {
+            "h": "② 从这一点向两个面各作一条垂线",
+            "t": "两条垂线夹出来的角，就是二面角的平面角，它定义在垂直于棱的那个平面里。\n所以只要两条线都垂直于棱，它们自然共面，这个角就能算。\nQ11：AG ⊥ BE（△ABE 是正三角形，中线即高）；GH ⊥ BE（GH ∥ BC，而 BC ⊥ BE）。\nQ17：AD ⊥ BC（正三角形的高）；PD ⊥ BC（△PBC 等腰，D 是中点）。"
+          },
+          {
+            "h": "③ 为什么两题都能取中点",
+            "t": "两个面的三角形，一个是正三角形，一个是等腰三角形。\n这两类三角形在底边中点处的中线，同时就是高。\n取中点，等于一步同时拿到两条垂线。\n换成一般三角形，中点就不管用了。"
+          },
+          {
+            "h": "④ 取到点之后才分岔",
+            "t": "Q11 得到等腰梯形 AFHG，再在直角三角形 AOG 里读余弦。\nQ17 直接得到三角形 ADP，三边都算得出，用余弦定理。\n第一步相同，第二步各走各的——相同的是「造角」，不同的是「算角」。"
+          },
+          {
+            "h": "⑤ 这条路什么时候走不通",
+            "t": "棱上找不到这种特殊点：两个面既不是正三角形，也不是等腰三角形。\n这时别硬作垂线，把图形放进坐标系，改走向量法。\n判据只有一句：棱上有没有一个现成的点，让两条垂线一步到位。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：同一个动作，换了一条棱",
+          "a": {
+            "t": "Q11 刍甍",
+            "l": [
+              "公共棱：BE",
+              "取中点 G",
+              "AG ⊥ BE ／ GH ⊥ BE"
+            ]
+          },
+          "b": {
+            "t": "Q17 正三棱锥",
+            "l": [
+              "公共棱：BC",
+              "取中点 D",
+              "AD ⊥ BC ／ PD ⊥ BC"
+            ]
+          },
+          "note": "两列逐行对应：先定公共棱，再取中点，再两侧各得一条垂线。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.4",
+          "title": "二面角"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "二面角的平面角定义"
+          },
+          {
+            "type": "对比",
+            "title": "向量法求二面角（判锐钝）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F1 · 几何法造角：三种角一个动作",
+      "title": "F1 · 几何法造角：三种角一个动作",
+      "block": [
+        "几何法求线面角",
+        "几何法求异面直线角",
+        "几何法求二面角"
+      ],
+      "mode": "family",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q7</span><span class=\"smeta\">线面角正弦值</span></div><div class=\"stxt\">已知长方体 ABCD-A₁B₁C₁D₁ 中，AB = 2，AD = AA₁ = 1，则直线 BD₁ 与平面 BCC₁B₁ 所成角的正弦值为（　　）\n\nA. √3/3　B. √2/2　C. √6/3　D. ½<div class=\"figwrap\"><img src=\"assets/m-q7-fig1.jpg\" alt=\"长方体\"><div class=\"cap\">图：长方体 ABCD-A₁B₁C₁D₁，AB = 2，AD = AA₁ = 1。求 BD₁ 与侧面 BCC₁B₁ 所成的角。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q8</span><span class=\"smeta\">异面直线所成角</span></div><div class=\"stxt\">三棱锥 D-ABC 中，AC = BD，且 AC ⊥ BD，E、F 分别是棱 DC、AB 的中点，则 EF 和 AC 所成的角等于（　　）\n\nA. 30°　B. 45°　C. 60°　D. 90°<div class=\"figwrap\"><img src=\"assets/m-q8-fig1.jpg\" alt=\"三棱锥 D-ABC\"><div class=\"cap\">图：三棱锥 D-ABC，E 是 DC 中点，F 是 AB 中点。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q11</span><span class=\"smeta\">刍甍二面角</span></div><div class=\"stxt\">刍甍（chúméng）是底面为矩形的屋脊状楔体。现有一个刍甍，底面 BCDE 为矩形，BC = 3，BD = √13，AF ∥ 平面 BCDE，△ABE 和 △CDF 为全等的正三角形，AF = 1，则平面 ABE 和底面 BCDE 的夹角的余弦值为（　　）\n\nA. ⅓　B. √3/3　C. √2/2　D. √3/2<div class=\"figwrap\"><img src=\"assets/m-q11-fig1.jpg\" alt=\"刍甍\"><div class=\"cap\">图：底面 BCDE 为矩形，屋脊 AF ∥ 底面；△ABE、△CDF 是立在 BE、CD 上的全等正三角形。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q17</span><span class=\"smeta\">正三棱锥的二面角</span></div><div class=\"stxt\">已知正三棱锥底面边长为 2，侧棱长为 3，则它的侧面与底面所成二面角的余弦值为 ______。</div></div><div class=\"ask\">四道题的图各不相同，动笔之后的头一个几何动作却是同一件事。是什么？</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 先看这三种角各自难在哪",
+            "t": "Q7 要的角落在平面 BCC₁B₁ 上，可 BD₁ 不在这个平面里。\nQ8 的两条直线没有公共点，角根本画不出来。\nQ11、Q17 的两个平面交在一条棱上，角藏在图形内部，看不见。\n三种难处，指向同一件事：这个角现在还不存在。"
+          },
+          {
+            "h": "② 所以第一个动作是「造」角，不是「找」角",
+            "t": "Q7：过 D₁ 向平面作垂线，垂足是 C₁，把 BD₁ 投影下来，角变成 ∠D₁BC₁。\nQ8：取 AD 的中点 G，中位线 GE ∥ AC，角搬到 ∠GEF。\nQ11、Q17：在棱上取中点，向两个面各作一条垂线，两条线的夹角就是平面角。\n三个动作不一样，目的相同：让角的两条边落在同一个能算的平面里。"
+          },
+          {
+            "h": "③ 三型的分岔点",
+            "t": "线—面：作投影。斜线与它在面内的投影之间，就是线面角。\n线—线且异面：作平移。把一条平移到与另一条相交，中位线最快。\n面—面：作垂直于棱的截面。两条垂线必须落在同一个垂直于棱的平面里。\n判类型只看一件事：这个角的两条边，是线还是面。"
+          },
+          {
+            "h": "④ 造完之后只剩一步：读",
+            "t": "角造好，总会落进一个三角形。\nQ7 落进直角三角形 D₁C₁B，直角在 C₁。\nQ8 落进等腰直角三角形 GEF，直角在 G。\nQ11 先落进等腰梯形 AFHG，再在直角三角形 AOG 里读。\nQ17 落进三角形 ADP，三边都算得出。\n所以「几何法」＝ 造角，再在一个三边都算得出的三角形里读。"
+          },
+          {
+            "h": "⑤ 什么时候该换路",
+            "t": "棱上找不到现成的特殊点，两个面又不是正三角形或等腰三角形。\n或者图形本身不带直角，投影作不出来。\n这时不要硬作垂线，把图放进坐标系，改走向量法。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：三种角，三种造法，同一个目的",
+          "a": {
+            "t": "这个角难在哪",
+            "l": [
+              "线—面：斜线不在面里",
+              "线—线：两条线没有公共点",
+              "面—面：角藏在图形内部"
+            ]
+          },
+          "b": {
+            "t": "怎么造出来",
+            "l": [
+              "作垂足，把斜线投影下来",
+              "取中点，中位线平移过来",
+              "在棱上取点，两侧各作垂线"
+            ]
+          },
+          "note": "三行一一对应：左边是这个角画不出来的原因，右边是把它造出来的动作。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.3",
+          "title": "直线与平面的夹角"
+        },
+        "related": [
+          {
+            "type": "包含",
+            "title": "二面角（1.2.4）"
+          },
+          {
+            "type": "对比",
+            "title": "向量法的三套公式"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F2 · 向量法四步：从建系到代公式",
+      "title": "F2 · 向量法四步骨架",
+      "block": [
+        "向量法求异面直线角（用 cos）",
+        "向量法求线面角（用 sin）",
+        "向量法求二面角（判锐钝）",
+        "点面距不写平面方程"
+      ],
+      "mode": "family",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">专题 9(1)</span><span class=\"smeta\">正方体中的线线角</span></div><div class=\"stxt\">在正方体 ABCD-A₁B₁C₁D₁ 中，直线 BC₁ 与 B₁D₁ 所成角的大小为 ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">专题 9(2)</span><span class=\"smeta\">正方体中的线面角</span></div><div class=\"stxt\">在正方体 ABCD-A₁B₁C₁D₁ 中，直线 BC₁ 与平面 B₁D₁DB 所成角的大小为 ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q20(Ⅱ)</span><span class=\"smeta\">三棱柱中的二面角 B-MC-A₁</span></div><div class=\"stxt\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为线段 A₁C₁ 上的一点。\n\n（Ⅱ）若 M 为 A₁C₁ 的中点，求二面角 B-MC-A₁ 的余弦值。<div class=\"figwrap\"><img src=\"assets/m-q20-fig1.jpg\" alt=\"三棱柱\"><div class=\"cap\">图：三棱柱 ABC-A₁B₁C₁，底面是等腰直角三角形（AB ⊥ AC，两直角边均为 1），侧棱长也为 1。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q20(Ⅲ)</span><span class=\"smeta\">点到平面的距离</span></div><div class=\"stxt\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为线段 A₁C₁ 上的一点。\n\n（Ⅲ）若 M 为 A₁C₁ 的中点，求点 A₁ 到平面 BCM 的距离。<div class=\"figwrap\"><img src=\"assets/m-q20-fig1.jpg\" alt=\"三棱柱\"><div class=\"cap\">图：三棱柱 ABC-A₁B₁C₁（同本题前两问的几何体）。</div></div></div></div><div class=\"ask\">四道题最后一步的公式各不相同，前面走的却是同一条路。这条路有几段？</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 四段，一段不少",
+            "t": "建系 → 写坐标 → 求法向量 → 代公式。\n四道题都走这四段，区别只在最后一段换上哪个公式。"
+          },
+          {
+            "h": "② 第一段：能不能建系，先看一句话",
+            "t": "必须能说出「三条线两两垂直」。\nQ20 里这句是：AA₁ ⊥ 平面 ABC ⇒ AA₁ ⊥ AB、AA₁ ⊥ AC；又已知 AB ⊥ AC。\n写不出这句就不能建系。这句也是阅卷的得分点，省不得。\n正方体天然满足，取三条棱即可。"
+          },
+          {
+            "h": "③ 第二段：坐标只算用得上的点",
+            "t": "不必把八个顶点全写出来。\n专题 9(1) 只用 BC₁ 与 B₁D₁，写 B、C₁、B₁、D₁ 四个点就够。\nQ20(Ⅱ) 要 M，先写 A₁ 与 C₁，再取中点。"
+          },
+          {
+            "h": "④ 第三段：法向量有两类捷径",
+            "t": "平面过原点，或者三个点有同一个坐标为 0，法向量可以直接写出。\nQ20(Ⅱ) 的平面 A₁CM：A₁、C、M 的 x 坐标全是 0 ⇒ 平面就是 x = 0 ⇒ 法向量直接取 (1, 0, 0)。\n没有这种特征，才设 n = (x, y, z)，联立两个点积为 0。\n取 x 的值挑能整除的，别留分数。"
+          },
+          {
+            "h": "⑤ 第四段：四个公式各自对应什么",
+            "t": "线—线：用 cos，分子加绝对值。\n线—面：用 sin，因为线面角与法向量的夹角互余。\n面—面：用 cos，算完还要判锐钝，不然会拿到补角。\n点—面：把「面上一点到目标点」的向量投影到法向量上，取绝对值。"
+          },
+          {
+            "h": "⑥ 难在前两段，不难在算",
+            "t": "向量法的失分点集中在两处：建系说不清理由、法向量硬算不舍得找捷径。\n这两段走顺，后面只是代公式。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：四段固定，最后一段换公式",
+          "a": {
+            "t": "这一段做什么",
+            "l": [
+              "① 建系",
+              "② 写坐标",
+              "③ 求法向量",
+              "④ 代公式"
+            ]
+          },
+          "b": {
+            "t": "在这几道题里怎么省力",
+            "l": [
+              "说清三线两两垂直",
+              "只写用得上的点",
+              "同坐标为 0 就直取",
+              "四型四个公式"
+            ]
+          },
+          "note": "两列逐行对应：左边是这一步的任务，右边是这一步能省的地方。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.4",
+          "title": "二面角"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "平面的法向量（1.2.2）"
+          },
+          {
+            "type": "包含",
+            "title": "空间中的距离（1.2.5）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F3 · 三类距离：换算法不背公式",
+      "title": "F3 · 三类距离怎么算",
+      "block": [
+        "点线距靠勾股",
+        "点面距不写平面方程",
+        "平行线间距离可整体转移"
+      ],
+      "mode": "family",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q16</span><span class=\"smeta\">三角形的高</span></div><div class=\"stxt\">在空间直角坐标系中，△ABC 的三个顶点的坐标分别为 A(−1, 0, 0)，B(0, 1, 2)，C(2, 3, 3)，则 BC 边上的高为 ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q20(Ⅲ)</span><span class=\"smeta\">点到平面的距离</span></div><div class=\"stxt\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为线段 A₁C₁ 上的一点。\n\n（Ⅲ）若 M 为 A₁C₁ 的中点，求点 A₁ 到平面 BCM 的距离。<div class=\"figwrap\"><img src=\"assets/m-q20-fig1.jpg\" alt=\"三棱柱\"><div class=\"cap\">图：三棱柱 ABC-A₁B₁C₁（同本题前两问的几何体）。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q12</span><span class=\"smeta\">直三棱柱动点判断</span></div><div class=\"stxt\">如图，在直三棱柱 ABC-A₁B₁C₁ 中，AC ⊥ BC，AC = 2，BC = 1，AA₁ = 2，点 D 在棱 AC 上，点 E 在棱 BB₁ 上，下列结论中<b>不正确</b>的是（　　）\n\nA. 三棱锥 E-ABD 的体积的最大值为 2/3\nB. 点 E 到平面 ACC₁A₁ 的距离为 1\nC. 点 D 到直线 C₁E 的距离的最小值为 (2√5)/5\nD. A₁D + DB 的最小值为 √2 + √5<div class=\"figwrap\"><img src=\"assets/m-q12-fig1.jpg\" alt=\"直三棱柱\"><div class=\"cap\">图：直三棱柱 ABC-A₁B₁C₁，底面 AC ⊥ BC、AC = 2、BC = 1，高 AA₁ = 2。</div></div></div></div><div class=\"ask\">三种距离，看起来要背三个公式。只要记住：各自换成什么来算。</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 真正要算的只有两种",
+            "t": "点—线、点—面。\n线—线、线—面、面—面这些距离，最后都化归成这两种之一。\n所以不必记一堆公式，只要认准「现在是点到线，还是点到面」。"
+          },
+          {
+            "h": "② 点—线：勾股，不是新公式",
+            "t": "把 →AB 拆成两段：沿 BC 的分量，和垂直于 BC 的分量。\n投影长 = →AB·→BC ÷ |→BC|。\n两段互相垂直 ⇒ |→AB|² = 投影² + h²。\nQ16：6 = 4 + h² ⇒ h = √2。\n这就是勾股定理，换了身衣服。"
+          },
+          {
+            "h": "③ 点—面：把向量投影到法向量上",
+            "t": "在平面上任取一点，连到目标点，得到一个向量。\n把它投影到法向量上，投影的长度就是距离。\nd = |→A₁B·n| ÷ |n|。\n不用写平面方程——「面上一点、法向量、一个模」，三样就够。"
+          },
+          {
+            "h": "④ 平行线到面：整体转移",
+            "t": "E 在 BB₁ 上动，而 BB₁ ∥ 平面 ACC₁A₁。\n同一条平行线上的点，到这个平面处处等距。\n所以把 E 换成线上最方便的点 B，距离就是 BC = 1。\n与 E 的位置无关，这一步连坐标都不用写。"
+          },
+          {
+            "h": "⑤ 折线最短不属这一类",
+            "t": "Q12 的 D 项问 A₁D + DB 的最小值，这不是距离，是一条路径。\n路径要用展开：把 △ABC 绕 AC 翻到与矩形共面，两点之间线段最短。\n展开后横 2、竖 3，最小值 √13。\n拿距离公式去套路径，算不出来。"
+          },
+          {
+            "h": "⑥ 分派表",
+            "t": "点到直线：勾股，或建系套公式。\n点到平面：法向量投影。\n平行的线上的点到平面：转移，挑最方便的点。\n折线最短：展开拉直。\n四句话对应四种问法，先认问法，再选算法。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：题目问什么，就换成什么算",
+          "a": {
+            "t": "题目问的",
+            "l": [
+              "点到直线",
+              "点到平面",
+              "平行线上的点到平面",
+              "折线最短"
+            ]
+          },
+          "b": {
+            "t": "换成什么",
+            "l": [
+              "勾股：|AB|² − 投影²",
+              "向量投影到法向量上",
+              "线上任一点都一样，挑最方便的",
+              "展开拉直"
+            ]
+          },
+          "note": "四行一一对应：左边是题目的问法，右边是这一步换成的算法。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.5",
+          "title": "空间中的距离"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "平面的法向量（1.2.2）"
+          },
+          {
+            "type": "对比",
+            "title": "点线距与平行线间距离"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F4 · 这道题要不要建系（判别题）",
+      "title": "F4 · 四问四法：哪一项要建系",
+      "block": [
+        "体积最值写成函数",
+        "平行线间距离可整体转移",
+        "判断平行与距离优先建系",
+        "折线最短靠展开拉直"
+      ],
+      "mode": "pick",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q12</span><span class=\"smeta\">直三棱柱动点判断</span></div><div class=\"stxt\">如图，在直三棱柱 ABC-A₁B₁C₁ 中，AC ⊥ BC，AC = 2，BC = 1，AA₁ = 2，点 D 在棱 AC 上，点 E 在棱 BB₁ 上，下列结论中<b>不正确</b>的是（　　）\n\nA. 三棱锥 E-ABD 的体积的最大值为 2/3\nB. 点 E 到平面 ACC₁A₁ 的距离为 1\nC. 点 D 到直线 C₁E 的距离的最小值为 (2√5)/5\nD. A₁D + DB 的最小值为 √2 + √5<div class=\"figwrap\"><img src=\"assets/m-q12-fig1.jpg\" alt=\"直三棱柱\"><div class=\"cap\">图：直三棱柱 ABC-A₁B₁C₁，底面 AC ⊥ BC、AC = 2、BC = 1，高 AA₁ = 2。</div></div></div></div><div class=\"ask\">上题的 A、B、C、D 四问，各配一种做法。不必算出结果。四组配对里，只有一组要建系。是哪一组？<br><br>甲　建系，把距离写成两个变量的函数，再求最值<br>乙　底面积与高各自取最值，两次最值能同时取到<br>丙　展开，把两块面拼成一个平面<br>丁　平行线上的点等距，换一个点</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① A 配乙：体积不需要坐标",
+            "t": "V = 1/3 × 底面积 × 高。\n底面积最大时 D 与 C 重合，高最大时 E 与 B₁ 重合。\nD 和 E 互不影响，两个最值能同时取到。\n所以直接乘：1/3 × 1 × 2 = 2/3。建系反而绕远。"
+          },
+          {
+            "h": "② B 配丁：一句话就够",
+            "t": "BB₁ ∥ 平面 ACC₁A₁，所以 BB₁ 上每一点到这个平面的距离都相等。\n把 E 换成 B，距离就是 BC。\n再由 AC ⊥ BC、CC₁ ⊥ BC 得 BC ⊥ 平面 ACC₁A₁，距离 = 1。\n与 E 的位置无关，不需要坐标。"
+          },
+          {
+            "h": "③ C 配甲：两个动点，只能建系",
+            "t": "D 在 AC 上动、E 在 BB₁ 上动，是两个独立的动点。\n距离是两个变量的函数，不用坐标写不出来。\n设 D(a,0,0)、E(0,1,c)，才有 d² 的表达式，才谈得上求最小值。"
+          },
+          {
+            "h": "④ D 配丙：路径不是距离",
+            "t": "A₁D + DB 是一条折线，问的是路径最短。\n把 △ABC 绕 AC 展开到与矩形共面，B 落到 B′，折线变成线段 A₁B′。\n最小值 √13。\n建系算不出这个，因为折线的「翻折」不在坐标里。"
+          },
+          {
+            "h": "⑤ 判据：什么时候才非建系不可",
+            "t": "题里出现两个独立动点，几乎一定要建系。\n只出现一个动点，或者能整体转移，先别建系。\n问体积、问平行、问垂直，也先别建系。\n建系的成本是三件事：找原点、说清三线两两垂直、写坐标。每一件都能出错。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：四个选项，四种做法",
+          "a": {
+            "t": "选项问什么",
+            "l": [
+              "A 体积最值",
+              "B 点到平面的距离",
+              "C 两点间距离的最小值",
+              "D 折线最短"
+            ]
+          },
+          "b": {
+            "t": "配哪一种",
+            "l": [
+              "乙 两次最值分开取",
+              "丁 平行线上的点等距",
+              "甲 建系写成二元函数",
+              "丙 展开拉直"
+            ]
+          },
+          "note": "四行一一对应：左边是选项问的事，右边是配给它的做法。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.5",
+          "title": "空间中的距离"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "空间直角坐标系（1.1.3）"
+          },
+          {
+            "type": "对比",
+            "title": "展开、体积与建系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F5 · 折叠：先备料再拼装",
+      "title": "F5 · 折叠题：折前备料，折后拼装",
+      "block": [
+        "折叠的继承关系"
+      ],
+      "mode": "link",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q21</span><span class=\"smeta\">折叠与线面角</span></div><div class=\"stxt\">在梯形 ABCD 中，AB ∥ CD，∠BAD = π/3，AB = 2AD = 2CD = 4，P 为 AB 的中点，线段 AC 与 DP 交于 O 点（图 1）。将 △ACD 沿 AC 折起到 △ACD′ 位置，使得 D′O ⊥ OP（图 2）。\n\n（1）求证：平面 D′AC ⊥ 平面 ABC；\n（2）线段 PD′ 上是否存在点 Q，使得 CQ 与平面 BCD′ 所成角的正弦值为 √6/8？若存在，求出 PQ/PD′ 的值；若不存在，请说明理由。<div class=\"figwrap\"><img src=\"assets/m-q21-fig1.jpg\" alt=\"折前\"><div class=\"cap\">图 1（折前）：平面梯形 ABCD，P 是 AB 中点，AC 与 DP 交于 O。</div></div><div class=\"figwrap\"><img src=\"assets/m-q21-fig2.jpg\" alt=\"折后\"><div class=\"cap\">图 2（折后）：△ACD 沿对角线 AC 翻折成 △ACD′，条件 D′O ⊥ OP 锁死翻折角度。</div></div></div></div><div class=\"ask\">折前是一张平面图，折后成了立体图。哪些关系原样保留，哪些必须重算？</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 折的动作只做一件事：绕一条轴转",
+            "t": "折轴是 AC。\n绕轴转动时，轴上的点不动，轴外的点绕轴画圆。\n所以第一件事不是算，是认出折轴是哪一条。"
+          },
+          {
+            "h": "② 不变的是「同一个平面内的关系」",
+            "t": "△ACD 整个被折起，它内部的长度和角度一个都不变。\n折前 OD ⊥ AC，折后就是 D′O ⊥ AC。\n折前 AD = CD = 2，折后照旧。\n折前算出的 OA = OC = √3、OP = OD′ = 1，全部照用。"
+          },
+          {
+            "h": "③ 变的是「跨过折轴的关系」",
+            "t": "折前 D 和 B 在同一个平面里，DB 的长度是死的。\n折后 D′ 与 B 的关系由折角决定，不再等于折前那个数。\n凡是跨过 AC 的连接，都要重新算。"
+          },
+          {
+            "h": "④ 题给的新条件，用来锁死折角",
+            "t": "D′O ⊥ OP 这一句在折前的图里是不存在的。\n它把翻折角度定死，D′ 的位置才唯一。\n没有这一句，D′ 可以在圆上任意位置，题就做不下去。\n见到折后新增的垂直条件，先想它锁的是哪个角。"
+          },
+          {
+            "h": "⑤ 折完照常做题",
+            "t": "由 D′O ⊥ AC 与 D′O ⊥ OP，且 AC、OP 相交于 O，得 D′O ⊥ 平面 ABC。\n于是 OA、OP、OD′ 两两垂直，可以建系。\n两个小问的分工：第一问用继承的垂直证面面垂直，第二问建系算角。"
+          },
+          {
+            "h": "⑥ 一条判据",
+            "t": "折前负责备料：把长度、垂直、平行全算好。\n折后负责拼装：只继承同一平面内的关系，跨轴的关系用新条件重算。\n分不清哪条关系跨了轴，就会把折前的数直接搬到折后。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：折前备料，折后拼装",
+          "a": {
+            "t": "折前算好",
+            "l": [
+              "认出折轴 AC",
+              "同面内的长度与角度",
+              "OD ⊥ AC，OA = OC = √3",
+              "AD = CD = 2，DPBC 是菱形"
+            ]
+          },
+          "b": {
+            "t": "折后怎么用",
+            "l": [
+              "轴上的点不动",
+              "同面内关系原样继承",
+              "写成 D′O ⊥ AC",
+              "跨轴的连接重新算"
+            ]
+          },
+          "note": "两列逐行对应：左边是折前算出的东西，右边是折后它的去处。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.2.2",
+          "title": "空间中的平面与空间向量"
+        },
+        "related": [
+          {
+            "type": "包含",
+            "title": "直线与平面的夹角（1.2.3）"
+          },
+          {
+            "type": "对比",
+            "title": "折前的垂直关系与折后的继承"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 F6 · 不建系时的向量运算",
+      "title": "F6 · 不建系：向量靠什么算",
+      "block": [
+        "向量加减的合并",
+        "用基底表示向量",
+        "数量积展开后用对称条件抵消",
+        "投影数量的分母取谁",
+        "数量积与夹角余弦互相反查"
+      ],
+      "mode": "family",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q1</span><span class=\"smeta\">空间向量加减运算</span></div><div class=\"stxt\">空间任意四个点 A、B、C、D，则 →DA + →CD − →CB 等于（　　）\n\nA. →DB　B. →AC　C. →AB　D. →BA</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q3</span><span class=\"smeta\">空间向量基底表示</span></div><div class=\"stxt\">如图，空间四边形 OABC 中，→OA = a，→OB = b，→OC = c，点 M 在 OA 上，且 →OM = (2/3)→OA，点 N 为 BC 中点，则 →MN 等于（　　）\n\nA. ½a + ½b − ½c\nB. −(2/3)a + ½b + ½c\nC. (2/3)a + (2/3)b − ½c\nD. (2/3)a − (2/3)b − ½c<div class=\"figwrap\"><img src=\"assets/m-q3-fig1.jpg\" alt=\"空间四边形 OABC\"><div class=\"cap\">图：从 O 出发的三条棱对应基底 a、b、c；M 在 OA 上（OM 占 2/3），N 是 BC 中点。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">专题 10-甲</span><span class=\"smeta\">用基底表示一个向量</span></div><div class=\"stxt\">已知空间四边形 OABC，M、N 分别是对边 OA、BC 的中点，点 G 在线段 MN 上，且 MG = 2GN，则向量 →OG 用向量 →OA、→OB、→OC 表示为 ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">专题 10-乙</span><span class=\"smeta\">数量积与「条件抵消」</span></div><div class=\"stxt\">在空间四边形 OABC 中，OB = OC，∠AOB = ∠AOC = π/3，则 cos⟨→OA, →BC⟩ = ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q13</span><span class=\"smeta\">向量的投影数量</span></div><div class=\"stxt\">已知 A(2, 1, 3)，B(2, −2, 6)，C(3, 3, 6)，则向量 →AC 在 →AB 上的投影的数量为 ______。</div></div><div class=\"ask\">这五道题都不建系。不建系的时候，向量靠什么算？</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 靠三件事：统一起点、翻译条件、系数自检",
+            "t": "不建系就没有坐标，手上只剩向量的加减与数量积。\n这三件事撑起全部五道题。\n每一件都能单独练，合起来就是整套方法。"
+          },
+          {
+            "h": "② 统一起点",
+            "t": "数量积要求两个向量的起点相同。\n专题 10-乙 里 →OA 起点在 O，→BC 起点在 B，直接乘是错的。\n先把 →BC 拆成 →OC − →OB，两项都从 O 出发。\n见到「→XY 与 →OZ 求夹角」，第一步就拆 →XY。"
+          },
+          {
+            "h": "③ 翻译条件：中点与分点",
+            "t": "中点 ＝ 两个端点的向量取平均：→AN = ½(→AB + →AC)。\n分点按份数取比例：MG = 2GN ⇒ →MG = (2/3)→MN，分母是总份数 3。\n这两个翻译不必每次推，直接写下来用。"
+          },
+          {
+            "h": "④ 拆路径：挑「会写」的那几段",
+            "t": "Q3 的 →MN 没有现成公式，借 A 点走折线：→MN = →MA + →AN。\n拆点的原则只有一条：拆完之后每一段都会写。\n还有一条更短的：两端点都挂到同一个参照点，→MN = →ON − →OM。"
+          },
+          {
+            "h": "⑤ 系数和等于 1，这是自检",
+            "t": "用基底表示一个向量，各系数之和必须等于 1。\n专题 10-甲：(1/6) + (1/3) + (1/3) = 1。\n不等于 1，说明符号或比例写错了。\n算完顺手加一下，能抓出大部分错误。"
+          },
+          {
+            "h": "⑥ 题给的条件常常是「用来抵消的」",
+            "t": "专题 10-乙 给了 OB = OC。\n它不是让你算长度，是让 →OA·→OC 与 →OA·→OB 相等。\n两项相减得 0，答案直接出来，连 |BC| 都不用算。\n见到两个长度相等、两个角相等，先想抵消。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：不建系时的四个动作",
+          "a": {
+            "t": "题面给的条件",
+            "l": [
+              "两个向量起点不同",
+              "给了中点或分点",
+              "要用基底表示一个向量",
+              "给了长度相等、角相等"
+            ]
+          },
+          "b": {
+            "t": "换成什么动作",
+            "l": [
+              "拆成同一起点的差",
+              "中点取平均，分点按份数",
+              "拆路径，系数和应为 1",
+              "展开后让两项抵消"
+            ]
+          },
+          "note": "四行一一对应：左边是题面给的条件，右边是这一条件换成的动作。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.1.1",
+          "title": "空间向量及其运算"
+        },
+        "related": [
+          {
+            "type": "包含",
+            "title": "空间向量基本定理（1.1.2）"
+          },
+          {
+            "type": "对比",
+            "title": "建系后用坐标运算（1.1.3）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "数学 P2 · 建系原点取哪个点（判别题）",
+      "title": "P2 · 原点到底取哪个点",
+      "block": [
+        "向量法求二面角（判锐钝）",
+        "点面距不写平面方程",
+        "折叠的继承关系",
+        "向量法求线面角（用 sin）"
+      ],
+      "mode": "pick",
+      "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">专题 9(1)</span><span class=\"smeta\">正方体中的线线角</span></div><div class=\"stxt\">在正方体 ABCD-A₁B₁C₁D₁ 中，直线 BC₁ 与 B₁D₁ 所成角的大小为 ______。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q20(Ⅰ)</span><span class=\"smeta\">三棱柱：求证线面平行</span></div><div class=\"stxt\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为线段 A₁C₁ 上的一点。\n\n（Ⅰ）求证：B₁M ∥ 平面 ABC。<div class=\"figwrap\"><img src=\"assets/m-q20-fig1.jpg\" alt=\"三棱柱\"><div class=\"cap\">图：三棱柱 ABC-A₁B₁C₁，侧棱垂底面，底面为等腰直角三角形，三边、侧棱长均为 1；M 在 A₁C₁ 上。</div></div></div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q21</span><span class=\"smeta\">折叠与线面角</span></div><div class=\"stxt\">在梯形 ABCD 中，AB ∥ CD，∠BAD = π/3，AB = 2AD = 2CD = 4，P 为 AB 的中点，线段 AC 与 DP 交于 O 点（图 1）。将 △ACD 沿 AC 折起到 △ACD′ 位置，使得 D′O ⊥ OP（图 2）。\n\n（1）求证：平面 D′AC ⊥ 平面 ABC；\n（2）线段 PD′ 上是否存在点 Q，使得 CQ 与平面 BCD′ 所成角的正弦值为 √6/8？若存在，求出 PQ/PD′ 的值；若不存在，请说明理由。<div class=\"figwrap\"><img src=\"assets/m-q21-fig1.jpg\" alt=\"折前\"><div class=\"cap\">图 1（折前）：平面梯形 ABCD，P 是 AB 中点，AC 与 DP 交于 O。</div></div><div class=\"figwrap\"><img src=\"assets/m-q21-fig2.jpg\" alt=\"折后\"><div class=\"cap\">图 2（折后）：△ACD 沿对角线 AC 翻折成 △ACD′，条件 D′O ⊥ OP 锁死翻折角度。</div></div></div></div><div class=\"ask\">三个几何体，三个原点，都不是随便挑的：<br>专题 9　正方体 ABCD-A₁B₁C₁D₁，原点取 D。<br>Q20　三棱柱 ABC-A₁B₁C₁，原点取 A。<br>Q21　梯形沿 AC 折起后，原点取 O。<br><br>不必建完系。三个原点各按哪一条定？<br><br>甲　取三条棱的公共端点<br>乙　取两条直角边的公共端点<br>丙　取两条互相垂直的线段交点</div></div>",
+      "back": {
+        "segs": [
+          {
+            "h": "① 判据只有一句：三条两两垂直的线，交在哪",
+            "t": "原点必须是三条互相垂直的线的公共交点。\n找到这个点，三条线自然成为三条坐标轴。\n找不到这样的点，这个题就不该建系。"
+          },
+          {
+            "h": "② 正方体配甲：任一顶点都行，挑好写的",
+            "t": "取 D 点，DA、DC、DD₁ 三条棱两两垂直。\n取 A 点也行，只是坐标的正负换一下。\n正方体这一步不必纠结，挑一个让坐标尽量非负的顶点。"
+          },
+          {
+            "h": "③ 三棱柱配乙：必须取直角顶点",
+            "t": "Q20 里 AB ⊥ AC，AA₁ ⊥ 底面 ABC。\n所以 A 点同时挂着三条垂线：AB、AC、AA₁。\n换成 B 点就不行——B 处没有三条互相垂直的棱。"
+          },
+          {
+            "h": "④ 折叠题配丙：要等证完垂直才能定",
+            "t": "Q21 里 O 是 AC 与 DP 的交点。\n折前已证 OP ⊥ OA；折后由 D′O ⊥ 平面 ABC 得 D′O ⊥ OA、D′O ⊥ OP。\n三线齐了，才能以 O 为原点。\n顺序不能反：先证垂直，再建系。"
+          },
+          {
+            "h": "⑤ 建系还要写一句理由",
+            "t": "Q20 第一步的原话是：AA₁ ⊥ 平面 ABC ⇒ AA₁ ⊥ AB、AA₁ ⊥ AC；又 AB ⊥ AC。\n所以 AB、AC、AA₁ 两两垂直。\n这一句是得分点，只写「如图建系」拿不到。"
+          },
+          {
+            "h": "⑥ 一句话",
+            "t": "原点不看哪里好看，看三条垂线交在哪。\n三条两两垂直的线找不出来，说明这题该走几何法。"
+          }
+        ],
+        "fig": {
+          "kind": "compare",
+          "t": "骨架：三条垂线的交点就是原点",
+          "a": {
+            "t": "几何体",
+            "l": [
+              "正方体",
+              "三棱柱（AB ⊥ AC）",
+              "折叠后的图形"
+            ]
+          },
+          "b": {
+            "t": "原点取哪",
+            "l": [
+              "任一顶点，挑坐标非负的",
+              "取直角顶点 A",
+              "取两垂线的交点 O"
+            ]
+          },
+          "note": "三行一一对应：左边是几何体，右边是它身上三条垂线的交点。"
+        }
+      },
+      "kp": {
+        "primary": {
+          "section": "1.1.3",
+          "title": "空间向量的坐标与空间直角坐标系"
+        },
+        "related": [
+          {
+            "type": "前置",
+            "title": "两两垂直才能当作坐标轴"
+          },
+          {
+            "type": "对比",
+            "title": "不同原点带来的坐标繁简"
+          }
+        ]
+      }
+    }
+  ]
+}

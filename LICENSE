@@ -1,0 +1,57 @@
+# SmartNote 同行分享包 · 双许可说明
+
+Copyright (c) 2026 netrobin
+
+本仓库包含两类材料，适用不同许可。除非你明确知晓某文件属于哪一类，请按较严格的一方（CC BY-NC-SA 4.0）理解使用限制。
+
+---
+
+## 一、MIT License — 代码与可复现构建产物
+
+适用于 `03_技能规范与复现源码/` 目录下的全部内容，包括但不限于：
+
+- Python 脚本（如 `build_textbook_index.py`、`flashcard_builder/build_preview.py`）
+- HTML/CSS/JS 模板与包装代码（如 `preview_template.html`、根目录 `index.html` 中与构建/演示框架相关的部分）
+- 与该目录相关的 JSON 配置、构建输入等作为「软件」交付的文件
+
+```
+MIT License
+
+Copyright (c) 2026 netrobin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 二、Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International — 教学内容与样本数据
+
+适用于除上一节 MIT 范围外的分享包内容，包括但不限于：
+
+- 全部说明文档（`README.md`、`README_同行阅读指南.md`、`演示使用说明.md` 及 `01_`、`02_` 目录下的 Markdown）
+- 教材知识点抽象、走查案例、审校摘要、技能规范正文（如 `smartnote_v9_SKILL.md`、`strategy_hook_spec.md`）
+- 组块词表、KP 卡片、演示例题卡 JSON（`block词表_v1.tsv`、`cards/`、`02_原理与案例_全链路走查/*.json`）
+- 题图等资源（`assets/`、`flashcard_builder/assets/`）
+- 由构建脚本生成的单文件演示 HTML 中所嵌入的题面、解析与教学内容（与上列 JSON/文档同源的部分）
+
+你可在 **署名、非商业、相同方式共享** 的前提下使用、改编与再分发。完整法律文本见：
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+建议署名格式：`SmartNote 同行分享包 © 2026 netrobin，CC BY-NC-SA 4.0`

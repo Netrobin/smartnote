@@ -1,0 +1,497 @@
+{
+  "meta": {
+    "subject": "数学",
+    "book": "人教B版-数学-选择性必修第一册",
+    "chapter": "第一章 空间向量与立体几何",
+    "section_range": "1.1.1–1.2.5",
+    "id_scheme": "M-X1-<section>-K<seq>"
+  },
+  "cards": [
+    {
+      "kp_id": "M-X1-1.1.1-K01",
+      "section_id": "1.1.1",
+      "section_title": "空间向量及其运算",
+      "title": "空间向量的概念与共面",
+      "core_definition": "空间中的向量仍满足：模、相等、平行（共线）、共面；多个向量共面指表示它们的有向线段经平移后可落在同一平面内。",
+      "trigger_cues": [
+        "判断空间向量是否共面、共线",
+        "在长方体/棱锥中用向量表示点与点、棱与棱的关系"
+      ],
+      "boundary_notes": [
+        "零向量与任意向量平行，方向不确定",
+        "空间中任意两向量共面，但任意三向量不一定共面"
+      ],
+      "mapped_blocks": ["向量加减的合并"],
+      "relations": [
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.1.1-K02",
+          "reason": "线性运算建立在向量概念与共面约定之上"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.1-K02",
+      "section_id": "1.1.1",
+      "section_title": "空间向量及其运算",
+      "title": "空间向量的线性运算",
+      "core_definition": "空间向量的加法、减法、数乘（含混合运算）满足三角形法则、平行四边形法则及交换律、结合律；$a-b=a+(-b)$，若 $b=\\lambda a$ 则 $b\\parallel a$。",
+      "trigger_cues": [
+        "用三角形法则/平行四边形法则化简空间向量式",
+        "由 $\\overrightarrow{OM}=\\frac12(\\overrightarrow{OA}+\\overrightarrow{OB})$ 判中点"
+      ],
+      "boundary_notes": [
+        "数乘 $\\lambda a$ 中 $\\lambda=0$ 或 $a=0$ 得零向量",
+        "$\\lambda<0$ 时方向与原向量相反"
+      ],
+      "mapped_blocks": ["向量加减的合并", "用基底表示向量"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K01",
+          "reason": "运算对象需先明确空间向量及其平行、共面语义"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.1.1-K03",
+          "reason": "数量积常与线性展开同时出现"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.1-K03",
+      "section_id": "1.1.1",
+      "section_title": "空间向量及其运算",
+      "title": "空间向量的数量积",
+      "core_definition": "非零向量 $a,b$ 的夹角 $\\langle a,b\\rangle\\in[0,\\pi]$；$a\\cdot b=|a||b|\\cos\\langle a,b\\rangle$，且 $a\\perp b\\Leftrightarrow a\\cdot b=0$。",
+      "trigger_cues": [
+        "求夹角、证垂直、把长度平方写成 $a\\cdot a$",
+        "投影与数量积互求"
+      ],
+      "boundary_notes": [
+        "两直线所成角取锐角或直角时，余弦常取 $|\\cos\\langle v_1,v_2\\rangle|$",
+        "投影数量公式中分母取被投影向量的模"
+      ],
+      "mapped_blocks": [
+        "数量积与夹角余弦互相反查",
+        "投影数量的分母取谁",
+        "数量积展开后用对称条件抵消"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K02",
+          "reason": "常先分解再代入数量积坐标或基底式"
+        },
+        {
+          "type": "包含",
+          "target_kp_id": "M-X1-1.2.1-K02",
+          "reason": "线线角向量公式直接依赖数量积"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.2-K01",
+      "section_id": "1.1.2",
+      "section_title": "空间向量基本定理",
+      "title": "共面向量定理",
+      "core_definition": "若 $a,b$ 不共线，则 $c$ 与 $a,b$ 共面的充要条件是存在唯一实数对 $(x,y)$ 使 $c=xa+yb$；由此得四点共面判据 $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$。",
+      "trigger_cues": [
+        "证某向量与已知两向量共面",
+        "证空间四点共面"
+      ],
+      "boundary_notes": [
+        "使用定理前须先说明两基向量不共线",
+        "共面向量定理的必要性依托平面向量基本定理"
+      ],
+      "mapped_blocks": ["用基底表示向量"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K02",
+          "reason": "共面表达是线性运算的直接应用"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.1.2-K02",
+          "reason": "空间向量基本定理在共面情形退化"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.2-K02",
+      "section_id": "1.1.2",
+      "section_title": "空间向量基本定理",
+      "title": "空间向量基本定理",
+      "core_definition": "若 $a,b,c$ 不共面，则对任意向量 $p$ 存在唯一有序实数组 $(x,y,z)$ 使 $p=xa+yb+zc$；不共面三向量 $\\{a,b,c\\}$ 构成一组基底。",
+      "trigger_cues": [
+        "用基底 $\\{a,b,c\\}$ 表示目标向量",
+        "证明系数唯一或 $xa+yb+zc=0\\Rightarrow x=y=z=0$"
+      ],
+      "boundary_notes": [
+        "“不共面”是基底成立的必要条件",
+        "基底分解式不可随意改基，系数随基底而变"
+      ],
+      "mapped_blocks": ["用基底表示向量"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.2-K01",
+          "reason": "共面情形是三维分解的退化特例"
+        },
+        {
+          "type": "对比",
+          "target_kp_id": "M-X1-1.1.3-K01",
+          "reason": "单位正交基底使分解即坐标，计算更直接"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.3-K01",
+      "section_id": "1.1.3",
+      "section_title": "空间向量的坐标与空间直角坐标系",
+      "title": "空间向量的坐标",
+      "core_definition": "在单位正交基底 $\\{e_1,e_2,e_3\\}$ 下，$p=xe_1+ye_2+ze_3$ 的坐标为 $(x,y,z)$；单位正交基底中向量坐标分量与分解系数一致。",
+      "trigger_cues": [
+        "把几何棱、对角线写成坐标",
+        "由坐标读模长或对称点"
+      ],
+      "boundary_notes": [
+        "坐标写法的基底须满足两两垂直且为单位向量",
+        "换基底后坐标变化，向量本身不变"
+      ],
+      "mapped_blocks": ["点关于坐标轴对称", "中点坐标与两点间距离"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.2-K02",
+          "reason": "坐标是基底分解在单位正交情形下的标准化"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.1.3-K02",
+          "reason": "坐标建立后才可进行分量运算"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.3-K02",
+      "section_id": "1.1.3",
+      "section_title": "空间向量的坐标与空间直角坐标系",
+      "title": "空间向量运算的坐标表示",
+      "core_definition": "$a=(x_1,y_1,z_1),\\,b=(x_2,y_2,z_2)$ 时：$a\\pm b$ 分量分别相加减，$ua+vb$ 按分量线性组合；$a\\cdot b=x_1x_2+y_1y_2+z_1z_2$，$|a|=\\sqrt{x_1^2+y_1^2+z_1^2}$。",
+      "trigger_cues": [
+        "建系后计算数量积、夹角余弦、模长",
+        "纯坐标运算避免几何作图"
+      ],
+      "boundary_notes": [
+        "求 $\\cos\\langle a,b\\rangle$ 时分母两套模长均须准确开方",
+        "零向量不存在单位方向，不参与夹角定义"
+      ],
+      "mapped_blocks": [
+        "数量积与夹角余弦互相反查",
+        "中点坐标与两点间距离"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.3-K01",
+          "reason": "运算对象必须先写成坐标"
+        },
+        {
+          "type": "包含",
+          "target_kp_id": "M-X1-1.1.3-K03",
+          "reason": "平行与垂直是坐标运算的判定推论"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.1.3-K03",
+      "section_id": "1.1.3",
+      "section_title": "空间向量的坐标与空间直角坐标系",
+      "title": "坐标下的平行、垂直与空间直角坐标系",
+      "core_definition": "$a\\parallel b\\Leftrightarrow$ 对应坐标成比例（各分量均非零时）；$a\\perp b\\Leftrightarrow x_1x_2+y_1y_2+z_1z_2=0$。空间直角坐标系由两两垂直的单位方向向量 $i,j,k$ 与原点确定。",
+      "trigger_cues": [
+        "由坐标判断直线、向量是否平行或垂直",
+        "建立右手系并写点、向量坐标"
+      ],
+      "boundary_notes": [
+        "某分量为零时，平行不能仅用比例式，需分类讨论",
+        "建系时要保证坐标轴两两垂直、三轴不共面"
+      ],
+      "mapped_blocks": [
+        "方向向量与法向量的平行垂直对应",
+        "判断平行与距离优先建系"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.3-K02",
+          "reason": "平行、垂直判据由坐标数量积与成比例得出"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.2.1-K01",
+          "reason": "方向向量、法向量坐标的平行垂直套同一判据"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.1-K01",
+      "section_id": "1.2.1",
+      "section_title": "空间中的点、直线与空间向量",
+      "title": "直线的方向向量",
+      "core_definition": "非零向量 $v$ 与直线 $l$ 平行或在其上，则 $v$ 为 $l$ 的方向向量；$A,B\\in l$ 且 $A\\neq B$ 时 $v=\\overrightarrow{AB}$ 是方向向量，$v_1\\parallel v_2\\Leftrightarrow l_1\\parallel l_2$（含重合）。",
+      "trigger_cues": [
+        "写直线方向向量并比较是否平行",
+        "参数方程 $\\overrightarrow{AB}=\\lambda v$ 表示直线上点"
+      ],
+      "boundary_notes": [
+        "方向向量非零，且与实数倍数 $\\lambda v$ 表示同一直线方向",
+        "平行或重合仅由方向向量共线不能区分，需结合位置"
+      ],
+      "mapped_blocks": ["方向向量与法向量的平行垂直对应"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.3-K03",
+          "reason": "方向向量常在坐标系下读写与判平行"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.2.1-K02",
+          "reason": "线线角计算需要方向向量"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.1-K02",
+      "section_id": "1.2.1",
+      "section_title": "空间中的点、直线与空间向量",
+      "title": "空间中两直线所成的角",
+      "core_definition": "方向向量 $v_1,v_2$ 所成角 $\\theta$ 满足 $\\sin\\theta=\\sin\\langle v_1,v_2\\rangle$，$\\cos\\theta=|\\cos\\langle v_1,v_2\\rangle|$；$l_1\\perp l_2\\Leftrightarrow v_1\\cdot v_2=0$。",
+      "trigger_cues": [
+        "求异面直线角或相交直线角",
+        "证两直线垂直"
+      ],
+      "boundary_notes": [
+        "直线夹角规定为 $[0,\\frac{\\pi}{2}]$，向量夹角可能为钝角",
+        "异面直线方向向量不平行也不能单独判定异面"
+      ],
+      "mapped_blocks": [
+        "向量法求异面直线角（用 cos）",
+        "几何法求异面直线角",
+        "角的最值化为距离的最值"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.1-K01",
+          "reason": "必须先取到两直线的方向向量"
+        },
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K03",
+          "reason": "余弦由数量积给出"
+        },
+        {
+          "type": "对比",
+          "target_kp_id": "M-X1-1.2.3-K01",
+          "reason": "线面角用 $\\sin\\theta=|\\cos\\langle v,n\\rangle|$，线线角用余弦绝对值"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.2-K01",
+      "section_id": "1.2.2",
+      "section_title": "空间中的平面与空间向量",
+      "title": "平面的法向量",
+      "core_definition": "非零向量 $n$ 与平面 $\\alpha$ 垂直，则 $n$ 为 $\\alpha$ 的法向量；$A\\in\\alpha$ 时，对任意 $B\\in\\alpha$ 有 $\\overrightarrow{AB}\\cdot n=0$。",
+      "trigger_cues": [
+        "设平面法向量解方程组 $n\\cdot a=0,\\,n\\cdot b=0$",
+        "用点积证直线垂直于平面"
+      ],
+      "boundary_notes": [
+        "法向量不唯一，常用赋一个坐标为常数消元",
+        "单位法向量用于点面距公式时可减少分母错误"
+      ],
+      "mapped_blocks": ["方向向量与法向量的平行垂直对应"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K03",
+          "reason": "法向量垂直条件本质是 $n\\cdot a=0$"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.2.2-K02",
+          "reason": "与方向向量联立可判线面、面面关系"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.2-K02",
+      "section_id": "1.2.2",
+      "section_title": "空间中的平面与空间向量",
+      "title": "方向向量、法向量与平行、垂直",
+      "core_definition": "$n\\parallel v\\Leftrightarrow l\\perp\\alpha$；$n\\perp v\\Leftrightarrow l\\parallel\\alpha$ 或 $l\\subset\\alpha$。$n_1\\perp n_2\\Leftrightarrow \\alpha_1\\perp\\alpha_2$；$n_1\\parallel n_2\\Leftrightarrow \\alpha_1\\parallel\\alpha_2$ 或重合。",
+      "trigger_cues": [
+        "证线面垂直、平行或两面垂直",
+        "证面面平行与线面平行（面面平行推线面平行）"
+      ],
+      "boundary_notes": [
+        "$n\\perp v$ 仅得线面平行或线在面内，须检验点是否在面内",
+        "法向量平行时平面可能重合，需并结合向量是否共线以外信息"
+      ],
+      "mapped_blocks": [
+        "方向向量与法向量的平行垂直对应",
+        "面面平行推线面平行"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.2-K01",
+          "reason": "需要平面的法向量"
+        },
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.1-K01",
+          "reason": "需要直线的方向向量"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.2.3-K01",
+          "reason": "线面角公式用到 $v$ 与 $n$ 的夹角"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.3-K01",
+      "section_id": "1.2.3",
+      "section_title": "直线与平面的夹角",
+      "title": "直线与平面的夹角",
+      "core_definition": "设直线方向向量 $v$、平面法向量 $n$，线面角 $\\theta\\in[0,\\frac{\\pi}{2}]$ 满足 $\\sin\\theta=|\\cos\\langle v,n\\rangle|$，$\\cos\\theta=|\\sin\\langle v,n\\rangle|$；斜线与面内射影所成锐角为几何定义。",
+      "trigger_cues": [
+        "求直线与平面所成角的正弦值/大小",
+        "由射影长度 $A'B'=AB\\cos\\theta$ 反求角"
+      ],
+      "boundary_notes": [
+        "向量夹角与线面角相差 $\\frac{\\pi}{2}$ 的互补关系，套公式用绝对值",
+        "线垂直于面时角为 $\\frac{\\pi}{2}$，线在面内或平行时角为 $0$"
+      ],
+      "mapped_blocks": [
+        "向量法求线面角（用 sin）",
+        "几何法求线面角",
+        "折叠的继承关系"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.2-K02",
+          "reason": "须先求方向向量与法向量"
+        },
+        {
+          "type": "对比",
+          "target_kp_id": "M-X1-1.2.4-K01",
+          "reason": "线面角看 $v$ 与 $n$，二面角看两法向量夹角"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.4-K01",
+      "section_id": "1.2.4",
+      "section_title": "二面角",
+      "title": "二面角及其向量求法",
+      "core_definition": "二面角大小等于平面角；两面法向量 $n_1,n_2$ 成角 $\\theta$ 满足 $\\theta=\\langle n_1,n_2\\rangle$ 或 $\\theta=\\pi-\\langle n_1,n_2\\rangle$，且 $\\sin\\theta=\\sin\\langle n_1,n_2\\rangle$。",
+      "trigger_cues": [
+        "求二面角的平面角或正弦/余弦",
+        "选两面的法向量代入夹角关系"
+      ],
+      "boundary_notes": [
+        "两法向量夹角给出二面角的余弦值后，还须结合几何图形判锐角或钝角",
+        "相交平面所成角约定取 $[0^\\circ,90^\\circ]$ 中的一个"
+      ],
+      "mapped_blocks": [
+        "向量法求二面角（判锐钝）",
+        "几何法求二面角"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.2-K01",
+          "reason": "需要分别求得两个平面的法向量"
+        },
+        {
+          "type": "对比",
+          "target_kp_id": "M-X1-1.2.3-K01",
+          "reason": "二面角用两法向量，线面角用一向量一法向量"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.5-K01",
+      "section_id": "1.2.5",
+      "section_title": "空间中的距离",
+      "title": "空间中两点间的距离",
+      "core_definition": "空间两点 $A,B$ 的距离为 $|\\overrightarrow{AB}|$；坐标下若 $A(x_1,y_1,z_1),B(x_2,y_2,z_2)$ 则 $|\\overrightarrow{AB}|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$，亦可用基底展开 $|\\overrightarrow{AB}|^2=\\overrightarrow{AB}\\cdot\\overrightarrow{AB}$。",
+      "trigger_cues": [
+        "对角线长度、棱长",
+        "基底法求距离不建系"
+      ],
+      "boundary_notes": [
+        "用数量积展开时须列全各项交叉积",
+        "距离非负，开方前确认平方和正确"
+      ],
+      "mapped_blocks": ["中点坐标与两点间距离"],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K03",
+          "reason": "长度由数量积定义"
+        },
+        {
+          "type": "进阶",
+          "target_kp_id": "M-X1-1.2.5-K02",
+          "reason": "点线距、点面距常以两点间向量为底"
+        }
+      ]
+    },
+    {
+      "kp_id": "M-X1-1.2.5-K02",
+      "section_id": "1.2.5",
+      "section_title": "空间中的距离",
+      "title": "点到直线、点到平面及平行距离",
+      "core_definition": "点 $A$ 到平面 $\\alpha$，$B\\in\\alpha$，$n\\perp\\alpha$：$d=\\dfrac{|\\overrightarrow{BA}\\cdot n|}{|n|}$；点线距可取垂线段或参数法；线面、面面平行距归于此式。",
+      "trigger_cues": [
+        "求点面距、点线距、平行的线面/面面距离",
+        "已知法向量与一段向量求投影长度"
+      ],
+      "boundary_notes": [
+        "点面距公式中分子取 $\\overrightarrow{BA}$ 与 $n$ 点积的绝对值",
+        "点线距用向量法时常设垂足参数并使点积为零"
+      ],
+      "mapped_blocks": [
+        "点面距不写平面方程",
+        "点线距靠勾股",
+        "面面平行推线面平行"
+      ],
+      "relations": [
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.2.2-K01",
+          "reason": "点面距必须取得平面法向量"
+        },
+        {
+          "type": "前置",
+          "target_kp_id": "M-X1-1.1.1-K03",
+          "reason": "距离实质是投影与模长"
+        },
+        {
+          "type": "包含",
+          "target_kp_id": "M-X1-1.2.5-K01",
+          "reason": "垂线段长度属于两点间距离特例"
+        }
+      ]
+    }
+  ]
+}

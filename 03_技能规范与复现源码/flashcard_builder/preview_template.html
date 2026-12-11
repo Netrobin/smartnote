@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root{
+    --bg:#F4F4F2; --card:#FFFFFF;
+    --line:#E3E3DF; --line2:#D2D2CC;
+    --ink:#1F1F1D; --ink2:#6B6B66; --ink3:#9A9A93;
+    --good:#0F6E56; --good-bg:#E1F5EE;
+    --vague:#854F0B; --vague-bg:#FAEEDA;
+    --forgot:#A32D2D; --forgot-bg:#FCEBEB;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:17px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+
+  .topnav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(244,244,242,.94);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:0.5px solid var(--line);
+    padding:10px 18px 12px;
+    display:flex; flex-direction:column; align-items:stretch; gap:8px;
+  }
+  .navrow{display:flex; gap:9px; align-items:center; flex-wrap:wrap;}
+  .method{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap;
+    font-size:13.5px; line-height:1.4; color:var(--ink2);}
+  .mstep{display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-weight:500;}
+  .mstep i{
+    width:18px; height:18px; border-radius:50%; background:#185FA5; color:#fff;
+    font-style:normal; font-size:11px; font-weight:500;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .marr{color:var(--ink3);}
+  .subline{font-size:12.5px; line-height:1.55; color:var(--ink3);}
+  .about{font-size:12.5px; color:var(--ink3);}
+  .about summary{cursor:pointer;}
+  .aboutbody{max-width:860px; max-height:26vh; overflow:auto; padding:4px 0 2px;
+    font-size:13.5px; line-height:1.7; color:var(--ink2);}
+  .modeguide{
+    font-size:12px; line-height:1.55; color:var(--ink2);
+    background:#F8F8F6; border:0.5px solid #E4E3DB; border-radius:8px;
+    padding:7px 11px;
+  }
+  .modeguide .mg-badge{
+    display:inline-block; font-size:11.5px; line-height:1.35; padding:2px 7px;
+    border-radius:999px; font-weight:500; vertical-align:baseline;
+  }
+  .modeguide .mg-badge.m-solve{background:#E6F1FB; color:#185FA5;}
+  .modeguide .mg-badge.m-link{background:#E1F5EE; color:#0F6E56;}
+  .modeguide .mg-badge.m-pick{background:#FAEEDA; color:#854F0B;}
+  .modeguide .mg-badge.m-family{background:#F4F4F2; color:#3A3A34; border:0.5px solid #D2D2CC;}
+  .modeguide .mg-badge.m-transfer{background:#EEEDFE; color:#3C3489;}
+  .modepills{display:flex; gap:6px; flex-wrap:wrap;}
+  .mpill{
+    font:inherit; font-size:14.5px; line-height:1; padding:8px 12px; border-radius:999px; cursor:pointer;
+    border:0.5px solid var(--line2); background:#fff; color:var(--ink2);
+  }
+  .mpill:hover{border-color:var(--ink3); color:var(--ink);}
+  .mpill.on{background:var(--pb); border-color:var(--pf); color:var(--pf);}
+  .kprow{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px;}
+  .tag{
+    font-size:12px; line-height:1.35; padding:3px 8px; border-radius:999px;
+    border:0.5px solid var(--line2); color:var(--ink2); background:#fff;
+  }
+  .tag.kp{background:#E6F1FB; color:#185FA5; border-color:#85B7EB; font-weight:500;}
+  .tag.edge.pre{color:#185FA5; background:#F4F8FC;}
+  .tag.edge.cmp{color:#854F0B; background:#FDF8F0;}
+  .tag.edge.inc{color:#0F6E56; background:#F3FBF7;}
+  .tag.blk{background:#F4F4F2; color:var(--ink);}
+  .tag.m-solve{background:#E6F1FB; color:#185FA5; border-color:#85B7EB;}
+  .tag.m-link{background:#E1F5EE; color:#0F6E56; border-color:#5DCAA5;}
+  .tag.m-pick{background:#FAEEDA; color:#854F0B; border-color:#EF9F27;}
+  .tag.m-family{background:#F4F4F2; color:#3A3A34; border-color:#D2D2CC;}
+  .tag.m-transfer{background:#EEEDFE; color:#3C3489; border-color:#AFA9EC;}
+  .pill{
+    font-size:15px; line-height:1; padding:9px 17px; border-radius:999px; cursor:pointer;
+    border:0.5px solid var(--line2); background:#fff; color:var(--ink2);
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .pill:hover{border-color:var(--ink3); color:var(--ink);}
+  .pill.on{background:var(--pb); border-color:var(--pf); color:var(--pf);}
+
+  .wrap{max-width:960px; margin:0 auto; padding:24px 20px 96px;}
+
+  .sec{display:flex; align-items:center; gap:12px; margin:34px 0 16px;
+    padding-top:22px; border-top:0.5px solid var(--line);}
+  .sec.first{border-top:none; padding-top:0; margin-top:6px;}
+  .sec h2{font-size:18px; font-weight:500; margin:0;}
+  .sec em{font-size:14px; color:var(--ink3); font-style:normal;}
+  .sec i{flex:1; height:1px; background:var(--line);}
+
+  .card{
+    /* ⚠️ 不能加 overflow:hidden —— 反面左栏用 position:sticky 钉住题目，
+       任何带 overflow 的祖先都会把它变成「不可滚动的滚动容器」，sticky 就失效。
+       代价：翻面过程中较高的那一面会短暂溢出卡框 ⇒ 由 .face 自带背景与圆角兜住。 */
+    position:relative; background:var(--card);
+    border:0.5px solid var(--line); border-left:4px solid var(--nf);
+    border-radius:4px 16px 16px 4px;
+    margin-bottom:18px; cursor:pointer;
+    transition:height .45s cubic-bezier(.2,.75,.25,1), border-color .15s;
+  }
+  .card:hover{border-color:var(--line2);}
+  .flipinner{
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    -webkit-transform-style:preserve-3d; transform-style:preserve-3d;
+    transition:transform .55s cubic-bezier(.25,.8,.25,1);
+  }
+  .card{perspective:2400px;}
+  .card.flipped .flipinner{transform:rotateY(180deg);}
+  .face{
+    /* ⚠️ 不能给 bottom:0 —— 那会让 face 被卡高撑满，scrollHeight 被兜住（卡只能长不能缩），
+       而为了量真实内容高又得把卡高临时设成 auto，卡一瞬塌成 0 高 → 整页变短 → 浏览器把滚动位置夹回顶部。
+       只留 top/left/right，face 高度＝内容高，scrollHeight 就直接可用。
+       ⚠️ 也不给 overflow:hidden（同上，会掐死左栏 sticky）；改由自带背景＋圆角兜住溢出。 */
+    position:absolute; top:0; left:0; right:0;
+    padding:24px 30px 26px;
+    background:var(--card); border-radius:4px 15px 15px 4px;
+    -webkit-backface-visibility:hidden; backface-visibility:hidden;
+    transition:opacity .3s linear;
+  }
+  .face.front{opacity:1;}
+  .face.back{transform:rotateY(180deg); opacity:0;}
+  .card.flipped .face.front{opacity:0;}
+  .card.flipped .face.back{opacity:1;}
+
+  .hd{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .num{
+    width:32px; height:32px; border-radius:10px; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:500; background:var(--nf); color:#fff;
+  }
+  .cid{font-size:14.5px; color:var(--ink3); overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap;}
+  .flipbtn{
+    margin-left:auto; flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    border:0.5px solid var(--line2); color:var(--ink3); font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .15s, color .15s, transform .3s;
+  }
+  .card:hover .flipbtn{border-color:var(--ink3); color:var(--ink2);}
+  .card.flipped .flipbtn{transform:rotate(180deg);}
+
+  .q{font-size:17px; line-height:1.9; white-space:pre-line;}
+  .q b{font-weight:500;}
+
+  .ffoot{margin-top:20px; padding-top:16px; border-top:0.5px solid var(--line);}
+  .reveal{
+    font:inherit; font-size:15px; line-height:1; padding:10px 22px; border-radius:999px;
+    border:0.5px solid var(--nf); background:var(--nb); color:var(--nf); cursor:pointer;
+    transition:opacity .15s;
+  }
+  .reveal:hover{opacity:.82;}
+
+  /* ---------- 反面上的「原题」回看块：固定块，不参与逐段揭晓 ---------- */
+  /* ---------- 反面的左右两栏：各带独立滚动条 ---------- */
+  .face.back{display:flex; flex-direction:column;}
+  .bcols{flex:1 1 auto; min-height:0; display:flex; gap:20px;}
+  .bcol-r{flex:1 1 auto; min-width:0; min-height:0; padding-right:6px;}
+  .qorig{
+    flex:0 0 38%; min-width:0; min-height:0;
+    margin:0; padding:11px 15px 13px;
+    border:0.5px solid var(--line); border-left:3px solid var(--nf);
+    border-radius:4px 12px 12px 4px; background:#FAFAF8;
+  }
+  /* 只在一张一张看的时候：反面固定一屏高，两栏才能各自滚。
+     全览时不锁高，卡片按内容长，跟页面一起滚。 */
+  body.one .face.back{height:calc(100vh - var(--navh, 92px) - 40px);}
+  body.one .bcol-r{overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;}
+  body.one .qorig{overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;}
+  body.one .bcol-r::-webkit-scrollbar{width:7px;}
+  body.one .bcol-r::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px;}
+  body.one .qorig::-webkit-scrollbar{width:7px;}
+  body.one .qorig::-webkit-scrollbar-thumb{background:var(--line2); border-radius:4px;}
+
+  /* ---------- 正面的题源块 ---------- */
+  .src{padding:14px 0 2px; border-top:0.5px dashed var(--line2);}
+  .src:first-child{border-top:none; padding-top:0;}
+  .srch{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .stag{
+    font-size:12px; line-height:1; padding:4px 9px; border-radius:6px;
+    background:var(--nb); color:var(--nf); font-weight:500;
+  }
+  .smeta{font-size:12px; color:var(--ink3);}
+  .stxt{font-size:15px; line-height:1.8; white-space:pre-line;}
+  .stxt .figwrap{margin-top:10px;}
+  .stxt .figwrap img{max-height:180px;}
+  .stxt table.tbl{font-size:13.5px;}
+  .ask{
+    margin-top:16px; padding-top:14px; border-top:0.5px solid var(--line);
+    font-size:17px; line-height:1.85; white-space:pre-line;
+  }
+
+  /* 窄屏放不下两栏：退回上下排，各自不再滚 */
+  @media(max-width:820px){
+    body.one .face.back{height:auto;}
+    .face.back{display:block;}
+    .bcols{display:block;}
+    body.one .bcol-r{overflow:visible; padding-right:0;}
+    body.one .qorig{max-height:none; overflow:visible; margin:0 0 6px;}
+  }
+  .qh{display:flex; align-items:center; gap:9px; cursor:pointer; user-select:none;}
+  .qlab{
+    font-size:12px; line-height:1; letter-spacing:.06em; padding:4px 10px;
+    border-radius:999px; background:var(--nb); color:var(--nf); font-weight:500;
+  }
+  .qhint{margin-left:auto; font-size:12.5px; color:var(--ink3);}
+  .qhint::after{content:'收起 \25B4';}
+  .qorig.qc .qhint::after{content:'展开 \25BE';}
+  .qb{margin-top:11px;}
+  .qorig.qc .qb{display:none;}
+  .qorig .q{font-size:15px; line-height:1.8;}
+  .qorig .figwrap{margin-top:12px;}
+  .qorig .figwrap img{max-height:200px;}
+  .qorig .cap{font-size:12px;}
+  .qorig table.tbl{font-size:13.5px; margin-top:10px;}
+  .qorig table.tbl th, .qorig table.tbl td{padding:6px 9px;}
+
+  .backbody{margin-top:2px;}
+  .rv{animation:rise .3s ease both;}
+  .rv.off{display:none;}
+  @keyframes rise{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .seg{padding:14px 0; border-top:0.5px solid var(--line);}
+  .rv:first-child .seg{border-top:none; padding-top:2px;}
+  .sh{font-size:15px; color:var(--nf); font-weight:500; margin-bottom:7px;}
+  .st{font-size:16px; line-height:1.85; white-space:pre-line;}
+  .st b{font-weight:500;}
+
+  .figblock{margin-top:16px; padding-top:14px; border-top:0.5px solid var(--line);}
+  .figwrap{margin:16px 0 0; position:relative; text-align:center;}
+  .rv:first-child .figblock .figwrap, .rv .figblock:first-child .figwrap{margin-top:0;}
+  .figwrap img{
+    max-width:100%; max-height:230px; width:auto; height:auto;
+    display:block; margin:0 auto; background:#fff;
+    border:0.5px solid var(--line); border-radius:10px; cursor:zoom-in;
+  }
+  .figwrap svg{display:block; width:100%;}
+  .cap{font-size:12.5px; color:var(--ink3); margin-top:7px;}
+  .zoom{
+    position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:50%;
+    background:rgba(255,255,255,.9); border:0.5px solid var(--line2); color:var(--ink3);
+    font-size:12px; display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .15s; pointer-events:none;
+  }
+  .figwrap:hover .zoom{opacity:1;}
+  .figrow{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:16px;}
+  .figrow .figwrap{flex:1 1 190px; min-width:0; margin:0;}
+  .figrow .figwrap img{max-height:190px;}
+
+  table.tbl{border-collapse:collapse; margin:14px 0 0; font-size:14.5px; width:100%;}
+  table.tbl th,table.tbl td{border:0.5px solid var(--line2); padding:8px 11px; text-align:left;}
+  table.tbl th{background:#F7F7F5; font-weight:500;}
+
+  .rate{display:flex; gap:11px; margin-top:18px; padding-top:16px; border-top:0.5px solid var(--line);}
+  .rate button{
+    font:inherit; font-size:14.5px; line-height:1; padding:8px 20px; border-radius:999px;
+    border:0.5px solid var(--line2); background:transparent; color:var(--ink2); cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .rate button:hover{border-color:var(--ink3); color:var(--ink);}
+  .rate button.on{border-color:currentColor;}
+  .rate button[data-r="good"].on{color:var(--good); background:var(--good-bg);}
+  .rate button[data-r="vague"].on{color:var(--vague); background:var(--vague-bg);}
+  .rate button[data-r="forgot"].on{color:var(--forgot); background:var(--forgot-bg);}
+
+  .more{
+    font-size:13.5px; color:var(--ink3); margin-top:16px; text-align:center;
+    opacity:.9;
+  }
+  .more.off{display:none;}
+  .bfoot{margin-top:14px; text-align:center;}
+  .collapse{
+    font:inherit; font-size:14px; line-height:1; padding:8px 20px; border-radius:999px;
+    border:0.5px solid var(--line2); background:#fff; color:var(--ink2); cursor:pointer;
+  }
+  .collapse:hover{border-color:var(--ink3); color:var(--ink);}
+
+  .dot{width:8px; height:8px; border-radius:50%; margin-left:-4px; display:none;}
+  .card.r-good .dot{display:block; background:var(--good);}
+  .card.r-vague .dot{display:block; background:#EF9F27;}
+  .card.r-forgot .dot{display:block; background:#E24B4A;}
+
+  .lb{
+    position:fixed; inset:0; z-index:99; display:none; cursor:zoom-out;
+    background:rgba(24,24,22,.88); padding:28px;
+    align-items:center; justify-content:center;
+  }
+  .lb.on{display:flex;}
+  .lb img{max-width:100%; max-height:100%; border-radius:12px; background:#fff;}
+
+  /* ---------- 单张模式 / 全览模式 ---------- */
+  .pills{display:flex; gap:9px; align-items:center; flex-wrap:wrap;}
+  .spacer{flex:1 1 auto;}
+  .deckctl{
+    display:flex; align-items:center; gap:2px; flex:0 0 auto;
+    background:#fff; border:0.5px solid var(--line2); border-radius:999px; padding:3px;
+  }
+  .deckctl .navbtn{
+    width:32px; height:28px; border:0; background:transparent; border-radius:999px;
+    font:inherit; font-size:18px; line-height:1; color:var(--ink2); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s, color .15s;
+  }
+  .deckctl .navbtn:hover{background:#F0F0EE; color:var(--ink);}
+  .prog{
+    font-size:14px; color:var(--ink2); min-width:88px; text-align:center;
+    font-variant-numeric:tabular-nums; user-select:none;
+  }
+  .modebtn{
+    flex:0 0 auto; font:inherit; font-size:14.5px; line-height:1; padding:10px 17px;
+    border-radius:999px; border:0.5px solid var(--line2); background:#fff; color:var(--ink2);
+    cursor:pointer; transition:border-color .15s, color .15s;
+  }
+  .modebtn:hover{border-color:var(--ink3); color:var(--ink);}
+
+  body:not(.one) .deckctl{display:none;}
+  body.one .sec{display:none;}
+  body.one .wrap{padding-top:30px; padding-bottom:44px;}
+  body.one .card{display:none; margin-bottom:0;}
+  body.one .card.active{display:block;}
+  body.one .card.flipped{cursor:default;}
+
+  /* ---------- 筛选 与 进度保存 ---------- */
+  .flt{
+    flex:0 0 auto; font:inherit; font-size:14.5px; line-height:1;
+    padding:9px 30px 9px 15px; border-radius:999px; cursor:pointer;
+    border:0.5px solid var(--line2); background-color:#fff; color:var(--ink2);
+    -webkit-appearance:none; appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239A9A93' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center; background-size:10px;
+    transition:border-color .15s, color .15s;
+  }
+  .flt:hover{border-color:var(--ink3); color:var(--ink);}
+  .flt.on{border-color:var(--nf,#9A9A93); color:var(--ink);}
+
+  .resetbtn{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%; cursor:pointer;
+    border:0.5px solid var(--line2); background:#fff; color:var(--ink3);
+    font:inherit; font-size:15px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .15s, color .15s;
+  }
+  .resetbtn:hover{border-color:var(--ink3); color:var(--ink);}
+  .resetbtn.on{border-color:var(--ink3); color:var(--ink); background:#F0F0EE;}
+
+  .card.hid{display:none;}
+  .sec.hid{display:none;}
+
+  .empty{
+    display:none; max-width:960px; margin:0 auto; padding:64px 24px;
+    text-align:center; color:var(--ink3); font-size:16px; line-height:2;
+  }
+  .empty.on{display:block;}
+  .empty b{color:var(--ink2); font-weight:500;}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav"></nav>
+<div class="wrap" id="wrap"></div>
+<div class="empty" id="empty"></div>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+
+<script>
+var DATA = __DATA__;
+var SUB = __SUB__;
+var PANEL = __PANEL__;
+var MODE_FLT = 'all';
+var BLOCK_FLT = 'all';
+var MODE_META = {
+  all:["#6B6B66","#F4F4F2"],
+  solve:["#185FA5","#E6F1FB"],
+  link:["#0F6E56","#E1F5EE"],
+  pick:["#854F0B","#FAEEDA"],
+  family:["#3A3A34","#F4F4F2"],
+  transfer:["#3C3489","#EEEDFE"]
+};
+var ACC = {
+  "数学":["#185FA5","#E6F1FB"], "化学":["#0F6E56","#E1F5EE"], "生物":["#854F0B","#FAEEDA"]
+};
+var STATE = {};
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function metaRow(c){
+  var kp = c.kp || {}, p = kp.primary || {};
+  var edgeCls = {"前置":"pre","对比":"cmp","包含":"inc"};
+  var mode = c.mode || 'solve';
+  var h = '<div class="kprow">';
+  h += '<span class="tag mode m-' + esc(mode) + '">' + esc(mode) + '</span>';
+  if(p.section){
+    h += '<span class="tag kp">' + esc(p.section) + ' ' + esc(p.title || '') + '</span>';
+  }
+  (kp.related || []).forEach(function(r){
+    h += '<span class="tag edge ' + (edgeCls[r.type] || 'pre') + '">' + esc(r.type) + ' · ' + esc(r.title) + '</span>';
+  });
+  (c.block || []).forEach(function(b){
+    h += '<span class="tag blk">' + esc(b) + '</span>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function stripSub(id){ return id.replace(/^(数学|化学|生物)\s*/, ''); }
+
+function groups(){
+  /* 分组键 = 科目 + 类别。
+     类别「题」= 一题一卡的解析卡；「策略」= 跨题的组块卡（pick / link / transfer）。
+     name 是显示名：题 → 「数学」；策略 → 「数学策略」。
+     subj 用于配色（策略卡仍用本来的科目色）。 */
+  var order = [], map = {}, meta = {};
+  DATA.forEach(function(c, i){
+    var s = c.source_subject || "?";
+    var cat = c.card_cat || "题";
+    var key = s + "\u0001" + cat;
+    if(!map[key]){ map[key] = []; order.push(key); meta[key] = {subj:s, cat:cat}; }
+    map[key].push(i);
+  });
+  return order.map(function(k){
+    var m = meta[k];
+    return {
+      name: (m.cat === "题" ? m.subj : m.subj + m.cat),
+      subj: m.subj,
+      cat: m.cat,
+      idxs: map[k]
+    };
+  });
+}
+var GROUPS = groups();
+
+function figHTML(f){
+  if(!f) return '';
+  if(f.kind === 'compare'){
+    var a = f.a, b = f.b, rows = Math.max(a.l.length, b.l.length);
+    var ph = 34 + rows * 22, H = 26 + ph + 8;
+    var s = '<svg viewBox="0 0 600 ' + H + '" width="100%" role="img">';
+    s += '<text x="0" y="14" font-size="13" font-weight="500" fill="#1F1F1D">' + f.t + '</text>';
+    var y0 = 26;
+    s += '<rect x="0" y="' + y0 + '" width="292" height="' + ph + '" rx="10" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>';
+    s += '<text x="16" y="' + (y0 + 22) + '" font-size="13" font-weight="500" fill="#185FA5">' + a.t + '</text>';
+    a.l.forEach(function(x, n){ s += '<text x="16" y="' + (y0 + 46 + n*22) + '" font-size="12" fill="#185FA5">' + x + '</text>'; });
+    s += '<rect x="308" y="' + y0 + '" width="292" height="' + ph + '" rx="10" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>';
+    s += '<text x="324" y="' + (y0 + 22) + '" font-size="13" font-weight="500" fill="#0F6E56">' + b.t + '</text>';
+    b.l.forEach(function(x, n){ s += '<text x="324" y="' + (y0 + 46 + n*22) + '" font-size="12" fill="#0F6E56">' + x + '</text>'; });
+    s += '</svg>';
+    return '<div class="figwrap">' + s + (f.note ? '<div class="cap">' + f.note + '</div>' : '') + '</div>';
+  }
+  if(f.kind === 'axis'){
+    var n2 = f.points.length;
+    var s2 = '<svg viewBox="0 0 600 158" width="100%" role="img">';
+    s2 += '<text x="0" y="14" font-size="13" font-weight="500" fill="#1F1F1D">' + f.t + '</text>';
+    s2 += '<line x1="46" y1="86" x2="554" y2="86" stroke="#B4B2A9" stroke-width="0.5"/>';
+    f.points.forEach(function(p, k){
+      var x = 46 + (554 - 46) * (n2 === 1 ? 0 : k / (n2 - 1));
+      s2 += '<circle cx="' + x.toFixed(1) + '" cy="86" r="4.5" fill="' + (p.hi ? '#185FA5' : '#B4B2A9') + '"/>';
+      s2 += '<text x="' + x.toFixed(1) + '" y="68" font-size="13" font-weight="500" fill="#1F1F1D" text-anchor="middle">' + p.label + '</text>';
+      s2 += '<text x="' + x.toFixed(1) + '" y="106" font-size="12" fill="#6B6B66" text-anchor="middle">' + p.sub + '</text>';
+    });
+    s2 += '</svg>';
+    return '<div class="figwrap">' + s2 + (f.note ? '<div class="cap">' + f.note + '</div>' : '') + '</div>';
+  }
+  if(f.kind === 'flow'){
+    var rows3 = f.steps.length, H3 = 26 + rows3 * 30 + 8;
+    var s3 = '<svg viewBox="0 0 600 ' + H3 + '" width="100%" role="img">';
+    s3 += '<text x="0" y="14" font-size="13" font-weight="500" fill="#1F1F1D">' + f.t + '</text>';
+    f.steps.forEach(function(st, k){
+      var y = 34 + k * 30;
+      if(k > 0){ s3 += '<line x1="17" y1="' + (y - 12) + '" x2="17" y2="' + (y - 4) + '" stroke="#85B7EB" stroke-width="0.8"/>'; }
+      s3 += '<circle cx="17" cy="' + y + '" r="9.5" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>';
+      s3 += '<text x="17" y="' + (y + 4) + '" font-size="11" fill="#185FA5" text-anchor="middle">' + (k + 1) + '</text>';
+      s3 += '<text x="36" y="' + (y + 4.5) + '" font-size="12.5" fill="#1F1F1D">' + st + '</text>';
+    });
+    s3 += '</svg>';
+    return '<div class="figwrap">' + s3 + (f.note ? '<div class="cap">' + f.note + '</div>' : '') + '</div>';
+  }
+  return '';
+}
+
+function backItems(c){
+  var items = [];
+  c.back.segs.forEach(function(sg){
+    items.push('<div class="seg"><div class="sh">' + sg.h + '</div><div class="st">' + sg.t + '</div></div>');
+  });
+  if(c.back.fig) items.push('<div class="figblock">' + figHTML(c.back.fig) + '</div>');
+  items.push('<div class="rate">'
+    + '<button data-r="good">记得</button>'
+    + '<button data-r="vague">模糊</button>'
+    + '<button data-r="forgot">忘记</button></div>');
+  return items;
+}
+
+/* 反面顶部的「原题」回看块 —— 直接用正面的 HTML，保证题面一字不差。
+   它渲染在 .backbody 之外，所以不占 st.n 的段号，逐段揭晓不受影响。 */
+function qorigHTML(c, st){
+  if(!c.front) return '';
+  /* solve 卡的正面是试卷原题；策略卡（link／pick／transfer／family）的正面是自拟问法 */
+  var lab = (c.card_cat === '策略') ? '题面' : '原题';
+  return '<div class="qorig' + (st.qc ? ' qc' : '') + '">'
+       + '<div class="qh"><span class="qlab">' + lab + '</span><span class="qhint"></span></div>'
+       + '<div class="qb">' + c.front + '</div>'
+       + '</div>';
+}
+
+function cardHTML(i, no){
+  var c = DATA[i];
+  var acc = ACC[c.source_subject] || ACC["数学"];
+  var st = cur(i);
+  var title = c.title || stripSub(c.id);
+  var items = backItems(c);
+
+  var h = '<div class="card' + (st.flipped ? ' flipped' : '') + (st.rating ? ' r-' + st.rating : '')
+        + '" data-i="' + i + '" style="--nf:' + acc[0] + ';--nb:' + acc[1] + ';">';
+  h += '<div class="flipinner">';
+
+  h += '<div class="face front">'
+     + '<div class="hd"><div class="num">' + no + '</div>'
+     + '<div class="cid">' + esc(title) + '</div>'
+     + '<div class="flipbtn">&#8646;</div></div>'
+     + metaRow(c)
+     + '<div class="fbody">' + c.front + '</div>'
+     + '<div class="ffoot"><button class="reveal">揭晓解析</button></div>'
+     + '</div>';
+
+  h += '<div class="face back">'
+     + '<div class="hd"><div class="num">' + no + '</div>'
+     + '<div class="cid">' + esc(title) + '</div>'
+     + '<div class="flipbtn">&#8646;</div></div>'
+     + metaRow(c)
+     + '<div class="bcols">'
+     + qorigHTML(c, st)
+     + '<div class="bcol-r"><div class="backbody">';
+  items.forEach(function(it, k){
+    h += '<div class="rv' + (k >= st.n ? ' off' : '') + '" data-k="' + k + '">' + it + '</div>';
+  });
+  h += '</div>'
+     + '<div class="more' + (st.n >= items.length ? ' off' : '') + '">点卡片，看下一段 &#9662;</div>'
+     + '<div class="bfoot"><button class="collapse">收起</button></div>'
+     + '</div>'          /* .bcol-r */
+     + '</div>'          /* .bcols  */
+     + '</div>';         /* .face.back */
+
+  h += '</div></div>';
+  return h;
+}
+
+/* 反面左栏用 sticky 钉住题目，钉的起点要避开吸顶导航 ⇒ 把真实导航高写进 --navh */
+function syncNavH(){
+  var n = document.getElementById('topnav');
+  var h = n ? Math.round(n.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--navh', h + 'px');
+}
+
+var MODE_LABELS = {
+  all:'全部', solve:'solve 单题精讲', link:'link 跨题提炼', pick:'pick 方法判别',
+  family:'family 同族汇总', transfer:'transfer 迁移变式'
+};
+var MODE_TITLES = {
+  all:'浏览五种问法的完整闭环：单题精讲 → 判别、提炼、同族 → 迁移验证',
+  solve:'单题精讲：吃透试卷原题，翻面逐段揭晓解题步骤',
+  link:'跨题提炼：把两道表面不同的题并置，抽出共用的核心几何或代数动作',
+  pick:'方法判别：动笔前先选对公式或解题路线',
+  family:'同族汇总：把同一策略族的多题与组块并置，建立一类题的工具箱',
+  transfer:'迁移变式：在新情境里用学过的组块解题，验证是否真会迁移'
+};
+
+function renderModeGuide(){
+  var el = document.getElementById('modeguide');
+  if(!el) return;
+  var h = '';
+  if(MODE_FLT === 'all'){
+    h = '<span class="mg-badge m-solve">solve 单题精讲</span>（吃透原题步骤）→ '
+      + '<span class="mg-badge m-pick">pick 方法判别</span>（动手前先选公式）+ '
+      + '<span class="mg-badge m-link">link 跨题提炼</span>（抽离共同第一步）+ '
+      + '<span class="mg-badge m-family">family 同族汇总</span>（收拢一类题工具箱）→ '
+      + '<span class="mg-badge m-transfer">transfer 迁移变式</span>（换新图验证真会用）';
+  } else {
+    var tips = {
+      solve:{badge:'solve 单题精讲', tip:'对着试卷原题逐步拆解，翻面逐段揭晓，先把单题走通。'},
+      pick:{badge:'pick 方法判别', tip:'故意先不算出答案，专练审题后第一秒选对公式或路线。'},
+      link:{badge:'link 跨题提炼', tip:'把 2 道表面不同的题摆在一起，追问它们共用的核心几何/代数动作。'},
+      family:{badge:'family 同族汇总', tip:'把同一策略族下的 4–5 题与多个组块并置，建立一类题的整体工具箱。'},
+      transfer:{badge:'transfer 迁移变式', tip:'用学过的同一组块解一道全新情境题，检验是否真迁移而不是背原题。'}
+    };
+    var t = tips[MODE_FLT];
+    if(t){
+      h = '<span class="mg-badge m-' + MODE_FLT + '">' + t.badge + '</span> · ' + esc(t.tip);
+    }
+  }
+  el.innerHTML = h;
+  syncNavH();
+}
+
+function modePills(){
+  var counts = {all:DATA.length, solve:0, link:0, pick:0, family:0, transfer:0};
+  DATA.forEach(function(c){
+    var m = c.mode || 'solve';
+    if(counts[m] == null) counts[m] = 0;
+    counts[m]++;
+  });
+  var order = ['all','solve','link','pick','family','transfer'];
+  var h = '<span class="modepills" role="group" aria-label="按问法筛选">';
+  order.forEach(function(m){
+    var col = MODE_META[m] || MODE_META.all;
+    var title = MODE_TITLES[m] || '';
+    h += '<button type="button" class="mpill' + (MODE_FLT === m ? ' on' : '') + '" data-mode="' + m + '"'
+       + ' style="--pf:' + col[0] + ';--pb:' + col[1] + ';"'
+       + ' title="' + esc(title) + '">'
+       + (MODE_LABELS[m] || m) + ' · ' + (counts[m] || 0) + '</button>';
+  });
+  h += '</span>';
+  return h;
+}
+function blockOptions(){
+  var map = {};
+  DATA.forEach(function(c){
+    (c.block || []).forEach(function(b){ map[b] = (map[b] || 0) + 1; });
+  });
+  var names = Object.keys(map).sort(function(a, b){ return a.localeCompare(b, 'zh'); });
+  var h = '<option value="all">全部组块 · ' + DATA.length + '</option>';
+  names.forEach(function(n){
+    h += '<option value="' + esc(n) + '">' + esc(n) + ' · ' + map[n] + '</option>';
+  });
+  return h;
+}
+function render(){
+  var nav = '<div class="method" aria-label="三步方法">'
+    + '<span class="mstep" title="KP = Knowledge Point（知识点）"><i>1</i>教材知识点（KP）定位与关联</span>'
+    + '<span class="marr">→</span>'
+    + '<span class="mstep"><i>2</i>策略组块提取</span>'
+    + '<span class="marr">→</span>'
+    + '<span class="mstep"><i>3</i>错题卡闭环训练</span>'
+    + '</div>'
+    + '<div class="subline" id="subline"></div>'
+    + '<details class="about"><summary>本页在演示什么</summary><div class="aboutbody" id="aboutbody"></div></details>'
+    + '<div class="navrow"><span class="pills">';
+  GROUPS.forEach(function(g){
+    var a = ACC[g.subj] || ACC["数学"];
+    nav += '<span class="pill" data-s="' + g.name + '" style="--pf:' + a[0] + ';--pb:' + a[1] + ';">'
+         + g.name + ' · ' + g.idxs.length + '</span>';
+  });
+  nav += '</span>'
+       + modePills()
+       + '<span class="spacer"></span>'
+       + '<select class="flt" id="blockflt" title="按策略组块筛选">' + blockOptions() + '</select>'
+       + '<select class="flt" id="flt" title="按掌握程度筛选">'
+       +   '<option value="all">全部</option>'
+       +   '<option value="todo">未掌握</option>'
+       +   '<option value="new">未评过</option>'
+       +   '<option value="done">已掌握</option>'
+       + '</select>'
+       + '<button class="resetbtn" id="autobtn" title="揭晓后自动滚动到新段落（开／关）">&#8595;</button>'
+       + '<button class="resetbtn" id="resetbtn" title="清空学习进度">&#8635;</button>'
+       + '<span class="deckctl">'
+       +   '<button class="navbtn" id="prev" title="上一张（←）">&#8249;</button>'
+       +   '<span class="prog" id="prog">&mdash;</span>'
+       +   '<button class="navbtn" id="next" title="下一张（→）">&#8250;</button>'
+       + '</span>'
+       + '<button class="modebtn" id="modebtn">全览</button></div>'
+       + '<div id="modeguide" class="modeguide" aria-live="polite"></div>';
+  document.getElementById('topnav').innerHTML = nav;
+  var subEl = document.getElementById('subline');
+  if(subEl) subEl.innerHTML = SUB;
+  var aboutEl = document.getElementById('aboutbody');
+  if(aboutEl) aboutEl.innerHTML = PANEL;
+
+  var h = '';
+  GROUPS.forEach(function(g, gi){
+    h += '<div class="sec' + (gi === 0 ? ' first' : '') + '" id="sec-' + g.name + '">'
+       + '<h2>' + g.name + '</h2><em>' + g.idxs.length + ' 张</em><i></i></div>';
+    g.idxs.forEach(function(i, k){
+      var no = (k + 1 < 10 ? '0' : '') + (k + 1);
+      h += cardHTML(i, no);
+    });
+  });
+  document.getElementById('wrap').innerHTML = h;
+
+  document.querySelectorAll('.fbody, .backbody, .qorig .qb, .stxt').forEach(groupFigs);
+  document.querySelectorAll('.figwrap').forEach(addZoomBadge);
+  document.querySelectorAll('.card').forEach(sizeCard);
+  renderModeGuide();
+}
+
+function groupFigs(root){
+  var kids = Array.prototype.slice.call(root.children), run = [];
+  function flush(){
+    if(run.length >= 2){
+      var row = document.createElement('div');
+      row.className = 'figrow';
+      run[0].parentNode.insertBefore(row, run[0]);
+      run.forEach(function(el){ row.appendChild(el); });
+    }
+    run = [];
+  }
+  kids.forEach(function(el){
+    if(el.classList && el.classList.contains('figwrap')) run.push(el); else flush();
+  });
+  flush();
+}
+
+function addZoomBadge(w){
+  var s = document.createElement('span');
+  s.className = 'zoom';
+  s.textContent = '\u2922';
+  w.appendChild(s);
+}
+
+function sizeCard(card){
+  var face = card.querySelector('.face.front');
+  if(card.classList.contains('flipped')) face = card.querySelector('.face.back');
+  if(!face) return;
+  /* .face 只设了 top/left/right（没有 bottom），高度＝内容高 ⇒ scrollHeight 就是真实内容高，
+     不需要再“先把卡高设成 auto 量一次” —— 那样会让卡片瞬塌，触发浏览器把滚动位置夹回顶部。 */
+  var target = face.scrollHeight;
+  if(card.style.height === target + 'px') return;
+  card.style.height = target + 'px';
+}
+function sizeAll(){ document.querySelectorAll('.card').forEach(sizeCard); }
+
+function cur(i){ if(!STATE[i]) STATE[i] = {flipped:false, n:1, rating:null, seen:false, qc:false}; return STATE[i]; }
+
+function paint(i){
+  var c = DATA[i], st = cur(i);
+  var card = document.querySelector('.card[data-i="' + i + '"]');
+  if(!card) return;
+  var items = backItems(c);
+  card.classList.toggle('flipped', st.flipped);
+  card.classList.toggle('r-good', st.rating === 'good');
+  card.classList.toggle('r-vague', st.rating === 'vague');
+  card.classList.toggle('r-forgot', st.rating === 'forgot');
+
+  var rvs = card.querySelectorAll('.backbody .rv');
+  for(var k = 0; k < rvs.length; k++){
+    rvs[k].classList.toggle('off', k >= st.n);
+  }
+  var qo = card.querySelector('.qorig');
+  if(qo) qo.classList.toggle('qc', !!st.qc);
+  var more = card.querySelector('.more');
+  if(more) more.classList.toggle('off', st.n >= items.length);
+
+  var btns = card.querySelectorAll('.rate button');
+  for(var b = 0; b < btns.length; b++){
+    btns[b].classList.toggle('on', btns[b].getAttribute('data-r') === st.rating);
+  }
+  sizeCard(card);
+}
+
+function flipTo(i, val){
+  var st = cur(i);
+  st.flipped = val;
+  if(val){ st.n = 1; }
+  paint(i);
+  if(val && MODE === 'one') alignCard(i);
+}
+
+function revealNext(i){
+  var st = cur(i);
+  var total = backItems(DATA[i]).length;
+  if(st.n < total){ st.n++; paint(i); segIntoView(i, st.n - 1); }
+}
+
+/* 揭晓后把刚出现的那一段带进视野 —— 反面是独立滚动栏，滚的是 .bcol-r，不是整页 */
+function segIntoView(i, k){
+  if(!AUTOSCROLL) return;
+  var card = document.querySelector('.card[data-i="' + i + '"]');
+  if(!card) return;
+  var rv = card.querySelectorAll('.backbody .rv');
+  var el = rv[k];
+  var pane = card.querySelector('.bcol-r');
+  if(!el || !pane) return;
+  var pr = pane.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if(r.bottom > pr.bottom || r.top < pr.top){      /* 只有真的看不见时才滚，避免打扰 */
+    var dest = pane.scrollTop + (r.top - pr.top) - 8;
+    if(dest > 0) pane.scrollTo({top: dest, behavior:'smooth'});
+  }
+}
+
+/* 单张模式下从很高的正面翻到反面（反面只有一屏高）时，把卡顶对到导航下面 */
+function alignCard(i){
+  var card = document.querySelector('.card[data-i="' + i + '"]');
+  if(!card) return;
+  var bar = document.querySelector('.topnav');
+  var top = (bar ? bar.getBoundingClientRect().bottom : 0) + 10;
+  var r = card.getBoundingClientRect();
+  if(r.top < top){
+    var dest = Math.round(window.scrollY + r.top - top);
+    if(dest >= 0) window.scrollTo({top: dest, behavior:'smooth'});
+  }
+}
+
+/* ---------------- 单张模式 / 全览模式 ---------------- */
+var MODE = 'one';          // 'one' 一次一张 | 'all' 全铺开
+var ACTIVE = 0;            // 单张模式当前卡在 DATA 里的下标
+var AUTOSCROLL = true;     // 揭晓一段后自动把它带进视野
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function groupOf(i){
+  var s = DATA[i].source_subject, cat = DATA[i].card_cat || "题";
+  for(var k = 0; k < GROUPS.length; k++){
+    if(GROUPS[k].subj === s && GROUPS[k].cat === cat) return GROUPS[k];
+  }
+  return GROUPS[0];
+}
+
+function setPill(name){
+  var pills = document.querySelectorAll('.pill');
+  for(var k = 0; k < pills.length; k++){
+    pills[k].classList.toggle('on', pills[k].getAttribute('data-s') === name);
+  }
+}
+
+function showCard(i, scroll){
+  ACTIVE = i;
+  var cards = document.querySelectorAll('.card');
+  for(var k = 0; k < cards.length; k++){
+    cards[k].classList.toggle('active', cards[k].getAttribute('data-i') === String(i));
+  }
+  var g = groupOf(i);
+  var listNow = deckIdxs();
+  var at = listNow.indexOf(i);
+  var pg = document.getElementById('prog');
+  if(pg) pg.textContent = (at < 0 ? '\u2014' : (pad2(at + 1) + ' / ' + pad2(listNow.length)));
+  setPill(g.name);
+  cur(i).seen = true;
+  setEmpty(false);
+
+  var card = document.querySelector('.card[data-i="' + i + '"]');
+  if(card){
+    card.style.transition = 'none';
+    sizeCard(card);
+    requestAnimationFrame(function(){ card.style.transition = ''; });
+  }
+  if(scroll && window.scrollY > 0) window.scrollTo({top:0, behavior:'smooth'});
+  saveState();
+}
+
+function step(d){
+  var list = deckIdxs();
+  if(!list.length) return;
+  var n = list.length;
+  /* 按「在序列里的位置」走，不按索引大小比较——
+     序列顺序来自 GROUPS，与索引大小无关。 */
+  var at = list.indexOf(ACTIVE);
+  if(at < 0) at = (d > 0 ? -1 : 0);
+  var ni = ((at + (d > 0 ? 1 : -1)) % n + n) % n;
+  showCard(list[ni], true);
+}
+
+/* ---------------- 筛选：全部 / 未掌握 / 未评过 / 已掌握 ---------------- */
+var FLT = 'all';
+var FLT_LABEL = {all:'全部', todo:'未掌握', new:'未评过', done:'已掌握'};
+
+function fltMatch(i){
+  var c = DATA[i];
+  var mode = c.mode || 'solve';
+  if(MODE_FLT !== 'all' && mode !== MODE_FLT) return false;
+  if(BLOCK_FLT !== 'all'){
+    var bs = c.block || [], ok = false;
+    for(var k = 0; k < bs.length; k++){ if(bs[k] === BLOCK_FLT){ ok = true; break; } }
+    if(!ok) return false;
+  }
+  var r = cur(i).rating;
+  if(FLT === 'todo') return r === 'vague' || r === 'forgot';
+  if(FLT === 'new')  return !r;
+  if(FLT === 'done') return r === 'good';
+  return true;
+}
+function deckIdxs(){
+  /* 按「分组展示顺序」拼接，不是按数组索引升序。
+     否则一张排在文件末尾、却属于前面科目的卡（如 08 里的判别卡），
+     翻页时永远跳过它。 */
+  var a = [];
+  GROUPS.forEach(function(g){
+    for(var j = 0; j < g.idxs.length; j++){ if(fltMatch(g.idxs[j])) a.push(g.idxs[j]); }
+  });
+  return a;
+}
+function fltCounts(){
+  var c = {all:DATA.length, todo:0, new:0, done:0};
+  for(var i = 0; i < DATA.length; i++){
+    var r = cur(i).rating;
+    if(!r) c.new++; else if(r === 'good') c.done++; else c.todo++;
+  }
+  return c;
+}
+function refreshFltOptions(){
+  var sel = document.getElementById('flt');
+  if(!sel) return;
+  var c = fltCounts();
+  for(var k = 0; k < sel.options.length; k++){
+    var op = sel.options[k];
+    op.textContent = FLT_LABEL[op.value] + ' · ' + c[op.value];
+  }
+  sel.value = FLT;
+  sel.classList.toggle('on', FLT !== 'all');
+  var bsel = document.getElementById('blockflt');
+  if(bsel){
+    bsel.value = BLOCK_FLT;
+    bsel.classList.toggle('on', BLOCK_FLT !== 'all');
+  }
+  var mps = document.querySelectorAll('.mpill');
+  for(var mi = 0; mi < mps.length; mi++){
+    mps[mi].classList.toggle('on', mps[mi].getAttribute('data-mode') === MODE_FLT);
+  }
+  syncAutoBtn();
+}
+function syncAutoBtn(){
+  var b = document.getElementById('autobtn');
+  if(b) b.classList.toggle('on', AUTOSCROLL);
+}
+function setEmpty(on){
+  var e = document.getElementById('empty');
+  if(!e) return;
+  if(on){
+    e.innerHTML = '这一组筛选下暂时没有卡片。<br>换个问法、组块或掌握程度再看看。';
+  }
+  e.classList.toggle('on', !!on);
+}
+function applyFilter(){
+  refreshFltOptions();
+  GROUPS.forEach(function(g){
+    var n = 0;
+    for(var j = 0; j < g.idxs.length; j++){ if(fltMatch(g.idxs[j])) n++; }
+    var pill = document.querySelector('.pill[data-s="' + g.name + '"]');
+    if(pill) pill.textContent = g.name + ' · ' + n;
+  });
+  var list = deckIdxs();
+  if(MODE === 'one'){
+    if(!list.length){
+      var cs = document.querySelectorAll('.card');
+      for(var k = 0; k < cs.length; k++) cs[k].classList.remove('active');
+      var pg = document.getElementById('prog');
+      if(pg) pg.textContent = '\u2014';
+      setEmpty(true);
+      return;
+    }
+    setEmpty(false);
+    if(list.indexOf(ACTIVE) < 0) ACTIVE = list[0];
+    showCard(ACTIVE, false);
+  }else{
+    var cards = document.querySelectorAll('.card');
+    for(var b = 0; b < cards.length; b++){
+      var i = parseInt(cards[b].getAttribute('data-i'), 10);
+      cards[b].classList.toggle('hid', !fltMatch(i));
+    }
+    GROUPS.forEach(function(g){
+      var n = 0;
+      for(var j = 0; j < g.idxs.length; j++){ if(fltMatch(g.idxs[j])) n++; }
+      var sec = document.getElementById('sec-' + g.name);
+      if(sec){
+        sec.classList.toggle('hid', n === 0);
+        var em = sec.querySelector('em');
+        if(em) em.textContent = n + ' 张';
+      }
+    });
+    setEmpty(list.length === 0);
+    sizeAll(); spy();
+  }
+  renderModeGuide();
+}
+
+/* ---------------- 学习进度：存 localStorage（按卡片 id 存，重新构建也不丢） ---------------- */
+var STORE_KEY = 'cuoti_ch1_public_demo_v1';
+var CAN_STORE = (function(){
+  try{ window.localStorage.setItem('__t', '1'); window.localStorage.removeItem('__t'); return true; }
+  catch(e){ return false; }
+})();
+
+function saveState(){
+  if(!CAN_STORE) return;
+  try{
+    var ratings = {}, seen = [];
+    for(var i = 0; i < DATA.length; i++){
+      var st = cur(i);
+      if(st.rating) ratings[DATA[i].id] = st.rating;
+      if(st.seen) seen.push(DATA[i].id);
+    }
+    window.localStorage.setItem(STORE_KEY,
+      JSON.stringify({v:1, pos:ACTIVE, mode:MODE, flt:FLT, auto:AUTOSCROLL,
+                      modeFlt:MODE_FLT, blockFlt:BLOCK_FLT,
+                      ratings:ratings, seen:seen}));
+  }catch(e){}
+}
+
+function loadState(){
+  if(!CAN_STORE) return;
+  var o;
+  try{ o = JSON.parse(window.localStorage.getItem(STORE_KEY) || 'null'); }catch(e){ o = null; }
+  if(!o) return;
+  var byId = {};
+  for(var i = 0; i < DATA.length; i++) byId[DATA[i].id] = i;
+  if(o.ratings){ for(var id in o.ratings){ if(id in byId) cur(byId[id]).rating = o.ratings[id]; } }
+  if(o.seen && o.seen.length){
+    for(var s = 0; s < o.seen.length; s++){ if(o.seen[s] in byId) cur(byId[o.seen[s]]).seen = true; }
+  }
+  if(o.mode === 'all' || o.mode === 'one') MODE = o.mode;
+  if(o.flt && FLT_LABEL[o.flt]) FLT = o.flt;
+  var modeOk = {all:1, solve:1, link:1, pick:1, family:1, transfer:1};
+  if(o.modeFlt && modeOk[o.modeFlt]) MODE_FLT = o.modeFlt;
+  if(o.blockFlt === 'all') BLOCK_FLT = 'all';
+  else if(typeof o.blockFlt === 'string' && o.blockFlt){
+    var hitB = false;
+    for(var bi = 0; bi < DATA.length && !hitB; bi++){
+      var bbs = DATA[bi].block || [];
+      for(var bk = 0; bk < bbs.length; bk++) if(bbs[bk] === o.blockFlt) hitB = true;
+    }
+    if(hitB) BLOCK_FLT = o.blockFlt;
+  }
+  if(typeof o.auto === 'boolean') AUTOSCROLL = o.auto;
+  if(typeof o.pos === 'number' && o.pos >= 0 && o.pos < DATA.length) ACTIVE = o.pos;
+}
+
+function resetProgress(){
+  var n = 0;
+  for(var i = 0; i < DATA.length; i++){ if(cur(i).rating || cur(i).seen) n++; }
+  if(n && !window.confirm('清空全部学习进度？（共 ' + n + ' 张卡有记录）')) return;
+  STATE = {}; ACTIVE = 0; FLT = 'all'; MODE_FLT = 'all'; BLOCK_FLT = 'all'; MODE = 'one';
+  if(CAN_STORE){ try{ window.localStorage.removeItem(STORE_KEY); }catch(e){} }
+  document.body.classList.toggle('one', true);
+  var mb = document.getElementById('modebtn');
+  if(mb) mb.textContent = '全览';
+
+  var cards = document.querySelectorAll('.card');
+  for(var k = 0; k < cards.length; k++){
+    var card = cards[k];
+    card.classList.remove('flipped', 'r-good', 'r-vague', 'r-forgot', 'hid', 'active');
+    var rv = card.querySelectorAll('.backbody .rv');
+    for(var q = 0; q < rv.length; q++) rv[q].classList.toggle('off', q > 0);
+    var qo = card.querySelector('.qorig');
+    if(qo) qo.classList.remove('qc');
+    var more = card.querySelector('.more');
+    if(more) more.classList.remove('off');
+    var btns = card.querySelectorAll('.rate button');
+    for(var b = 0; b < btns.length; b++) btns[b].classList.remove('on');
+  }
+  applyFilter();
+  window.scrollTo({top:0});
+}
+
+function applyMode(){
+  document.body.classList.toggle('one', MODE === 'one');
+  var mb = document.getElementById('modebtn');
+  if(mb) mb.textContent = (MODE === 'one' ? '全览' : '单张');
+  if(MODE === 'all'){
+    var cards = document.querySelectorAll('.card');
+    for(var k = 0; k < cards.length; k++) cards[k].classList.remove('active');
+  }
+  applyFilter();
+  if(MODE === 'one') window.scrollTo({top:0});
+  saveState();
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(!t.closest) t = t.parentNode;
+
+  var img = t.closest('.figwrap img');
+  if(img){ lbOpen(img.getAttribute('src')); return; }
+
+  var rb = t.closest('.rate button');
+  if(rb){
+    var card0 = rb.closest('.card');
+    var i0 = parseInt(card0.getAttribute('data-i'), 10);
+    var r = rb.getAttribute('data-r');
+    var st0 = cur(i0);
+    var wasOn = (st0.rating === r);
+    st0.rating = wasOn ? null : r;
+    paint(i0);
+    refreshFltOptions();
+    saveState();
+    /* 单张模式下自评后自动进入下一张（取消自评则不跳） */
+    if(MODE === 'one' && !wasOn && i0 === ACTIVE){
+      setTimeout(function(){ if(MODE === 'one' && ACTIVE === i0) step(1); }, 450);
+    }
+    return;
+  }
+
+  if(t.closest('.flipbtn') || t.closest('.collapse')){
+    var c1 = t.closest('.card');
+    var i1 = parseInt(c1.getAttribute('data-i'), 10);
+    flipTo(i1, !cur(i1).flipped);
+    return;
+  }
+  if(t.closest('.reveal')){
+    var c2 = t.closest('.card');
+    flipTo(parseInt(c2.getAttribute('data-i'), 10), true);
+    return;
+  }
+
+  /* 点「原题」条头只收起／展开原题，不翻面、不揭晓下一段 */
+  if(t.closest('.qorig .qh')){
+    var cq = t.closest('.card');
+    var iq = parseInt(cq.getAttribute('data-i'), 10);
+    var sq = cur(iq);
+    sq.qc = !sq.qc;
+    paint(iq);
+    return;
+  }
+
+  var card = t.closest('.card');
+  if(card){
+    var i2 = parseInt(card.getAttribute('data-i'), 10);
+    if(cur(i2).flipped) revealNext(i2); else flipTo(i2, true);
+  }
+});
+
+var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+function lbOpen(src){ lbimg.setAttribute('src', src); lb.classList.add('on'); }
+lb.addEventListener('click', function(){ lb.classList.remove('on'); lbimg.setAttribute('src', ''); });
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ lb.classList.remove('on'); lbimg.setAttribute('src', ''); return; }
+  if(MODE !== 'one') return;
+  var ae = document.activeElement;
+  var inField = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); step(1); return; }
+  if(e.key === 'ArrowLeft'  || e.key === 'PageUp'){ e.preventDefault(); step(-1); return; }
+  if(e.key === ' ' || e.key === 'Spacebar'){
+    if(inField || (ae && ae.tagName === 'BUTTON')) return;   /* 别和按钮的默认行为打架 */
+    e.preventDefault();
+    var st = cur(ACTIVE);
+    if(st.flipped) revealNext(ACTIVE); else flipTo(ACTIVE, true);
+  }
+});
+
+function spy(){
+  var name;
+  if(MODE === 'one'){ name = groupOf(ACTIVE).name; }
+  else{
+    var y = window.scrollY + 130; name = GROUPS[0].name;
+    GROUPS.forEach(function(g){
+      var el = document.getElementById('sec-' + g.name);
+      if(el && el.offsetTop <= y) name = g.name;
+    });
+  }
+  setPill(name);
+}
+
+document.getElementById('topnav').addEventListener('click', function(e){
+  var t = e.target;
+  if(!t.closest) t = t.parentNode;
+  if(t.closest('#prev')){ step(-1); return; }
+  if(t.closest('#next')){ step(1); return; }
+  if(t.closest('#modebtn')){ MODE = (MODE === 'one' ? 'all' : 'one'); applyMode(); return; }
+  if(t.closest('#resetbtn')){ resetProgress(); return; }
+  if(t.closest('#autobtn')){
+    AUTOSCROLL = !AUTOSCROLL;
+    syncAutoBtn();
+    saveState();
+    return;
+  }
+  if(t.closest('summary')){
+    setTimeout(function(){ syncNavH(); sizeAll(); }, 0);
+    return;
+  }
+  var mp = t.closest('.mpill');
+  if(mp){
+    MODE_FLT = mp.getAttribute('data-mode') || 'all';
+    applyFilter();
+    if(MODE === 'one') window.scrollTo({top:0});
+    saveState();
+    return;
+  }
+
+  var p = t.closest('.pill');
+  if(!p) return;
+  var name = p.getAttribute('data-s');
+  if(MODE === 'one'){
+    var found = -1;
+    for(var k = 0; k < GROUPS.length; k++){
+      if(GROUPS[k].name === name){
+        for(var j = 0; j < GROUPS[k].idxs.length; j++){
+          if(fltMatch(GROUPS[k].idxs[j])){ found = GROUPS[k].idxs[j]; break; }
+        }
+        break;
+      }
+    }
+    if(found >= 0) showCard(found, true);
+    return;
+  }
+  var el = document.getElementById('sec-' + name);
+  if(el) window.scrollTo({top: el.offsetTop - 66, behavior:'smooth'});
+});
+
+document.getElementById('topnav').addEventListener('change', function(e){
+  var t = e.target;
+  if(t && (t.id === 'flt' || t.id === 'blockflt')){
+    if(t.id === 'flt') FLT = t.value;
+    if(t.id === 'blockflt') BLOCK_FLT = t.value;
+    applyFilter();
+    if(MODE === 'one') window.scrollTo({top:0});
+    saveState();
+  }
+});
+
+window.addEventListener('scroll', spy, {passive:true});
+window.addEventListener('resize', function(){ syncNavH(); sizeAll(); spy(); });
+window.addEventListener('load', function(){
+  syncNavH();
+  sizeAll();
+  document.querySelectorAll('img').forEach(function(im){
+    if(!im.complete) im.addEventListener('load', sizeAll);
+  });
+});
+
+loadState();
+render();
+applyMode();
+</script>
+</body>
+</html>

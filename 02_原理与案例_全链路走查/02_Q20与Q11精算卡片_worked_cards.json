@@ -1,0 +1,323 @@
+[
+  {
+    "id": "M-Q20-SOLVE",
+    "title": "Q20 · 三棱柱：线面平行、二面角与点面距",
+    "mode": "solve",
+    "block": [
+      "面面平行推线面平行",
+      "向量法求二面角（判锐钝）",
+      "点面距不写平面方程"
+    ],
+    "kp": [
+      "M-B4-11.3.3",
+      "M-X1-1.1.3-K03",
+      "M-X1-1.2.2-K01",
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.5-K02"
+    ],
+    "front": "<div class=\"q\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为线段 A₁C₁ 上的一点。\n\n（Ⅰ）求证：B₁M ∥ 平面 ABC；\n（Ⅱ）若 M 为 A₁C₁ 的中点，求二面角 B-MC-A₁ 的余弦值；\n（Ⅲ）在（Ⅱ）的条件下，求点 A₁ 到平面 BCM 的距离。<div style=\"margin:12px 0 4px;text-align:center\"><svg viewBox=\"0 0 300 220\" style=\"width:100%;max-width:290px;height:auto;display:block;margin:0 auto\"><polygon points=\"150,185 245,155 150,42\" fill=\"#185FA5\" fill-opacity=\"0.12\" stroke=\"#185FA5\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><g fill=\"none\" stroke=\"#3A3A34\" stroke-width=\"1.4\" stroke-linejoin=\"round\"><path d=\"M75,155 L150,185 L245,155\"/><path d=\"M75,155 L245,155\" stroke-dasharray=\"4 3\" stroke=\"#8A8A80\"/><path d=\"M75,55 L150,85 L245,55 Z\"/><path d=\"M75,155 L75,55 M150,185 L150,85 M245,155 L245,55\"/></g><path d=\"M150,85 L160,55\" stroke=\"#C77B1E\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"160\" cy=\"55\" r=\"3.2\" fill=\"#C77B1E\"/><g font-size=\"13\" fill=\"#3A3A34\" text-anchor=\"middle\" font-family=\"-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif\"><text x=\"62\" y=\"160\">A</text><text x=\"150\" y=\"203\">B</text><text x=\"258\" y=\"160\">C</text><text x=\"60\" y=\"54\">A₁</text><text x=\"150\" y=\"101\">B₁</text><text x=\"260\" y=\"54\">C₁</text><text x=\"162\" y=\"42\" fill=\"#C77B1E\">M</text></g></svg></div><div style=\"font-size:12px;color:#8A8A80;text-align:center\">直三棱柱 ABC-A₁B₁C₁：AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 在 A₁C₁ 上</div></div>",
+    "back": {
+      "segs": [
+        {
+          "h": "（Ⅰ）① 面面平行直接推线面平行",
+          "t": "由棱柱性质，上、下底面互相平行：平面 A₁B₁C₁ ∥ 平面 ABC。\n点 B₁ 为上底面顶点，点 M 在线段 A₁C₁ 上 ⇒ 直线 B₁M ⊂ 平面 A₁B₁C₁。\n由平面与平面平行的定义及基本性质（平行平面无公共点 ⇒ 一平面内任意直线平行于另一平面），得 <b>B₁M ∥ 平面 ABC</b>。"
+        },
+        {
+          "h": "（Ⅱ）② 证三线两两垂直并建系写坐标",
+          "t": "因为 AA₁ ⊥ 平面 ABC，且 AB、AC ⊂ 平面 ABC，所以 AA₁ ⊥ AB、AA₁ ⊥ AC；又已知 AB ⊥ AC，故 AB、AC、AA₁ 两两互相垂直。\n以 A 为原点，→AB、→AC、→AA₁ 方向分别为 x、y、z 轴正方向建立空间直角坐标系 A-xyz：\nA(0,0,0)、B(1,0,0)、C(0,1,0)、A₁(0,0,1)、C₁(0,1,1)。\nM 为 A₁C₁ 中点 ⇒ <b>M(0, 1/2, 1)</b>。"
+        },
+        {
+          "h": "（Ⅱ）③ 求两个平面的法向量",
+          "t": "平面 A₁CM：三点 A₁(0,0,1)、C(0,1,0)、M(0,1/2,1) 的横坐标全为 0，即平面 A₁CM 为 yOz 坐标平面（x = 0），取法向量 <b>n₁ = →AB = (1, 0, 0)</b>。\n平面 BCM：→BM = (−1, 1/2, 1)，→BC = (−1, 1, 0)。设法向量 n = (x, y, z)，由 n·→BM = 0 与 n·→BC = 0 得：\n−x + (1/2)y + z = 0，−x + y = 0 ⇒ y = x，z = x/2。\n令 x = 2 取最简整数解 ⇒ <b>n = (2, 2, 1)</b>，|n| = √(4 + 4 + 1) = 3。"
+        },
+        {
+          "h": "（Ⅱ）④ 算余弦并判锐钝定符号",
+          "t": "cos⟨n₁, n⟩ = (n₁·n) ÷ (|n₁||n|) = (1×2 + 0 + 0) ÷ (1×3) = 2/3。\n结合图形（并将 B − M 与 A₁ − M 向垂直于棱 MC 的平面投影验算，两半平面有向射线夹角余弦为 +2/3 > 0），确认二面角 B-MC-A₁ 为<b>锐角</b>。\n故二面角 B-MC-A₁ 的余弦值为 <b>2/3</b>。"
+        },
+        {
+          "h": "（Ⅲ）⑤ 点面距不写平面方程 + 双路径验算",
+          "t": "直接沿用（Ⅱ）中平面 BCM 的整数法向量 n = (2, 2, 1)（|n| = 3），在平面 BCM 内取点 B(1,0,0)：\n→A₁B = B − A₁ = (1, 0, −1)。\n代入点到平面距离公式 d = |→A₁B·n| ÷ |n| = |1×2 + 0×2 + (−1)×1| ÷ 3 = |2 − 1| ÷ 3 = <b>1/3</b>。\n交叉验算：\n· 换面内点 M：→A₁M = (0, 1/2, 0) ⇒ |→A₁M·n| ÷ |n| = 1/3 ✔；\n· 等体积法：S(△A₁CM) = 1/4、高 AB = 1 ⇒ V = 1/12；S(△BCM) = (1/2)|→BM × →BC| = 3/4 ⇒ d = 3V ÷ S(△BCM) = 1/3 ✔。"
+        }
+      ],
+      "fig": {
+        "kind": "flow",
+        "t": "骨架：面面平行 → 建系双法向量 → 判锐钝 → 点面投影",
+        "steps": [
+          "（Ⅰ）平面 A₁B₁C₁ ∥ 平面 ABC 且 B₁M ⊂ 上底面 ⇒ B₁M ∥ 平面 ABC",
+          "（Ⅱ）证 AB、AC、AA₁ 两两垂直，以 A 为原点建系得 M(0, 1/2, 1)",
+          "（Ⅱ）平面 A₁CM 即 x=0 取 n₁=(1,0,0)；平面 BCM 解方程取整 n=(2,2,1)",
+          "（Ⅱ）cos⟨n₁, n⟩ = 2/3，结合图形确认为锐角 ⇒ 余弦值 2/3",
+          "（Ⅲ）取面内点 B 得 →A₁B=(1,0,-1) ⇒ d = |→A₁B·n| / |n| = 1/3"
+        ],
+        "note": "（Ⅲ）统一沿用整数法向量 n=(2,2,1)，并保证连线向量一端为目标点 A₁、另一端落在平面 BCM 内。"
+      }
+    },
+    "kp_ids": [
+      "M-B4-11.3.3",
+      "M-X1-1.1.3-K03",
+      "M-X1-1.2.2-K01",
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.5-K02"
+    ],
+    "kp_detail": {
+      "primary": {
+        "kp_id": "M-B4-11.3.3",
+        "section": "11.3.3",
+        "title": "平面与平面平行"
+      },
+      "related": [
+        {
+          "type": "前置",
+          "section": "1.1.3",
+          "title": "空间向量的坐标与空间直角坐标系 · 坐标下的平行、垂直与空间直角坐标系"
+        },
+        {
+          "type": "前置",
+          "section": "1.2.2",
+          "title": "空间中的平面与空间向量 · 平面的法向量"
+        },
+        {
+          "type": "前置",
+          "section": "1.2.4",
+          "title": "二面角 · 二面角及其向量求法"
+        },
+        {
+          "type": "前置",
+          "section": "1.2.5",
+          "title": "空间中的距离 · 点到直线、点到平面及平行距离"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M-Q11-SOLVE",
+    "title": "Q11 · 刍甍二面角（几何法）",
+    "mode": "solve",
+    "block": [
+      "几何法求二面角"
+    ],
+    "kp": [
+      "M-X1-1.2.4-K01",
+      "M-B4-11.3.2"
+    ],
+    "front": "<div class=\"q\">刍甍（chúméng）是中国古代算数中的一种几何体，它是底面为矩形的屋脊状的楔体。现有一个刍甍（如图），底面 BCDE 为矩形，且 BC = 3，BD = √13，AF ∥ 平面 BCDE，△ABE 和 △CDF 为全等的正三角形，AF = 1，则平面 ABE 和底面 BCDE 的夹角的余弦值为（　　）\n\nA. 1/3　　B. √3/3　　C. √2/2　　D. √3/2<div style=\"margin:12px 0 4px;text-align:center\"><svg viewBox=\"0 0 320 195\" style=\"width:100%;max-width:300px;height:auto;display:block;margin:0 auto\"><polygon points=\"128,48 192,48 250,132 70,132\" fill=\"#185FA5\" fill-opacity=\"0.10\" stroke=\"#185FA5\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><g fill=\"none\" stroke=\"#3A3A34\" stroke-width=\"1.4\" stroke-linejoin=\"round\"><path d=\"M42,162 L222,162 L278,102\"/><path d=\"M42,162 L98,102 L278,102\" stroke-dasharray=\"4 3\" stroke=\"#8A8A80\"/><path d=\"M42,162 L128,48 L98,102 M222,162 L192,48 L278,102 M128,48 L192,48\"/></g><path d=\"M70,132 L128,48 M70,132 L250,132 M128,48 L128,132\" stroke=\"#C77B1E\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"70\" cy=\"132\" r=\"2.8\" fill=\"#C77B1E\"/><circle cx=\"250\" cy=\"132\" r=\"2.8\" fill=\"#C77B1E\"/><circle cx=\"128\" cy=\"132\" r=\"2.5\" fill=\"#C77B1E\"/><g font-size=\"12.5\" fill=\"#3A3A34\" text-anchor=\"middle\" font-family=\"-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif\"><text x=\"32\" y=\"174\">B</text><text x=\"226\" y=\"177\">C</text><text x=\"290\" y=\"104\">D</text><text x=\"92\" y=\"95\">E</text><text x=\"125\" y=\"38\">A</text><text x=\"196\" y=\"38\">F</text><text x=\"58\" y=\"132\" fill=\"#C77B1E\">G</text><text x=\"263\" y=\"135\" fill=\"#C77B1E\">H</text><text x=\"128\" y=\"148\" fill=\"#C77B1E\">O</text></g></svg></div><div style=\"font-size:12px;color:#8A8A80;text-align:center\">矩形底面 BCDE（BC=3, BD=√13），屋脊 AF=1 且 AF∥底面；G、H 分别为 BE、CD 中点</div></div>",
+    "back": {
+      "segs": [
+        {
+          "h": "① 先用勾股定理补出棱长与正三角形的高",
+          "t": "在矩形 BCDE 中，BC = 3，对角线 BD = √13，由勾股定理得：\nBE = CD = √(BD² − BC²) = √(13 − 9) = 2。\n因为 △ABE 与 △CDF 为全等正三角形且边长为 2，设 G、H 分别为 BE、CD 中点，则高：\n<b>AG = HF = (√3 / 2) × 2 = √3</b>。"
+        },
+        {
+          "h": "② 找公共棱并在双半平面内作垂线，定出平面角",
+          "t": "平面 ABE 与底面 BCDE 的公共棱为 <b>BE</b>。\n· 在平面 ABE 内：△ABE 为正三角形、G 为 BE 中点 ⇒ <b>AG ⊥ BE</b>；\n· 在底面 BCDE 内：G、H 为矩形对边中点 ⇒ GH ∥ BC 且 GH = BC = 3；又 BC ⊥ BE ⇒ <b>GH ⊥ BE</b>。\n两条过棱上同一点 G 且分别位于两半平面内的射线均垂直于棱 BE ⇒ <b>∠AGH 为所求二面角的平面角</b>。"
+        },
+        {
+          "h": "③ 用线面平行性质定理证等腰梯形 AFHG",
+          "t": "由已知 AF ∥ 平面 BCDE，且 AF ⊂ 平面 AFHG，平面 AFHG ∩ 平面 BCDE = GH。\n根据<b>线面平行的性质定理</b>，得 <b>AF ∥ GH</b>。\n又 AG = HF = √3 且 AF = 1 ≠ GH = 3，故四边形 AFHG 为<b>等腰梯形</b>。"
+        },
+        {
+          "h": "④ 作高抽直角三角形读余弦 + 坐标交叉验算",
+          "t": "过 A 作 AO ⊥ GH 于点 O，由等腰梯形对称性得：\nOG = (GH − AF) ÷ 2 = (3 − 1) ÷ 2 = 1。\n在 Rt△AOG 中，∠AGO = ∠AGH，且题目所求两平面夹角范围为 [0°, 90°]：\ncos ∠AGH = OG ÷ AG = 1 ÷ √3 = <b>√3/3</b>，故选 <b>B</b>。\n（三维坐标交叉验算：取 B(0,0,0)、E(0,2,0)、C(3,0,0)、A(1,1,√2)，平面 ABE 法向量 (−2√2, 0, 2) 与底面法向量 (0,0,1) 夹角余弦同为 √3/3 ✔。）"
+        }
+      ],
+      "fig": {
+        "kind": "flow",
+        "t": "骨架：补棱长 → 双侧作垂造角 → 抽等腰梯形 → 读余弦",
+        "steps": [
+          "矩形勾股补边：BE = √(13 − 9) = 2 ⇒ 正三角形高 AG = HF = √3",
+          "找公共棱 BE，取中点 G 得 AG ⊥ BE、GH ⊥ BE ⇒ 平面角 ∠AGH",
+          "线面平行性质定理证 AF ∥ GH ⇒ 等腰梯形 AFHG（AF=1，GH=3）",
+          "作高 AO ⊥ GH 得 OG = (3−1)/2 = 1 ⇒ cos∠AGH = OG/AG = √3/3"
+        ],
+        "note": "空间夹角通过等腰梯形 AFHG 转化为平面直角三角形 AOG 的邻边比斜边。"
+      }
+    },
+    "kp_ids": [
+      "M-X1-1.2.4-K01",
+      "M-B4-11.3.2"
+    ],
+    "kp_detail": {
+      "primary": {
+        "kp_id": "M-X1-1.2.4-K01",
+        "section": "1.2.4",
+        "title": "二面角 · 二面角及其向量求法"
+      },
+      "related": [
+        {
+          "type": "前置",
+          "section": "11.3.2",
+          "title": "直线与平面平行 · 性质定理"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M-LINK-DIHEDRAL-2WAY",
+    "title": "S-二面角双路对照：Q20 向量法 vs Q11 几何法",
+    "mode": "link",
+    "block": [
+      "向量法求二面角（判锐钝）",
+      "几何法求二面角"
+    ],
+    "kp": [
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.2-K01",
+      "M-B4-11.3.2"
+    ],
+    "front": "<div class=\"q\"><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q20(Ⅱ)</span><span class=\"smeta\">三棱柱中的二面角 B-MC-A₁</span></div><div class=\"stxt\">如图，在三棱柱 ABC-A₁B₁C₁ 中，AA₁ ⊥ 平面 ABC，AB ⊥ AC，AB = AC = AA₁ = 1，M 为 A₁C₁ 的中点，求二面角 B-MC-A₁ 的余弦值。</div></div><div class=\"src\"><div class=\"srch\"><span class=\"stag\">Q11</span><span class=\"smeta\">刍甍中的平面夹角</span></div><div class=\"stxt\">现有一个刍甍，底面 BCDE 为矩形，BC = 3，BD = √13，AF ∥ 平面 BCDE，△ABE 和 △CDF 为全等的正三角形，AF = 1，则平面 ABE 和底面 BCDE 的夹角的余弦值为（　　）\n\nA. 1/3　　B. √3/3　　C. √2/2　　D. √3/2</div></div><div class=\"ask\">两道题都要求两个平面所成角的余弦值，分别依据什么几何信号决定走「向量法」还是「几何法」？两类问法在取值范围上有何区别？</div></div>",
+    "back": {
+      "segs": [
+        {
+          "h": "① 选路判据：先扫「公共棱对称点」与「三线两两垂直」",
+          "t": "· 看 <b>Q11（刍甍）</b>：公共棱 BE 两侧分别是正三角形 △ABE 与矩形底面 BCDE，取棱中点 G 可一步同时拿到 AG ⊥ BE 与 GH ⊥ BE，且两侧对称给出等腰梯形 AFHG ⇒ 优先走<b>几何法</b>，三步直出平面角。\n· 看 <b>Q20(Ⅱ)（三棱柱）</b>：公共棱 MC 斜跨侧面，棱上无现成对称垂足；但顶点 A 处天然给出 AA₁ ⊥ AB、AA₁ ⊥ AC、AB ⊥ AC 三线两两垂直 ⇒ 优先走<b>向量法</b>，把空间角转化为法向量点积。"
+        },
+        {
+          "h": "② 核心动作对照：造平面角 vs 求法向量",
+          "t": "· 几何法动作链：找公共棱 → 在棱上取点向两面各作垂线 → 抽进平面三角形/梯形算边长比。\n· 向量法动作链：证三线两两垂直建系 → 写坐标 → 求两平面法向量（先查坐标平面捷径）→ 代余弦公式。"
+        },
+        {
+          "h": "③ 术语与范围分岔（教材 1.2.4 权威约定）",
+          "t": "人教B版选择性必修第一册 1.2.4 明确区分两种问法：\n· <b>二面角 A-l-B</b>（如 Q20(Ⅱ)）：范围 [0°, 180°]，算出法向量夹角 |cos| 后必须结合图形判定锐角或钝角，决定余弦值为正或负；\n· <b>两个相交平面所成的角（夹角）</b>（如 Q11）：范围 [0°, 90°]，余弦值必非负。"
+        },
+        {
+          "h": "④ 复合题的连带收益判据",
+          "t": "若解答题后续小问还要求线面角、点到平面距离或动点存在性（如 Q20(Ⅲ) 求点 A₁ 到平面 BCM 的距离），一旦已建系并求出平面法向量 n = (2, 2, 1)，后续小问可直接复用同一法向量一步投影得出距离，综合计算量更低。"
+        }
+      ],
+      "fig": {
+        "kind": "compare",
+        "t": "骨架：二面角双路选型对照（Q11 几何法 vs Q20 向量法）",
+        "a": {
+          "t": "几何法（Q11 刍甍）",
+          "l": [
+            "信号：棱上有对称中点，双侧垂线一步到位",
+            "动作：找棱 BE → 取中点 G 作双垂 → 抽等腰梯形",
+            "范围：问「两平面夹角」∈ [0°, 90°]，余弦非负"
+          ]
+        },
+        "b": {
+          "t": "向量法（Q20 三棱柱）",
+          "l": [
+            "信号：三线两两垂直易建系，棱 MC 缺对称垂足",
+            "动作：建系 → 双法向量 (1,0,0) 与 (2,2,1) → 算夹角",
+            "范围：问「二面角 B-MC-A₁」∈ [0°, 180°]，须判锐钝"
+          ]
+        },
+        "note": "先查棱上有无现成双垂足，再查能否直接建系；后续小问若需算点面距，向量法可一次复用。"
+      }
+    },
+    "kp_ids": [
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.2-K01",
+      "M-B4-11.3.2"
+    ],
+    "kp_detail": {
+      "primary": {
+        "kp_id": "M-X1-1.2.4-K01",
+        "section": "1.2.4",
+        "title": "二面角 · 二面角及其向量求法"
+      },
+      "related": [
+        {
+          "type": "前置",
+          "section": "1.2.2",
+          "title": "空间中的平面与空间向量 · 平面的法向量"
+        },
+        {
+          "type": "前置",
+          "section": "11.3.2",
+          "title": "直线与平面平行 · 性质定理"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M-TRANSFER-PYRAMID-VEC",
+    "title": "T1 · 迁移变式：四棱锥钝二面角与点面距",
+    "mode": "transfer",
+    "block": [
+      "向量法求二面角（判锐钝）",
+      "点面距不写平面方程"
+    ],
+    "kp": [
+      "M-X1-1.1.3-K03",
+      "M-X1-1.2.2-K01",
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.5-K02"
+    ],
+    "front": "<div class=\"q\">【同结构换载体 · 迁移变式】如图，在四棱锥 P-ABCD 中，PA ⊥ 平面 ABCD，底面 ABCD 为直角梯形，AB ⊥ AD，BC ∥ AD，PA = AB = AD = 2，BC = 1，E 为棱 PD 的中点。\n\n（1）求二面角 E-AC-B 的余弦值；\n（2）求点 P 到平面 EAC 的距离。<div style=\"margin:12px 0 4px;text-align:center\"><svg viewBox=\"0 0 300 220\" style=\"width:100%;max-width:290px;height:auto;display:block;margin:0 auto\"><polygon points=\"70,155 200,170 155,95\" fill=\"#185FA5\" fill-opacity=\"0.14\" stroke=\"#185FA5\" stroke-width=\"1.4\"/><g fill=\"none\" stroke=\"#3A3A34\" stroke-width=\"1.4\" stroke-linejoin=\"round\"><path d=\"M70,155 L145,190 L200,170 L240,145\"/><path d=\"M70,155 L240,145\" stroke-dasharray=\"4 3\" stroke=\"#8A8A80\"/><path d=\"M70,155 L70,45 L145,190 M70,45 L200,170 M70,45 L240,145\"/></g><path d=\"M70,155 L200,170\" stroke=\"#C77B1E\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"95\" r=\"3.2\" fill=\"#C77B1E\"/><g font-size=\"13\" fill=\"#3A3A34\" text-anchor=\"middle\" font-family=\"-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif\"><text x=\"57\" y=\"160\">A</text><text x=\"145\" y=\"208\">B</text><text x=\"212\" y=\"180\">C</text><text x=\"253\" y=\"148\">D</text><text x=\"68\" y=\"34\">P</text><text x=\"168\" y=\"88\" fill=\"#C77B1E\">E</text></g></svg></div><div style=\"font-size:12px;color:#8A8A80;text-align:center\">四棱锥 P-ABCD：PA ⊥ 底面 ABCD，AB ⊥ AD，BC ∥ AD，PA=AB=AD=2，BC=1，E 为 PD 中点</div></div>",
+    "back": {
+      "segs": [
+        {
+          "h": "① 同构映射：几何体从三棱柱换成四棱锥，骨架不变",
+          "t": "与母题 Q20 相比，表层载体由直三棱柱换为直角梯形底面的四棱锥，但底层动作链完全同构：\n· PA ⊥ 平面 ABCD ⇒ PA ⊥ AB、PA ⊥ AD，又已知 AB ⊥ AD ⇒ <b>AB、AD、AP 两两互相垂直</b>。\n以 A 为原点，→AB、→AD、→AP 方向分别为 x、y、z 轴正方向建系：\nA(0,0,0)、B(2,0,0)、C(2,1,0)、D(0,2,0)、P(0,0,2)、E(0,1,1)。"
+        },
+        {
+          "h": "② 坐标平面捷径 + 解方程取整法向量",
+          "t": "· 平面 ABC（底面 ABCD）：各点竖坐标 z 全为 0，直接取法向量 <b>n₁ = (0, 0, 1)</b>；\n· 平面 EAC：→AC = (2, 1, 0)，→AE = (0, 1, 1)。设 n₂ = (x, y, z)，由 n₂·→AC = 0 与 n₂·→AE = 0 得：\n2x + y = 0，y + z = 0 ⇒ y = −2x，z = 2x。\n令 x = 1 取最简整数解 ⇒ <b>n₂ = (1, −2, 2)</b>，|n₂| = √(1 + 4 + 4) = 3。"
+        },
+        {
+          "h": "③ 算夹角并严格判锐钝（本题为钝角）",
+          "t": "cos⟨n₁, n₂⟩ = (n₁·n₂) ÷ (|n₁||n₂|) = 2 ÷ (1×3) = 2/3。\n判定锐钝：点 E 在底面上的射影为 E'(0,1,0)（AD 中点）。在底面 z = 0 中，棱 AC 所在直线为 x − 2y = 0：\n· 代入 E'(0,1,0) 得 −2 < 0；代入 B(2,0,0) 得 +2 > 0，说明 E' 与 B 位于棱 AC 的<b>异侧</b>。\n因此二面角 E-AC-B 为<b>钝角</b>，余弦值取负号：<b>−2/3</b>。"
+        },
+        {
+          "h": "④ 点面距不写平面方程 + 三重步骤自检",
+          "t": "沿用平面 EAC 的整数法向量 n₂ = (1, −2, 2)（|n₂| = 3），在平面 EAC 内取原点 A(0,0,0)：\n→AP = P − A = (0, 0, 2)。\nd = |→AP·n₂| ÷ |n₂| = |0×1 + 0×(−2) + 2×2| ÷ 3 = <b>4/3</b>。\n步骤自检：\n· 换面内点 E(0,1,1)：→EP = (0, −1, 1) ⇒ |0 + 2 + 2| ÷ 3 = 4/3 ✔；\n· 等体积法：S(△PAE) = (1/2)×2×1 = 1，C 到 yOz 面距离为 2 ⇒ V(P-EAC) = V(C-PAE) = 2/3；S(△EAC) = (1/2)|→AC × →AE| = 3/2 ⇒ d = 3V ÷ S(△EAC) = 4/3 ✔。"
+        }
+      ],
+      "fig": {
+        "kind": "compare",
+        "t": "骨架：母题 Q20（三棱柱）→ 迁移变式（四棱锥）槽位对照",
+        "a": {
+          "t": "母题 Q20（三棱柱）",
+          "l": [
+            "建系：AA₁⊥底面、AB⊥AC",
+            "法向量：x=0 取 (1,0,0)；斜面 (2,2,1)，|n|=3",
+            "二面角 B-MC-A₁：锐角 ⇒ +2/3",
+            "点面距：|→A₁B·n| / |n| = 1/3"
+          ]
+        },
+        "b": {
+          "t": "迁移变式（四棱锥）",
+          "l": [
+            "建系：PA⊥底面、AB⊥AD",
+            "法向量：z=0 取 (0,0,1)；斜面 (1,-2,2)，|n|=3",
+            "二面角 E-AC-B：异侧钝角 ⇒ −2/3",
+            "点面距：|→AP·n₂| / |n₂| = 4/3"
+          ]
+        },
+        "note": "载体换成四棱锥且二面角翻转为钝角后，四步向量骨架保持不变，仅在判锐钝一步改取负号。"
+      }
+    },
+    "kp_ids": [
+      "M-X1-1.1.3-K03",
+      "M-X1-1.2.2-K01",
+      "M-X1-1.2.4-K01",
+      "M-X1-1.2.5-K02"
+    ],
+    "kp_detail": {
+      "primary": {
+        "kp_id": "M-X1-1.1.3-K03",
+        "section": "1.1.3",
+        "title": "空间向量的坐标与空间直角坐标系 · 坐标下的平行、垂直与空间直角坐标系"
+      },
+      "related": [
+        {
+          "type": "前置",
+          "section": "1.2.2",
+          "title": "空间中的平面与空间向量 · 平面的法向量"
+        },
+        {
+          "type": "前置",
+          "section": "1.2.4",
+          "title": "二面角 · 二面角及其向量求法"
+        },
+        {
+          "type": "前置",
+          "section": "1.2.5",
+          "title": "空间中的距离 · 点到直线、点到平面及平行距离"
+        }
+      ]
+    }
+  }
+]
