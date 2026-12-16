@@ -20,7 +20,7 @@ The three-pillar loop is mathematically sound, block-aligned, and the offline de
 | **2. Mathematical correctness** | Python recompute Q20(I–III), Q11, T1/T2/T3, worked transfer | **PASS** | 7/7 spot checks match card claims |
 | **3. Privacy / de-identification** | Mandatory pattern scan (all `01_*`–`03_*`, excl. `.jpg`) | **PASS** | 0 hits on required patterns |
 | **3b. Path exposure (extended)** | 内部教材树路径字符串 | **FIXED in share bundle** | 分享包内已改为 `教材文本/…` |
-| **4. Banned tutor words** | 12-word scan on JSON/MD/HTML (excl. ban-list docs) | **PASS** | 0 hits in card/demo content |
+| **4. Banned tutor words** | 11-word scan (allowing「易错/易错点」paired with criteria; excl. ban-list spec docs) | **PASS** | 0 hits in card/demo content |
 | **5. UI / asset integrity** | `img` ↔ `assets/`; base64 in built HTML; external deps | **PASS** | 27 refs / 10 files; 27 `data:image/jpeg`; 0 external `<script src>` / `<link href>` |
 
 ---
@@ -98,11 +98,11 @@ Blocks and numeric answers for Q20/Q11 align between pillars; **kp encoding is n
 
 ### 4. Banned Tutor Words
 
-Scan of JSON/MD/HTML in all three pillars, **excluding** `02_smartnote_v9/SKILL.md` and `02_smartnote_v9/references/strategy_hook_spec.md` (which document the ban list itself): **0** occurrences of:
+Scan of JSON/MD/HTML in all three pillars, **excluding** `02_smartnote_v9/SKILL.md` and `02_smartnote_v9/references/strategy_hook_spec.md` (which document the ban list itself): **0** occurrences of the 11 banned words (2026-12 修订口径：放行「易错 / 易错点」并配正向动作判据，其余 11 禁用语继续严格拦截):
 
-`陷阱`, `坑`, `易错`, `诊断`, `你可能会`, `常见错`, `误区`, `小心`, `别忘`, `其实`, `很简单`, `显然`
+`陷阱`, `坑`, `诊断`, `你可能会`, `常见错`, `误区`, `小心`, `别忘`, `其实`, `很简单`, `显然`
 
-(`build_preview.py` also enforces the same list at build time.)
+(`build_preview.py` also enforces the same 11-word list + negative preaching & de-identification checks at build time.)
 
 ### 5. UI / Asset Integrity
 

@@ -1,7 +1,7 @@
 ---
 name: smartnote-generator
 version: 9.0.0
-description: Portable SmartNote v9.0 skill for high-school STEM error-note and flashcard generation. Runs a 5-stage verifiable pipeline: (1) ingest & independent verification (Input Gate + recomputation / conservation check), (2) textbook Knowledge Point (KP) anchoring & 3-level terminology alignment against `textbook_index.json` and `clean.md`, (3) strategy extraction & machine-readable Strategy Hook aligned to `block词表_v1.tsv`, (4) information-chunk diagramming (`compare` / `flow` / `axis` / Mermaid), and (5) FlashCard JSON export (`solve` / `link` / `pick` / `family` / `transfer`) with strict 12-word ban-list and de-identification checks.
+description: Portable SmartNote v9.0 skill for high-school STEM error-note and flashcard generation. Runs a 5-stage verifiable pipeline: (1) ingest & independent verification (Input Gate + recomputation / conservation check), (2) textbook Knowledge Point (KP) anchoring & 3-level terminology alignment against `textbook_index.json` and `clean.md`, (3) strategy extraction & machine-readable Strategy Hook aligned to `block词表_v1.tsv`, (4) information-chunk diagramming (`compare` / `flow` / `axis` / Mermaid), and (5) FlashCard JSON export (`solve` / `link` / `pick` / `family` / `transfer`) with strict 11-word ban-list (allowing explicit "易错/易错点" paired with actionable criteria) and de-identification checks.
 ---
 
 # SmartNote Generator v9.0（可移植版）
@@ -85,7 +85,7 @@ Step 4  信息组块图示生成
 Step 5  错题卡导出与质量门禁
         ├─ 按「1 依赖闭包 ≤ 1 卡」拆卡，输出 solve / link / pick / family / transfer JSON
         ├─ 卡片自足性：共用材料逐卡自带，卡间零互相引用；策略卡正面 = 题源档案 + 问句
-        └─ 自动质检：Schema 校验 + 12 禁用语扫描 + 脱敏扫描
+        └─ 自动质检：Schema 校验 + 11 禁用语扫描（放行「易错 / 易错点」，建议配正向判据） + 脱敏扫描
 ```
 
 ---
@@ -196,16 +196,16 @@ Step 5  错题卡导出与质量门禁
 
 - **卡片字段**：每张卡至少包含 `id`、`title`、`mode`、`block`（非空字符串数组）、`kp`（教材 KP ID 数组）、`front`、`back.segs`（每段含非空 `h` 和 `t`），按需含 `back.fig`。
 
-#### 5.2 正向动作表述与 12 禁用语门禁
+#### 5.2 易错点提示与 11 禁用语门禁
 
-面向学生复习的笔记段落（思路分析、方法升级、复习提示）及**全部卡片文本**中，**禁用**以下 12 个负面暗示或跳过推导的词语：
+面向学生复习的笔记段落（思路分析、方法升级、复习提示）及**全部卡片文本**中，**放行「易错 / 易错点」**来标出学习内容中值得学生注意的关键分岔或易混之处（建议同时配正向动作判据写清原因与判断方法），其余以下 **11 个禁用语**（空泛负面暗示或跳过推导的词语）继续严格禁用：
 
 ```text
-陷阱 ｜ 坑 ｜ 易错 ｜ 诊断 ｜ 你可能会 ｜ 常见错 ｜ 误区 ｜ 小心 ｜ 别忘 ｜ 其实 ｜ 很简单 ｜ 显然
+陷阱 ｜ 坑 ｜ 诊断 ｜ 你可能会 ｜ 常见错 ｜ 误区 ｜ 小心 ｜ 别忘 ｜ 其实 ｜ 很简单 ｜ 显然
 ```
 
-- **改写原则**：一律替换为**正向动作判据**或**显式推导依据**（例：将“小心忘记判锐钝”改为“算出夹角余弦后，结合图形确认二面角为锐角还是钝角以定正负号”；将“本题易错点”改为“本题分岔点（题目层面）”；将“显然”改为具体几何/代数依据）。
-- **脚本防误报说明**：自动化检查“易错”时，若仅审查笔记历史文案需先将合法短语“容易错”占位保护；但在 v9.0 新产出的卡片中，推荐连“容易错”一并改写为正向动作句，实现**零匹配、零例外**。
+- **改写原则**：保留「易错点」标题或提示时，紧跟**正向动作判据**或**显式推导依据**（例：「易错点：法向量夹角与二面角互补——算出夹角余弦后，结合图形确认二面角为锐角还是钝角以定正负号」；将跳过推导的模糊词改为具体几何/代数依据）。
+- **构建器对齐说明**：本包 `03_技能源码/flashcard_builder/build_preview.py` 已同步放行「易错 / 易错点」，并对上述 11 禁用语、负面说教词与脱敏字段执行构建期强制拦截。
 
 #### 5.3 脱敏门禁（对外交付必检）
 
@@ -239,8 +239,8 @@ Step 5  错题卡导出与质量门禁
 ## 4. 思路全景与分步精讲（正向动作链）
 - [保留“为什么这么想”的思路链，严格零禁用语]
 
-## 5. 本题分岔点（题目层面）与方法升级
-- [用正向判据替代负面暗示]
+## 5. 本题易错点与方法升级
+- [允许正面标注「易错点」，须配正向动作判据，严控其余 11 禁用语]
 
 ## 6. 信息组块图示（Mermaid）
 - [按三行判据输出]
@@ -261,4 +261,4 @@ strategy_hook:
 | 核验护栏 | 原则上以官方解析为锚，缺少强制重算流程 | 合入 V3.5「五项输入闸门 + 独立重算/守恒核验 + 术语三级对齐」 |
 | 教材锚定 | 知识点靠自由文本归纳 | 接入 `textbook_index.json` 两步锚定 + 局部精读 `clean.md` + 三类 KP 关系边 |
 | 策略与闪卡打通 | 笔记与 FlashCard 断层，策略抽取随意 | 强制末尾输出 `Strategy Hook` YAML，对齐 `block词表_v1.tsv` 并附 M5 `transfer_prompt` |
-| 语言与可移植性 | 保留“易错点/薄弱点诊断”与本机路径绑定 | 全量对齐 12 禁用语（正向动作改写），剥离本机路径，支持相对工作区运行 |
+| 语言与可移植性 | 保留空泛说教与本机路径绑定 | 放行「易错 / 易错点」（配正向动作判据）并严控其余 11 禁用语，剥离本机路径，支持相对工作区运行 |
