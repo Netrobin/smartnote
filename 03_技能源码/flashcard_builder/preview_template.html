@@ -1444,7 +1444,7 @@ function renderHome(inner) {
     + '<div class="home-tips">'
     +   '<div class="home-tip-row"><span class="tip-idx">1</span><div>左侧选一道题，一次专心看透 1 题。</div></div>'
     +   '<div class="home-tip-row"><span class="tip-idx">2</span><div>先跟着右侧高斯老师理思路，再展开推导对照。</div></div>'
-    +   '<div class="home-tip-row"><span class="tip-idx">3</span><div>右上角可随时切换离线精编或接入在线大模型。</div></div>'
+    +   '<div class="home-tip-row"><span class="tip-idx">3</span><div>右上角可随时切换本地导学或接入在线模型。</div></div>'
     + '</div>'
     + '</div>';
 
@@ -2039,7 +2039,7 @@ function buildOfflineGaussReply(c, query) {
       var hfb = buildStuckFallbackContent(null, STATE._homeFallbackLevel);
       return '【高斯老师 · ' + hfb.title + '】\n' + hfb.body;
     }
-    return '【高斯老师 · 离线伴读】\n本页包含人教 B 版选必一第一章《空间向量与立体几何》全部 35 题。\n在左侧选一道题，先跟着右侧一步步理清思路，再展开推导对照；同类型连续独立做顺 2 题后，第 3 题会自动收起审题提示。';
+    return '【高斯老师 · 本地导学】\n本页包含人教 B 版选必一第一章《空间向量与立体几何》全部 35 题。\n在左侧选一道题，先跟着右侧一步步理清思路，再展开推导对照；同类型连续独立做顺 2 题后，第 3 题会自动收起审题提示。';
   }
 
   var cs = getCardState(c);
@@ -2160,11 +2160,11 @@ function buildOfflineGaussReply(c, query) {
   }
 
   /* 9. 默认综合引导 */
-  return '【高斯老师 · 离线伴读】\n'
+  return '【高斯老师 · 本地导学】\n'
     + '当前题目：' + (c.short_title || c.title) + '（当前：' + (STAGE_FULL[cs.polyaStage] || '理思路') + '）\n'
     + '• 求什么：' + (s1.target || '') + '\n'
     + '• 倒推思路：' + (s2.backward_anchor || tc.key_insight || '') + '\n'
-    + '可以点击上方快捷问题（如「卡住了，给一点提示」「怎么 10 秒换法自检？」），或点右上角「设置」接入在线大模型自由追问。';
+    + '可以点击上方快捷问题（如「卡住了，给一点提示」「怎么 10 秒换法自检？」），或点右上角「设置」接入在线模型自由追问。';
 }
 
 function getChatKey(c) {
@@ -2177,7 +2177,7 @@ function renderTutorSide(c) {
   var cfg = loadAiCfg();
   var hasCfg = Boolean(cfg.base && cfg.model && cfg.key);
   var online = isOnlineMode();
-  var modeLabel = online ? ('在线：' + cfg.model) : (hasCfg ? '离线精编（可切在线）' : '离线精编');
+  var modeLabel = online ? ('在线：' + cfg.model) : (hasCfg ? '本地导学（可切在线）' : '本地导学');
 
   var nodeLabel = c
     ? ((c.short_title || c.title) + ' ｜ ' + (c.block || []).slice(0, 2).join(' · '))
@@ -2298,7 +2298,7 @@ function renderTutorSide(c) {
     + '<div class="tutor-head">'
     +   '<div class="tutor-head-title"><span class="tutor-head-dot"></span><span>高斯老师</span></div>'
     +   '<div class="tutor-head-tools">'
-    +     '<button type="button" class="mode-pill' + (online ? ' online' : '') + '" id="btnToggleAiMode" title="点击一键切换离线精编与在线大模型">' + esc(modeLabel) + '</button>'
+    +     '<button type="button" class="mode-pill' + (online ? ' online' : '') + '" id="btnToggleAiMode" title="点击一键切换：本地导学 ↔ 在线模型">' + esc(modeLabel) + '</button>'
     +     '<button type="button" class="ghost-btn" id="btnToggleAiCfg" style="padding:3px 8px;font-size:11.5px;">设置</button>'
     +   '</div>'
     + '</div>'
@@ -2583,7 +2583,7 @@ function bindGaussChat(c) {
       CHAT_LOGS[key].push({ role: 'a', text: reply });
       loadingEl.innerHTML = formatRich(reply);
     } catch (err) {
-      var fbReply = '【在线连接异常，已自动回退离线点拨】\n' + buildOfflineGaussReply(c, text);
+      var fbReply = '【在线模型连接异常，已自动切回本地导学】\n' + buildOfflineGaussReply(c, text);
       CHAT_LOGS[key].push({ role: 'a', text: fbReply });
       loadingEl.innerHTML = formatRich(fbReply);
     }

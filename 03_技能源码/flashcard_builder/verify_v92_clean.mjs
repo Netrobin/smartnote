@@ -271,6 +271,8 @@ const STRICT_JARGON = [
   { name: '闭环', re: /闭环/g },
   { name: '采分锚点', re: /采分锚点/g },
   { name: '错解判读', re: /错解判读/g },
+  { name: '离线精编', re: /离线精编/g },
+  { name: '在线大模型', re: /在线大模型/g },
   { name: 'S2(阶段)', re: /(?:^|[^A-Za-z0-9])S2(?:[^0-9A-Za-z]|$)/g },
   { name: 'S3(阶段)', re: /(?:^|[^A-Za-z0-9])S3(?:[^0-9A-Za-z]|$)/g },
   { name: 'S4(阶段)', re: /(?:^|[^A-Za-z0-9])S4(?:[^0-9A-Za-z]|$)/g },
@@ -697,7 +699,7 @@ doc.getElementById('btnSaveAiCfg').click();
 assert(doc.getElementById('btnToggleAiMode').textContent.includes('在线：deepseek-chat'), 'Save config did not immediately refresh mode-pill to online');
 assert(doc.getElementById('btnToggleAiMode').classList.contains('online'), 'mode-pill missing .online class');
 doc.getElementById('btnToggleAiMode').click();
-assert(doc.getElementById('btnToggleAiMode').textContent.includes('离线精编（可切在线）'), 'Toggle to offline failed');
+assert(doc.getElementById('btnToggleAiMode').textContent.includes('本地导学（可切在线）'), 'Toggle to offline failed');
 doc.getElementById('btnToggleAiMode').click();
 assert(doc.getElementById('btnToggleAiMode').textContent.includes('在线：deepseek-chat'), 'Toggle back to online failed');
 
@@ -769,4 +771,4 @@ console.log(`  Dynamic chips tested across stages: ${totalChipsTested}`);
 console.log(`  Online/Offline toggle + Settings refresh + buildTutorPrompt v9.2 (${promptQ20.length} chars): PASS`);
 console.log(`  DOM raw ** / backtick residuals: 0`);
 console.log(`  Redline scan (11 banned + 3 preach + 7 leak): 0 hits`);
-console.log(`  Student-visible DOM jargon audit (${jargonAudit.snapshotsChecked} DOM & reply snapshots): ${jargonAudit.totalHits} hits (24 terms all 0; legitimate card-code "S1 · 几何法二面角" excluded ${jargonAudit.allowedS1CardCodeSeen}x)`);
+console.log(`  Student-visible DOM jargon audit (${jargonAudit.snapshotsChecked} DOM & reply snapshots): ${jargonAudit.totalHits} hits (${STRICT_JARGON.length + 1} terms all 0; legitimate card-code "S1 · 几何法二面角" excluded ${jargonAudit.allowedS1CardCodeSeen}x)`);
