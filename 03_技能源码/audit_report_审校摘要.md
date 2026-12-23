@@ -172,7 +172,7 @@ Independent math checks were run via Python 3 + NumPy in the audit session (resu
    - 升级根目录 `index.html` 与 `01_功能演示/错题卡_空间向量演示版.html` 为第 4 代纯净学生版（35 张卡、字节一致、91/91 条件全消费、先想后看温和门控、同类连稳 2 题自动撤提示、5 张代表卡纠错微组件、单题首屏默认折叠审题卡零剧透）；
    - 新增第 4 代物理选必 2 第二章概念图建构工作台 `01_功能演示/概念图_物理电磁感应演示版.html`（四阶段自主建构 ＋ 三阶挖空自测 ＋ 完整参照图与无损缩放灯箱）。
 2. **Evolution Docs (`02_原理说明/`)**：
-   - 保留原有 5 份数学与化学原理文件不动；新增已脱敏的 `04_项目演进简版_两页纸.md`。
+   - 保留原有 5 份数学与化学原理文件不动；新增已脱敏的 `04_SmartNote迭代过程.md`。
 3. **4 Portable Skills & Clean Builder (`03_技能源码/`)**：
    - 归并为 4 套零本机路径可移植技能 `03_技能源码/skills/`：`smartnote-generator`（v9.2 主规约 ＋ 5 份分科原生方法论 ＋ `seven_stars_scaffolding.md` 含第四节六科画图触发协议 ＋ `strategy_hook_spec.md`）、`study-html-builder`、`concept-diagram-builder`（v0.4 零第三方依赖画图脚本）与 `print-pdf-typesetter`（A4 打印脚本）；移除顶层旧版重复文件 `smartnote_v9_SKILL.md` 与 `strategy_hook_spec.md`；
    - `03_技能源码/flashcard_builder/` 同步第 4 代构建器与 `verify_v92_clean.mjs`，脚本路径全部改为基于 `Path(__file__).resolve().parent` 的相对路径，开箱可直接重编译并与 `index.html` 字节一致。
