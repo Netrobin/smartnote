@@ -1,6 +1,6 @@
-# Strategy Hook 规范与卡片映射契约（v9.0）
+# Strategy Hook 规范与卡片映射契约（v9.1）
 
-> 本文档是 `smartnote-generator` v9.0 Step 3 与 Step 5 的机器可读接口规范，用于约束「教材知识点（KP）→ 受控策略组块（block）→ FlashCard JSON」的结构化转换，防止跳过知识体系直接从题面提炼口诀。
+> 本文档是 `smartnote-generator` v9.1 Step 3 与 Step 5 的机器可读接口规范，用于约束「教材知识点（KP）→ 受控策略组块（block）→ 波利亚四阶思考契约 → FlashCard JSON」的结构化转换，防止跳过知识体系直接从题面提炼口诀。
 
 ---
 
@@ -8,7 +8,7 @@
 
 1. **KP 先行**：每个 `Strategy Hook` 必须先锚定权威教材 `textbook_index.json` 节点及 KP 关系边，再绑定策略组块。
 2. **受控词表优先**：`block_match` 必须先检索 `vocab/block词表_v1.tsv`（受控 70 词）；未命中时才进入 `NEW_CANDIDATE` 候选池。
-3. **正向动作化**：所有触发条件、行动链与边界条件必须写成可观察信号与正向动作，允许正面标注「易错 / 易错点」（配正向动作判据），其余 11 禁用语严格 0 命中。
+3. **正向动作化**：所有触发条件、行动链与边界条件必须写成可观察信号与正向动作；允许明确指出「易错 / 易错点」（须附可操作判据），严格禁用其余 11 个禁用语。
 4. **M5 迁移闭环**：每道母题必须产出至少一条 `transfer_prompt`，为「同结构、换载体」的 `transfer` 迁移卡提供直接种子。
 
 ---
@@ -59,7 +59,7 @@ strategy_hook:
     - "3. 计算两法向量夹角余弦值 cos⟨n₁, n₂⟩ = (n₁·n₂) / (|n₁||n₂|)"
     - "4. 结合图形判断所求二面角为锐角还是钝角，确定最终余弦值符号"
 
-  # 8. 正向边界条件（必填）：说明本策略成立的边界与分岔动作（允许正面写清「易错点 + 正向判据」，禁用其余 11 个负面暗示词）
+  # 8. 边界条件与易错点（必填）：说明本策略成立的边界、易错分岔与应对动作（允许提“易错”，禁用其余 11 禁用语）
   boundary_condition: "法向量夹角可能等于二面角或其补角；若题目问“平面 α 与平面 β 所成角（夹角）”则范围约定为 [0°, 90°]，余弦取非负值；若问指定二面角 A-l-B 则须结合图形判定锐钝以定符号。"
 
   # 9. 骨架图草稿（必填）：遵循三行准入判据；kind 仅限 compare | flow | axis | none
@@ -80,6 +80,32 @@ strategy_hook:
 
   # 10. 迁移变式种子（必填）：为 M5 transfer 迁移卡提供「同结构、换外壳」题目构想
   transfer_prompt: "【变式构想】改用四棱锥（PA ⊥ 直角梯形底面），要求计算一个钝角二面角的余弦值，并求顶点到斜截面的距离，检验「判锐钝定符号」与「点面距不写平面方程」的联合迁移。"
+
+  # 11. 波利亚×七星四阶思考脚手架（v9.1 扩展，向后兼容旧版 entry_focus/stuck_fallback）
+  thinking_scaffold:
+    schema_version: "9.1"
+    discipline_role: "数学老师-高斯老师（逻辑基石）"
+    polya_s1_understand:
+      target: "二面角 B-MC-A1 的余弦值"
+      given_conditions:
+        - { id: "C1", text: "正三棱柱侧棱垂直底面且底面为正三角形" }
+        - { id: "C2", text: "M 为 AC 中点及各棱长数值" }
+      implicit_conditions: ["正三角形底边中线 BM ⊥ AC", "指定二面角范围 [0, π] 须判锐钝"]
+      visual_keypoints: ["原点 M 处三条两两垂直棱", "半平面 A1CM 落在坐标面 x=0"]
+    polya_s2_plan:
+      backward_anchor: "盯住目标 cos⟨n1, n2⟩：先求两半平面法向量 n1、n2；先定三轴直角坐标系"
+      auxiliary_element: { item: "以 M 为原点建空间直角坐标系", why: "把空间角转化为坐标点积，避开几何找垂面" }
+      related_problem: "先看底面正三角形 BM ⊥ AC，再补侧棱垂直构成三垂棱"
+      condition_coverage: ["C1 → Step 1（建系三垂直）", "C2 → Step 2（标点坐标与法向量）"]
+      alt_routes: ["几何法：过顶点向棱作垂线构造二面角平面角"]
+    polya_s3_carry_out:
+      step_checks:
+        - { step: 2, basis: "n·AB=0 且 n·AC=0（平面内两不共线向量）", compression_tip: "坐标平面 x=0 直接取 (1,0,0) 免列方程" }
+    polya_s4_look_back:
+      self_check: "10秒自检：① 取点回代验点积为0；② 对照图形目测二面角锐钝定余弦正负"
+      alt_method: "射影面积法（cosθ = S_射影 / S_原面）可作独立交叉验算"
+      transfer_recipe: { invariant_core: "向量法求二面角（判锐钝）", operator: "换载体", seed: "改为 PA⊥直角梯形四棱锥并刻意构造钝角二面角" }
+    scoring_anchor: "建系垂直证明、法向量方程、结合图形判锐钝定符号"
 ```
 
 ---
@@ -96,9 +122,10 @@ strategy_hook:
 | `candidate_name` | `string` | 当 `block_match == "NEW_CANDIDATE"` 时必填且长度 4–20 字；否则必须为 `""` |
 | `when_triggers` | `string[]` | 长度 `2..3`，每条为题干/图形可观察事实 |
 | `action_chain` | `string[]` | 长度 `3..5`，每步以编号 + 动词开头 |
-| `boundary_condition` | `string` | 非空，正向表述，允许含「易错 / 易错点」（配正向判据），**零命中其余 11 禁用语** |
+| `boundary_condition` | `string` | 非空，写清边界与应对动作（允许含「易错」），**零命中其余 11 禁用语** |
 | `fig_draft.kind` | `string` | 严格枚举 `"compare" | "flow" | "axis" | "none"`；非 `none` 时必须具备对应图型必填字段 |
 | `transfer_prompt` | `string` | 非空，需明确「改变的表层载体/条件」与「保留的深层结构」 |
+| `thinking_scaffold` | `object`（可选，v9.1 推荐） | 若存在，须对齐 `seven_stars_scaffolding.md`；v9.1 版含 `polya_s1_understand`（`target`/`given_conditions` `[Ck]`/`implicit_conditions`/`visual_keypoints`）、`polya_s2_plan`（`backward_anchor`/`auxiliary_element`/`related_problem`/`condition_coverage`/`alt_routes`）、`polya_s3_carry_out`、`polya_s4_look_back`（`self_check`/`alt_method`/`transfer_recipe`）与 `scoring_anchor`；**强校检：`given_conditions` 中每条 `Ck` 均须在 `condition_coverage` 消费** |
 
 > **向后兼容说明**：v9.0 将早期草案中的 `boundary_or_trap` 正式定名为 `boundary_condition`，以彻底消除 `trap`（陷阱）带来的负面暗示语义。
 
@@ -135,12 +162,11 @@ strategy_hook:
 | `fig_draft`（`kind != "none"`） | `back.fig` | `compare` 映射为 `{kind, t, a:{t,l}, b:{t,l}, note}`；`flow` 映射为 `{kind, t, steps, note}`；`axis` 映射为 `{kind, t, points, note}` |
 | `when_triggers` + `boundary_condition` | `link` / `pick` 策略卡 `back.segs` | 用于构建跨题对照卡的“何时选路”与“边界判据”段落 |
 | `transfer_prompt` | `transfer` 迁移卡（`mode: "transfer"`） | 展开为完整变式题干 + 同构映射说明 + 独立验算步骤 |
+| `thinking_scaffold` | 三栏右侧伴读与微阶梯（`polya_steps`） | 按学科映射波利亚×七星思考链，生成右栏裁剪步数（2–3 步）引导问、自我解释微确认、L1–L3 卡壳降阶素材与「10 秒换法自检」 |
 
 ---
 
-## 六、11 禁用语自动扫描规则（放行「易错 / 易错点」）
-
-学习内容中允许正面保留「易错 / 易错点」（建议配正向动作判据写清判断方法），其余 11 个空泛负面暗示或跳过推导词继续严格拦截：
+## 六、11 禁用语自动扫描规则（放行「易错」）
 
 ```python
 BANNED_WORDS = [

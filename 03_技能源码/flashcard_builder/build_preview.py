@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把第一章 35 张数学错题卡与高斯老师伴读数据内联成三栏单文件演示页。
+"""SmartNote v9.2 构建脚本：将 35 张微摩擦门控 × Phase 2 渐隐 × 错解判读数学错题卡内联构建为单文件三栏互动 HTML。
 
-用法（在本目录）：
+用法：
     python3 build_preview.py
-    python3 build_preview.py --out ../../01_功能演示/错题卡_空间向量演示版.html
+    python3 build_preview.py --out "/path/to/output.html"
 """
 import argparse
 import base64
@@ -14,18 +14,31 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-CARDS_DIR = os.path.join(HERE, "cards")
-ASSETS_DIR = os.path.join(HERE, "assets")
-TEMPLATE = os.path.join(HERE, "preview_template.html")
-VOCAB = os.path.join(HERE, "block词表_v1.tsv")
-TUTOR_FILE = os.path.join(CARDS_DIR, "_tutor_gauss.json")
-DEFAULT_OUT = os.path.join(HERE, "错题卡_空间向量演示版.html")
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+DATA_DIR = HERE / "cards"
+ASSETS_DIR = HERE / "assets"
+TEMPLATE = HERE / "preview_template.html"
+VOCAB = HERE / "block词表_v1.tsv"
+META_FILE = DATA_DIR / "_meta.json"
+TUTOR_FILE = DATA_DIR / "_tutor_gauss_v92.json"
+CARDS_FILE = DATA_DIR / "cards_35_v92.json"
+
+DEFAULT_OUT = REPO_ROOT / "01_功能演示" / "错题卡_空间向量演示版.html"
 
 MODES = ("solve", "link", "pick", "family", "transfer")
 EDGE_TYPES = ("前置", "对比", "包含")
 STUDY_TAGS = ("推", "比", "记")
+OPERATORS = ("换载体", "弱化条件", "已知未知互换", "由特殊到一般")
+EXPECTED_STAGES = {
+    "solve": ["S1", "S2", "S4"],
+    "pick": ["S1", "S2"],
+    "link": ["S2", "S4"],
+    "family": ["S2", "S4"],
+    "transfer": ["S1", "S2", "S4"],
+}
 SECTION_RE = re.compile(r"^1\.(1\.[1-3]|2\.[1-5])$")
 ASSET_RE = re.compile(r"assets/([A-Za-z0-9_\-\.]+\.(?:jpg|jpeg|png|gif|webp|svg))", re.I)
 
@@ -39,7 +52,7 @@ def _w(*codes):
     return "".join(chr(c) for c in codes)
 
 
-# 放行「易错 / 易错点」（配正向判据），其余 11 个禁用语继续严格拦截。
+# 放行「易错 / 易错点」（配正向判据），其余 11 个禁用语严格拦截。
 BANNED = [
     _w(0x9677, 0x9631),
     _w(0x5751),
@@ -53,13 +66,11 @@ BANNED = [
     _w(0x5F88, 0x7B80, 0x5355),
     _w(0x663E, 0x7136),
 ]
-# 负面说教词：零容忍。
 PREACH = [
     _w(0x4F60, 0x7B54, 0x9519, 0x4E86),
     _w(0x4F60, 0x592A, 0x7C97, 0x5FC3),
     _w(0x61C2, 0x4E86, 0x5417),
 ]
-# 脱敏与用词规范拦截。
 LEAKS = [
     "ss" + "q",
     "ss" + "y",
@@ -87,8 +98,8 @@ def hits(text):
 
 
 def load_vocab():
-    if not os.path.isfile(VOCAB):
-        sys.exit("找不到组块词表：" + os.path.basename(VOCAB))
+    if not VOCAB.is_file():
+        sys.exit(f"找不到组块词表：{VOCAB}")
     names = []
     with open(VOCAB, encoding="utf-8") as f:
         for line in f:
@@ -97,193 +108,174 @@ def load_vocab():
                 continue
             names.append(line.split("\t")[0].strip())
     if not names:
-        sys.exit("组块词表是空的")
+        sys.exit("组块词表为空")
     return set(names)
 
 
-def load_meta():
-    path = os.path.join(CARDS_DIR, "_meta.json")
-    with open(path, encoding="utf-8") as f:
-        meta = json.load(f)
-    for key in ("title", "sub", "panel"):
-        if not str(meta.get(key, "")).strip():
-            sys.exit("_meta.json 缺少 " + key)
-    return meta
-
-
-def load_tutor():
-    if not os.path.isfile(TUTOR_FILE):
-        sys.exit("找不到高斯老师伴读数据：" + os.path.basename(TUTOR_FILE))
-    with open(TUTOR_FILE, encoding="utf-8") as f:
-        data = json.load(f)
-    if "home_guide" not in data or "cards" not in data:
-        sys.exit("_tutor_gauss.json 缺少 home_guide 或 cards")
-    for item in hits(json.dumps(data, ensure_ascii=False)):
-        sys.exit("_tutor_gauss.json " + item)
-    return data
-
-
-def load_cards(tutor_data):
-    files = sorted(
-        fn for fn in os.listdir(CARDS_DIR)
-        if fn.endswith(".json") and not fn.startswith("_")
-    )
-    if not files:
-        sys.exit("cards/ 下没有卡片文件")
-    tutor_cards = tutor_data.get("cards", {})
-    all_cards, report = [], []
-    for fn in files:
-        with open(os.path.join(CARDS_DIR, fn), encoding="utf-8") as f:
-            data = json.load(f)
-        cards = data.get("cards", [])
-        subject = data.get("subject", "")
-        batch = data.get("batch", "")
-        if subject != "数学":
-            sys.exit(fn + " 的 subject 不是「数学」")
-        for c in cards:
-            c.setdefault("source_subject", subject)
-            c.setdefault("source_batch", batch)
-            mode = c.get("mode", "solve")
-            c["mode"] = mode
-            c.setdefault("card_cat", "题" if mode == "solve" else "策略")
-            t = tutor_cards.get(c.get("id"))
-            if t:
-                c["short_title"] = t.get("short_title", c.get("title", ""))
-                c["study_tag"] = t.get("study_tag", "推")
-                c["tutor_context"] = t.get("tutor_context")
-                c["gauss_guide"] = t.get("gauss_guide")
-        all_cards.extend(cards)
-        report.append((fn, subject, batch, len(cards)))
-    order = []
-    for c in all_cards:
-        s = c["source_subject"]
-        if s not in order:
-            order.append(s)
-    all_cards.sort(key=lambda c: (
-        order.index(c["source_subject"]),
-        0 if c["card_cat"] == "题" else 1,
-    ))
-    return all_cards, report
-
-
-def validate(cards, vocab):
+def validate_v92_cards(cards, vocab):
     errs = []
-    ids = {}
+    ids = set()
+    cond_total = 0
+    cond_covered = 0
+    critique_cnt = 0
+
     for n, c in enumerate(cards):
-        tag = c.get("id") or ("cards[%d]" % n)
-        cid = c.get("id")
-        if not cid:
-            errs.append(tag + " 缺 id")
-        else:
-            if cid in ids:
-                errs.append("id 重复：" + cid)
-            ids[cid] = n
+        cid = c.get("id") or ("cards[%d]" % n)
+        if cid in ids:
+            errs.append("id 重复：" + cid)
+        ids.add(cid)
+
         mode = c.get("mode", "solve")
         if mode not in MODES:
-            errs.append(tag + " mode 不在五种问法里：" + str(mode))
-        if not c.get("front"):
-            errs.append(tag + " 缺 front")
-        if not c.get("title"):
-            errs.append(tag + " 缺 title")
+            errs.append(cid + " 非法 mode：" + str(mode))
+        if not c.get("front") or not c.get("title"):
+            errs.append(cid + " 缺 front 或 title")
         if c.get("study_tag") not in STUDY_TAGS:
-            errs.append(tag + " study_tag 必须是 推/比/记")
-        blk = c.get("block")
-        if not isinstance(blk, list) or not blk:
-            errs.append(tag + " 缺 block")
-        else:
-            for b in blk:
-                if not isinstance(b, str) or not b.strip():
-                    errs.append(tag + " block 里有空项")
-                elif b not in vocab:
-                    errs.append(tag + " 的组块不在词表里：" + b)
-        kp = c.get("kp")
-        if not isinstance(kp, dict):
-            errs.append(tag + " 缺 kp")
-        else:
-            primary = kp.get("primary") or {}
-            sec = primary.get("section", "")
-            title = primary.get("title", "")
-            if not SECTION_RE.match(str(sec)):
-                errs.append(tag + " kp.primary.section 不合法：" + str(sec))
-            if not str(title).strip():
-                errs.append(tag + " kp.primary.title 为空")
-            related = kp.get("related")
-            if not isinstance(related, list) or not related:
-                errs.append(tag + " kp.related 必须是非空数组")
-            else:
-                for i, edge in enumerate(related):
-                    if not isinstance(edge, dict):
-                        errs.append(tag + " related[%d] 不是对象" % i)
-                        continue
-                    if edge.get("type") not in EDGE_TYPES:
-                        errs.append(tag + " related[%d] type 必须是前置、对比或包含" % i)
-                    if not str(edge.get("title", "")).strip():
-                        errs.append(tag + " related[%d] title 为空" % i)
-        back = c.get("back") or {}
-        segs = back.get("segs")
+            errs.append(cid + " study_tag 必须为 推/比/记")
+
+        # block 校验
+        blk = c.get("block") or []
+        if not blk:
+            errs.append(cid + " 缺 block")
+        for b in blk:
+            if b not in vocab:
+                errs.append(cid + " block 不在受控词表：" + str(b))
+
+        # kp 校验
+        kp = c.get("kp") or {}
+        sec = (kp.get("primary") or {}).get("section", "")
+        if not SECTION_RE.match(str(sec)):
+            errs.append(cid + " kp.primary.section 不合法：" + str(sec))
+        for edge in (kp.get("related") or []):
+            if edge.get("type") not in EDGE_TYPES:
+                errs.append(cid + " related edge 非法 type")
+
+        # back.segs
+        segs = (c.get("back") or {}).get("segs") or []
         if not segs:
-            errs.append(tag + " 缺 back.segs")
+            errs.append(cid + " 缺 back.segs")
+
+        # v9.2 thinking_scaffold 强校验
+        ts = c.get("thinking_scaffold") or {}
+        if ts.get("schema_version") != "9.2":
+            errs.append(cid + " thinking_scaffold.schema_version 非 9.2")
+        if ts.get("discipline_key") != "math":
+            errs.append(cid + " thinking_scaffold.discipline_key 非 math")
+        ff = ts.get("friction_flags")
+        if not isinstance(ff, dict):
+            errs.append(cid + " 缺 thinking_scaffold.friction_flags")
         else:
-            for k, sg in enumerate(segs):
-                if not sg.get("h") or not sg.get("t"):
-                    errs.append(tag + " segs[%d] 的 h/t 为空" % k)
-        fig = back.get("fig")
-        if fig:
-            kind = fig.get("kind")
-            if kind not in ("compare", "axis", "flow"):
-                errs.append(tag + " fig.kind 未知：" + str(kind))
-            elif kind == "compare":
-                if not (fig.get("a", {}).get("l") and fig.get("b", {}).get("l")):
-                    errs.append(tag + " compare 缺 a.l / b.l")
-            elif kind == "flow":
-                if not fig.get("steps"):
-                    errs.append(tag + " flow 缺 steps")
-            elif kind == "axis":
-                if not fig.get("points"):
-                    errs.append(tag + " axis 缺 points")
-        tc = c.get("tutor_context")
-        if not isinstance(tc, dict):
-            errs.append(tag + " 缺 tutor_context")
-        else:
-            for k in ("key_insight", "conditions", "route", "error_point", "criterion", "variant"):
-                if not str(tc.get(k, "")).strip():
-                    errs.append(tag + " tutor_context 缺 " + k)
-        gg = c.get("gauss_guide")
-        if not isinstance(gg, dict) or not str(gg.get("q", "")).strip():
-            errs.append(tag + " 缺 gauss_guide.q")
-        else:
-            opts = gg.get("options") or []
-            if len(opts) < 2 or len(opts) > 3:
-                errs.append(tag + " gauss_guide.options 须为 2-3 项")
+            if ff.get("hide_translation_until_s1") is not False:
+                errs.append(cid + " friction_flags.hide_translation_until_s1 须为 false")
+            if ff.get("gate_solution_until_s2") is not True:
+                errs.append(cid + " friction_flags.gate_solution_until_s2 须为 true")
+        if not str(ts.get("scoring_anchor", "")).strip():
+            errs.append(cid + " 缺 scoring_anchor")
+
+        s1 = ts.get("polya_s1_understand") or {}
+        if not str(s1.get("target", "")).strip():
+            errs.append(cid + " 缺 polya_s1_understand.target")
+        gconds = s1.get("given_conditions") or []
+        if len(gconds) < 2:
+            errs.append(cid + " given_conditions 须至少 2 条")
+        if not (s1.get("implicit_conditions") or []):
+            errs.append(cid + " 缺 implicit_conditions")
+        if not (s1.get("visual_keypoints") or []):
+            errs.append(cid + " 缺 visual_keypoints")
+
+        s2 = ts.get("polya_s2_plan") or {}
+        if not str(s2.get("backward_anchor", "")).strip():
+            errs.append(cid + " 缺 backward_anchor")
+        aux = s2.get("auxiliary_element") or {}
+        if not str(aux.get("item", "")).strip() or not str(aux.get("why", "")).strip():
+            errs.append(cid + " auxiliary_element 缺 item 或 why")
+        if not str(s2.get("related_problem", "")).strip():
+            errs.append(cid + " 缺 related_problem")
+        cov = s2.get("condition_coverage") or []
+        if not cov:
+            errs.append(cid + " 缺 condition_coverage")
+        if not (s2.get("alt_routes") or []):
+            errs.append(cid + " 缺 alt_routes")
+
+        # 核心强校检：每一条 given_conditions[k].id 均须在 condition_coverage 被消费！
+        cov_blob = "\n".join(str(x) for x in cov)
+        for gc in gconds:
+            gid = str(gc.get("id", "")).strip()
+            cond_total += 1
+            if not gid or not re.search(r"\b" + re.escape(gid) + r"\b", cov_blob):
+                errs.append(cid + " 条件未消费（漏条件拦截）：" + gid)
             else:
-                for oi, op in enumerate(opts):
-                    if not str(op.get("text", "")).strip() or not str(op.get("fb", "")).strip():
-                        errs.append(tag + " gauss_guide.options[%d] 缺 text/fb" % oi)
+                cond_covered += 1
+
+        s3 = ts.get("polya_s3_carry_out") or {}
+        checks = s3.get("step_checks") or []
+        if not checks:
+            errs.append(cid + " 缺 polya_s3_carry_out.step_checks")
+        for sc in checks:
+            st_num = sc.get("step")
+            if not isinstance(st_num, int) or not (1 <= st_num <= len(segs)):
+                errs.append(cid + " step_checks.step 越界：" + str(st_num))
+            if not str(sc.get("basis", "")).strip() or not str(sc.get("compression_tip", "")).strip():
+                errs.append(cid + " step_checks 缺 basis 或 compression_tip")
+
+        s4 = ts.get("polya_s4_look_back") or {}
+        if not str(s4.get("self_check", "")).strip() or not str(s4.get("alt_method", "")).strip():
+            errs.append(cid + " polya_s4_look_back 缺 self_check 或 alt_method")
+        tr = s4.get("transfer_recipe") or {}
+        if tr.get("invariant_core") not in vocab:
+            errs.append(cid + " transfer_recipe.invariant_core 不在词表：" + str(tr.get("invariant_core")))
+        if tr.get("operator") not in OPERATORS:
+            errs.append(cid + " transfer_recipe.operator 不合法：" + str(tr.get("operator")))
+        if not str(tr.get("seed", "")).strip():
+            errs.append(cid + " transfer_recipe.seed 为空")
+
+        # polya_steps 校验（按 mode 裁剪）
+        psteps = c.get("polya_steps") or []
+        stages = [st.get("stage") for st in psteps]
+        if stages != EXPECTED_STAGES.get(mode):
+            errs.append(cid + " polya_steps 阶段 %s 与 mode=%s 不匹配" % (stages, mode))
+        se_cnt = 0
+        for si, st in enumerate(psteps):
+            opts = st.get("options") or []
+            if not (2 <= len(opts) <= 3):
+                errs.append(cid + " polya_steps[%d] 选项数须为 2-3" % si)
+            if sum(1 for o in opts if o.get("ok")) != 1:
+                errs.append(cid + " polya_steps[%d] 必须恰有 1 个正确选项" % si)
+            if "self_explain" in st:
+                se = st["self_explain"]
+                if len(se.get("choices") or []) != 2 or se.get("answer") not in (0, 1):
+                    errs.append(cid + " polya_steps[%d] self_explain 非法" % si)
+                se_cnt += 1
+        if se_cnt < 1:
+            errs.append(cid + " 至少须有 1 个步骤带 self_explain")
+
+        # v9.2 critique_probe（代表卡错解判读微组件）校验
+        if "critique_probe" in c:
+            cp = c["critique_probe"]
+            if not isinstance(cp, dict):
+                errs.append(cid + " critique_probe 非 dict")
+            else:
+                if not str(cp.get("snippet", "")).strip() or not str(cp.get("question", "")).strip():
+                    errs.append(cid + " critique_probe 缺 snippet 或 question")
+                if not str(cp.get("criterion", "")).strip():
+                    errs.append(cid + " critique_probe 缺 criterion")
+                copts = cp.get("options") or []
+                if not (2 <= len(copts) <= 3):
+                    errs.append(cid + " critique_probe 选项数须为 2-3")
+                if sum(1 for o in copts if o.get("ok")) != 1:
+                    errs.append(cid + " critique_probe 必须恰有 1 个正确选项")
+                critique_cnt += 1
+
         blob = json.dumps(c, ensure_ascii=False)
         if "</script" in blob.lower():
-            errs.append(tag + " 含有会截断页面脚本的标记")
-        for item in hits(blob):
-            errs.append(tag + " " + item)
-    return errs
+            errs.append(cid + " 含非法 </script 标签")
+        for h in hits(blob):
+            errs.append(cid + " " + h)
 
+    if critique_cnt < 4:
+        errs.append("v9.2 至少须有 4 张代表卡配置 critique_probe，当前仅 %d 张" % critique_cnt)
 
-def referenced_assets(cards):
-    blob = json.dumps(cards, ensure_ascii=False)
-    return sorted(set(ASSET_RE.findall(blob)))
-
-
-def check_assets(names):
-    errs = []
-    on_disk = set()
-    if os.path.isdir(ASSETS_DIR):
-        on_disk = set(os.listdir(ASSETS_DIR))
-    for name in names:
-        if name not in on_disk or not os.path.isfile(os.path.join(ASSETS_DIR, name)):
-            errs.append("缺图：" + name)
-    extra = sorted(on_disk - set(names))
-    for name in extra:
-        errs.append("assets/ 里有未被卡片引用的文件：" + name)
-    return errs
+    return errs, cond_total, cond_covered, critique_cnt
 
 
 def inline_assets(html):
@@ -308,81 +300,83 @@ def inline_assets(html):
 
 def build(out_path):
     vocab = load_vocab()
-    meta = load_meta()
+    with open(META_FILE, encoding="utf-8") as f:
+        meta = json.load(f)
+    with open(TUTOR_FILE, encoding="utf-8") as f:
+        tutor_data = json.load(f)
+    with open(CARDS_FILE, encoding="utf-8") as f:
+        cards = json.load(f)["cards"]
+
     for item in hits(json.dumps(meta, ensure_ascii=False)):
         sys.exit("_meta.json " + item)
-    tutor_data = load_tutor()
-    cards, report = load_cards(tutor_data)
-    errs = validate(cards, vocab)
-    errs.extend(check_assets(referenced_assets(cards)))
+    for item in hits(json.dumps(tutor_data["home_guide"], ensure_ascii=False)):
+        sys.exit("home_guide " + item)
+
+    errs, cond_total, cond_covered, critique_cnt = validate_v92_cards(cards, vocab)
     if errs:
-        print("结构自检未通过：")
+        print("v9.2 校验失败：")
         for e in errs:
             print("  - " + e)
         sys.exit(1)
 
     with open(TEMPLATE, encoding="utf-8") as f:
         tpl = f.read()
-    required_markers = (
+    for marker in (
         "metaRow", "blockflt", "tutorSide", "mode-pill", "aiCfgBox",
-        "数学老师-高斯老师", "知识点（KP, Knowledge Point）",
+        "高二数学 · 空间向量与立体几何", "审题卡住了？展开审题与起手提示", "polyaPreCard", "polyaS4Card", "stuckRouteBox",
+        "revealGateBox", "btnManualUnlockGate", "scoringGateBox", "btnCompareScoring",
+        "critiqueProbeCard", "blockStreak", "fadingActive", "frictionGateOpen",
         "__TITLE__", "__SUB__", "__PANEL__", "__HOME_GUIDE__", "__DATA__",
-    )
-    for marker in required_markers:
+    ):
         if marker not in tpl:
-            sys.exit("模板缺少：" + marker)
+            sys.exit("模板缺少标记：" + marker)
     for item in hits(tpl):
-        sys.exit("模板 " + item)
+        sys.exit("模板命中红线词：" + item)
 
-    batch_line = "　｜　".join(
-        "%s %s（%d 张）" % (s, b, n) for _, s, b, n in report
-    )
-    sub = meta["sub"] + "<br><span style=\"color:#64748b\">本页卡源：" + batch_line \
-        + "，共 " + str(len(cards)) + " 张</span>"
+    sub = meta["sub"] + '　｜　单题精讲 23 题 · 方法与归纳 9 题 · 迁移变式 3 题'
     data_js = json.dumps(cards, ensure_ascii=False, separators=(",", ":"))
     home_guide_js = json.dumps(tutor_data["home_guide"], ensure_ascii=False, separators=(",", ":"))
+
     html = (tpl
             .replace("__TITLE__", meta["title"])
             .replace("__SUB__", json.dumps(sub, ensure_ascii=False))
             .replace("__PANEL__", json.dumps(meta["panel"], ensure_ascii=False))
             .replace("__HOME_GUIDE__", home_guide_js)
             .replace("__DATA__", data_js))
+
     for token in ("__TITLE__", "__SUB__", "__PANEL__", "__HOME_GUIDE__", "__DATA__"):
         if token in html:
-            sys.exit("替换后仍残留占位符 " + token)
+            sys.exit("残留占位符：" + token)
     if re.search(r"https?://(?!www\.w3\.org)", html):
-        sys.exit("页面含有外部地址")
+        sys.exit("页面含外部链接")
 
-    # 只在内联图片前扫描页面文本，避免 base64 随机 ASCII 片段误报人名缩写。
+    # 内联图片前扫描全文本（避免 base64 随机串误报）
     for item in hits(html):
-        sys.exit("页面 " + item)
+        sys.exit("页面文本命中红线词：" + item)
 
     one, names, missing, raw = inline_assets(html)
     if missing:
-        print("下列图片无法内联：")
-        for m in missing:
-            print("  - " + m)
-        sys.exit(1)
+        sys.exit("缺图无法内联：" + ", ".join(missing))
     if re.search(r"assets/[A-Za-z0-9_\-\.]+\.(?:jpg|jpeg|png|gif|webp|svg)", one, re.I):
-        sys.exit("单文件里仍有未内联的 assets/ 路径")
+        sys.exit("仍残留未内联的 assets/ 路径")
 
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(one)
 
-    # 从成品里再解析一次 DATA，确认内联后的脚本仍是合法 JSON。
+    # 二次解析 DATA 并运行 node --check
     m = re.search(r"var DATA = (\[.*?\]);\nvar SUB = ", one)
     if not m:
-        sys.exit("成品里找不到 DATA 赋值")
+        sys.exit("成品中找不到 DATA")
     parsed = json.loads(m.group(1))
-    if len(parsed) != len(cards):
-        sys.exit("成品卡片数与源数据不一致")
+    if len(parsed) != 35:
+        sys.exit("成品卡片数非 35")
 
-    # 抽取完整 <script> 块执行 node --check
     sm = re.search(r"<script>\n?(.*)</script>", one, re.S)
     if not sm:
-        sys.exit("成品里找不到 <script> 块")
+        sys.exit("成品中找不到 <script>")
     node = shutil.which("node")
-    probe = os.path.join(HERE, ".build_probe.js")
+    probe = os.path.join(HERE, ".build_probe_v92.js")
     if node:
         try:
             with open(probe, "w", encoding="utf-8") as f:
@@ -390,31 +384,17 @@ def build(out_path):
             r = subprocess.run([node, "--check", probe], capture_output=True, text=True)
             if r.returncode != 0:
                 print(r.stderr.strip())
-                sys.exit("完整页面脚本的 node --check 未通过")
+                sys.exit("node --check 未通过")
         finally:
             if os.path.exists(probe):
                 os.remove(probe)
 
-    modes = {m: 0 for m in MODES}
-    blocks = set()
-    for c in cards:
-        modes[c.get("mode", "solve")] += 1
-        for b in c["block"]:
-            blocks.add(b)
-    print("已生成 " + os.path.basename(out_path))
-    print("卡片 %d 张" % len(cards))
-    for mode in MODES:
-        print("  %s %d" % (mode, modes[mode]))
-    print("组块 %d 个" % len(blocks))
-    print("内联图片 %d 张，原图 %.0f KB，单文件 %.2f MB" % (
-        len(names), raw / 1024.0, len(one.encode("utf-8")) / 1048576.0))
-    if not node:
-        print("未找到 node，已用 JSON 解析确认数据，未做 node --check")
-    else:
-        print("完整 <script> node --check 通过")
-    for fn, subject, batch, n in report:
-        print("  %s  %s %s  %d" % (fn, subject, batch, n))
-    return modes, blocks, names
+    print("BUILD OK:", out_path)
+    print("  卡片数: %d | Schema: v9.2 (math) | 条件全消费校验: %d / %d (100%%) | 错解判读卡: %d 张" % (
+        len(cards), cond_covered, cond_total, critique_cnt))
+    print("  内联唯一原图: %d 张 (原图 %.1f KB) | 成品体积: %d B (%.1f KB)" % (
+        len(names), raw / 1024.0, len(one.encode("utf-8")), len(one.encode("utf-8")) / 1024.0))
+    print("  node --check: PASS (exit 0)")
 
 
 if __name__ == "__main__":

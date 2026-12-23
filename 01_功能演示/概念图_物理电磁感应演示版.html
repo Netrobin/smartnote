@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物理选必2 · 电磁感应核心规律与防混 · 亲手搭概念图</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #ffffff; color: #0f172a;
+    font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.5;
+  }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 20px; background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .topbar-title { font-size: 15.5px; font-weight: 700; }
+  .topbar-sub {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    color: #2563eb; background: #eff6ff;
+    padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    cursor: pointer; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; padding: 6px 12px; font-size: 13px;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: #2563eb; color: #fff; border-color: #2563eb;
+    font-weight: 600;
+  }
+  .main-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 16px; max-width: 1440px; margin: 16px auto; padding: 0 16px 24px;
+    align-items: start;
+  }
+  .single-wrap { max-width: 1180px; margin: 16px auto; padding: 0 16px 24px; }
+  .stage {
+    background: #fff; border-radius: 16px; padding: 14px;
+    border: 1px solid #e2e8f0; overflow-x: auto;
+  }
+  .stage svg { display: block; width: 100%; height: auto; min-width: 680px; }
+  .stepper {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px; margin-bottom: 12px;
+  }
+  .step-pill {
+    cursor: pointer; border-radius: 10px; border: 1.5px solid #e2e8f0;
+    background: #fff; padding: 8px 10px; text-align: left; font-family: inherit;
+    color: #475569; font-size: 12.5px;
+  }
+  .step-pill b { display: block; font-size: 13px; color: #0f172a; margin-bottom: 1px; }
+  .step-pill.cur { border-color: #2563eb; background: #eff6ff; color: #1e40af; }
+  .step-pill.cur b { color: #2563eb; }
+  .step-pill.done { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+  .step-pill.done b { color: #065f46; }
+  .step-pill:disabled { cursor: not-allowed; opacity: 0.62; }
+  /* Stage 1: Parking lot pool */
+  .pool-box { padding: 6px 4px; }
+  .pool-lead { font-size: 14px; color: #0f172a; margin: 0 0 12px; font-weight: 600; }
+  .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .text-input {
+    flex: 1; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+    font-size: 14px; font-family: inherit; outline: none; color: #0f172a;
+  }
+  .text-input:focus { border-color: #2563eb; }
+  .pool-area {
+    min-height: 128px; padding: 14px; border-radius: 14px;
+    background: #f8fafc; border: 1.5px dashed #cbd5e1;
+    margin-bottom: 12px;
+  }
+  .pool-area-hd {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: #475569; margin-bottom: 10px;
+  }
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pool-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e40af;
+  }
+  .pool-chip .chip-sub { font-size: 11.5px; font-weight: 400; color: #475569; }
+  .drawer-wrap {
+    margin-top: 10px; padding: 12px; border-radius: 12px;
+    background: #fff; border: 1px solid #e2e8f0;
+  }
+  .drawer-chip {
+    cursor: pointer; padding: 7px 12px; border-radius: 999px;
+    border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a;
+    font-size: 13px; font-family: inherit; transition: all 0.15s;
+  }
+  .drawer-chip:hover:not(:disabled) { border-color: #2563eb; background: #f8fafc; }
+  .drawer-chip.picked { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; text-decoration: line-through; opacity: 0.7; cursor: default; }
+  .drawer-chip.rejected { background: #fef2f2; border-color: #fca5a5; color: #991b1b; opacity: 0.72; }
+  /* Stage 2: Tier ranking lanes */
+  .lane-list { display: flex; flex-direction: column; gap: 12px; }
+  .tier-lane {
+    cursor: pointer; border-radius: 14px; border: 2px dashed #cbd5e1;
+    background: #f8fafc; padding: 12px 14px; transition: all 0.15s;
+    min-height: 92px;
+  }
+  .tier-lane:hover { border-color: #2563eb; background: #eff6ff; }
+  .tier-lane.full { border-style: solid; border-color: #6ee7b7; background: #ecfdf5; }
+  .lane-hd {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px; margin-bottom: 6px;
+  }
+  .lane-hd b { font-size: 14px; color: #0f172a; }
+  .lane-hd span { font-size: 12px; color: #475569; }
+  .lane-desc { font-size: 12.2px; color: #475569; margin-bottom: 8px; }
+  .rank-card {
+    width: 100%; text-align: left; cursor: pointer; padding: 9px 12px;
+    border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff;
+    color: #0f172a; font-size: 13.5px; font-family: inherit; font-weight: 600;
+  }
+  .rank-card:hover { border-color: #2563eb; background: #f8fafc; }
+  .rank-card.selected { border-color: #2563eb; background: #eff6ff; color: #1e40af; box-shadow: 0 0 0 2px rgba(37,99,235,0.16); }
+  /* Stage 3 & 4: Interactive Construct SVG */
+  #constructSvg [data-gd-node] { cursor: pointer; transition: filter 0.15s; }
+  #constructSvg [data-gd-node].con-src rect { stroke: #2563eb !important; stroke-width: 3.4 !important; }
+  #constructSvg [data-gd-node].con-tgt rect { stroke: #059669 !important; stroke-width: 3.4 !important; }
+  #constructSvg [data-gd-node].con-hint rect { stroke: #d97706 !important; stroke-width: 3.2 !important; stroke-dasharray: 6,3 !important; }
+  #constructSvg [data-gd-edge] { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+  #constructSvg [data-gd-edge].is-drawn { opacity: 1 !important; pointer-events: auto; }
+  /* Coach panel */
+  .coach {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+    padding: 16px; position: sticky; top: 16px;
+  }
+  .coach-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+  }
+  .coach-hd b { font-size: 14.5px; color: #2563eb; }
+  .step-badge {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    color: #2563eb; background: #eff6ff;
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .fb-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+    line-height: 1.55; border: 1px solid #e2e8f0; background: #f8fafc;
+  }
+  .fb-box.ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .fb-box.bad { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+  .fb-box.info { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left; cursor: pointer; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+    font-size: 13.5px; line-height: 1.45; font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #2563eb; background: #f8fafc; }
+  .btn {
+    cursor: pointer; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; padding: 7px 12px; font-size: 13px;
+    font-family: inherit;
+  }
+  .btn.primary {
+    background: #2563eb; color: #fff; border-color: #2563eb;
+    font-weight: 600;
+  }
+  .btn.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost { border-style: dashed; color: #475569; font-size: 12.5px; }
+  .btn.warn { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+  .coach-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .canvas-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: 10px; font-size: 12.5px; color: #475569; padding: 0 4px;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; margin: 10px 0 12px;
+  }
+  .stat-cell {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px; text-align: center;
+  }
+  .stat-cell b { display: block; font-size: 16px; color: #2563eb; }
+  .stat-cell span { font-size: 11.5px; color: #475569; }
+  .reflect-item {
+    cursor: pointer; display: block; width: 100%; text-align: left;
+    padding: 8px 10px; margin-top: 6px; border-radius: 9px;
+    border: 1px solid #e2e8f0; background: #fff; font-size: 12.8px;
+    font-family: inherit; color: #0f172a;
+  }
+  .reflect-item.marked { background: #fef2f2; border-color: #fca5a5; color: #991b1b; font-weight: 600; }
+  /* Blank interactive tab (3-level recall) */
+  .lvl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px; padding: 10px 14px;
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+  }
+  .lvl-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lvl-btn {
+    cursor: pointer; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; padding: 6px 11px; font-size: 12.8px;
+    font-family: inherit;
+  }
+  .lvl-btn.active {
+    background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600;
+  }
+  .lvl-desc { font-size: 12.5px; color: #475569; margin-top: 6px; width: 100%; }
+  #blankSvg .slot-masked { cursor: pointer; }
+  #blankSvg .slot-masked rect {
+    fill: #fffbeb !important; stroke: #d97706 !important;
+    stroke-dasharray: 5,4 !important; stroke-width: 1.9 !important;
+  }
+  #blankSvg .slot-masked .dg-label { fill: #92400e !important; }
+  #blankSvg .slot-masked .dg-sub,
+  #blankSvg .slot-masked .dg-label-extra { opacity: 0; }
+  #blankSvg .slot-active rect { stroke: #2563eb !important; stroke-width: 2.8 !important; }
+  #blankSvg .slot-ok { cursor: pointer; }
+  #blankSvg .slot-ok rect { fill: #ecfdf5 !important; stroke: #059669 !important; stroke-dasharray: none !important; }
+  #blankSvg .slot-ok .dg-label { fill: #065f46 !important; }
+  #blankSvg .slot-red { cursor: pointer; }
+  #blankSvg .slot-red rect { fill: #fef2f2 !important; stroke: #dc2626 !important; stroke-dasharray: 5,3 !important; }
+  #blankSvg .slot-red .dg-label { fill: #991b1b !important; }
+  .quiz-clue { font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.5; }
+  .quiz-fb { margin-top: 10px; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+  .quiz-fb.bad { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .recall-ans {
+    margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px;
+  }
+  .hidden { display: none !important; }
+  details.props {
+    margin-top: 14px; background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 10px 16px; font-size: 13.5px;
+  }
+  details.props summary { cursor: pointer; font-weight: 600; }
+  details.props ul { margin: 8px 0 2px; padding-left: 20px; }
+  .p-rel { color: #2563eb; font-weight: 600; }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .coach { position: static; }
+    .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Diagram zoom bar & fullscreen lightbox */
+  .svg-zoom-bar {
+    display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .svg-zoom-btn {
+    cursor: pointer; border-radius: 7px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; padding: 4px 9px; font-size: 12px;
+    font-family: inherit; line-height: 1.3;
+  }
+  .svg-zoom-btn:hover { border-color: #2563eb; color: #2563eb; background: #f8fafc; }
+  .svg-zoom-pct { font-size: 12px; color: #475569; min-width: 42px; text-align: center; font-weight: 600; }
+  .svg-lbx {
+    position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.78);
+    display: flex; flex-direction: column; padding: 18px;
+  }
+  .svg-lbx.hidden { display: none !important; }
+  .svg-lbx-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 12px; padding: 8px 14px; margin-bottom: 12px;
+  }
+  .svg-lbx-body {
+    flex: 1; overflow: auto; background: #fff; border-radius: 14px; padding: 16px;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  .svg-lbx-body svg { display: block; height: auto; }
+  @media print {
+    .svg-zoom-bar, .svg-lbx { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <span class="topbar-title">物理选必2 · 电磁感应核心规律与防混</span>
+    <span class="topbar-sub">先列关键词 · 再连关系</span>
+  </div>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabConstruct">亲手搭图</button>
+    <button type="button" class="tab-btn" id="tabBlank">挖空自测</button>
+    <button type="button" class="tab-btn" id="tabFull">完整参照图</button>
+  </div>
+</div>
+
+<!-- Tab 1: 4-Stage Constructive Workbench -->
+<div id="paneConstruct" class="main-grid">
+  <div>
+    <div class="stepper" id="cStepper">
+      <button type="button" class="step-pill cur" id="stepBtn1" data-cstage="1"><b>① 先列关键词</b>不画线 · 先回想</button>
+      <button type="button" class="step-pill" id="stepBtn2" data-cstage="2" disabled><b>② 分层摆位置</b>找源头 · 分层次</button>
+      <button type="button" class="step-pill" id="stepBtn3" data-cstage="3" disabled><b>③ 连线写关系</b>点节点 · 写连词</button>
+      <button type="button" class="step-pill" id="stepBtn4" data-cstage="4" disabled><b>④ 补跨枝复盘</b>查漏项 · 照全图</button>
+    </div>
+
+    <!-- Stage 1: Concept Parking Lot -->
+    <div id="stagePool" class="stage">
+      <div class="pool-box">
+        <p class="pool-lead">先不画线、也不看大纲。合上书回想《电磁感应》里的核心物理量、规律和现象，输入回车加入关键词池（想不起来可翻开下方备选词抽屉）。</p>
+        <div class="input-row">
+          <input type="text" id="poolInput" class="text-input" placeholder="输入你想到的核心概念/物理量/规律（如：磁通量、感应电流、楞次定律…），回车加入" autocomplete="off">
+          <button type="button" class="btn primary" id="btnPoolAdd">加入概念池</button>
+        </div>
+        <div class="pool-area">
+          <div class="pool-area-hd">
+            <b>我的概念池（已收集节点）</b>
+            <span id="poolCount">0 / 7 个核心节点</span>
+          </div>
+          <div class="chip-wrap" id="poolChips"></div>
+        </div>
+        <div class="coach-actions" style="margin-top:8px;">
+          <button type="button" class="btn" id="btnToggleDrawer">卡住了？翻开备选词抽屉（含干扰词，需自己挑）</button>
+          <button type="button" class="btn" id="btnCheckPool">我列好了，检查有没有漏掉关键词</button>
+          <button type="button" class="btn primary" id="btnToStage2" disabled>关键词集齐 → 下一步：分层摆位置</button>
+        </div>
+        <div class="drawer-wrap hidden" id="mixedDrawer">
+          <div style="font-size:12.5px;color:#475569;margin-bottom:8px;">
+            <b>备选词抽屉</b>（混有其他章节的干扰词，请只挑出属于本章的核心词）：
+          </div>
+          <div class="chip-wrap" id="drawerChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Sorting & Ranking Lanes -->
+    <div id="stageRank" class="stage hidden">
+      <div style="font-size:13.5px;color:#475569;margin-bottom:10px;">
+        先在<b>右侧点选一张卡片</b>，再点击<b>左侧对应的层级区域</b>放进去（放错不代填，按提示再想想）。
+      </div>
+      <div class="lane-list" id="tierLanes"></div>
+      <div class="coach-actions">
+        <button type="button" class="btn primary" id="btnToStage3" disabled>分层完成 → 下一步：连线写关系</button>
+      </div>
+    </div>
+
+    <!-- Stage 3 & 4: Interactive Linking Canvas -->
+    <div id="stageLink" class="hidden">
+      <div class="stage"><svg id="constructSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 538" width="964" height="538" role="img" aria-label="物理选必2 · 电磁感应核心规律与防混">
+<defs>
+  <filter id="ccon-cardShadow" x="-8%" y="-8%" width="116%" height="122%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+  </filter>
+  <marker id="ccon-arr-cause" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="ccon-arr-contrast" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="ccon-arr-cross" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="0" y="0" width="964" height="538" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="34" y="42" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="20" font-weight="700" fill="#0f172a">物理选必2 · 电磁感应核心规律与防混</text>
+<text x="34" y="65" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" fill="#475569">用关系连词串起「ΔΦ/Δt · 楞次定律 · 法拉第定律 · 右/左手定则 · 涡流与自感」</text>
+<path data-gd-edge="0" d="M 482.0 160.0 Q 327.1 206.0, 204.2 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ccon-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="1" d="M 482.0 160.0 Q 460.9 206.0, 439.8 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ccon-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="2" d="M 545.4 283.0 Q 612.4 283.0, 679.4 283.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ccon-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="3" d="M 204.2 314.0 Q 181.9 360.0, 159.6 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ccon-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="4" d="M 243.6 437.0 Q 316.6 437.0, 389.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#ccon-arr-cross)" opacity="0.9"/>
+<path data-gd-edge="5" d="M 756.6 314.0 Q 620.1 360.0, 463.6 406.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#ccon-arr-contrast)" opacity="0.9"/>
+<path data-gd-edge="6" d="M 439.8 314.0 Q 608.9 360.0, 798.0 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#ccon-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="7" d="M 537.6 437.0 Q 622.6 437.0, 707.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#ccon-arr-cross)" opacity="0.9"/>
+<g id="previewLayer"></g>
+<g class="dg-node" data-gd-node="dphi" data-slot-id="n-dphi" data-slot-kind="node" data-cx="482.0" data-cy="129.0" filter="url(#ccon-cardShadow)">
+  <rect x="396.3" y="98.0" width="171.5" height="62.0" rx="14" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text class="dg-label" x="482.0" y="124.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14.5" font-weight="700" fill="#ffffff">磁通量变化 ΔΦ/Δt</text>
+  <text class="dg-sub" x="482.0" y="143.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#dbeafe">触发磁 → 电的根本原因</text>
+</g>
+<g class="dg-node" data-gd-node="current" data-slot-id="n-current" data-slot-kind="node" data-cx="204.2" data-cy="283.0" filter="url(#ccon-cardShadow)">
+  <rect x="130.2" y="252.0" width="148.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="204.2" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">感应电流 I</text>
+  <text class="dg-sub" x="204.2" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">须同时满足回路闭合</text>
+</g>
+<g class="dg-node" data-gd-node="faraday" data-slot-id="n-faraday" data-slot-kind="node" data-cx="439.8" data-cy="283.0" filter="url(#ccon-cardShadow)">
+  <rect x="334.2" y="252.0" width="211.2" height="62.0" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text class="dg-label" x="439.8" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#1e40af">法拉第定律 E = nΔΦ/Δt</text>
+  <text class="dg-sub" x="439.8" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">断路时仍可有 E</text>
+</g>
+<g class="dg-node" data-gd-node="cut" data-slot-id="n-cut" data-slot-kind="node" data-cx="756.6" data-cy="283.0" filter="url(#ccon-cardShadow)">
+  <rect x="679.4" y="252.0" width="154.4" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="756.6" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">动生切割 E = BLv</text>
+  <text class="dg-sub" x="756.6" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">B、L、v 垂直有效长度</text>
+</g>
+<g class="dg-node" data-gd-node="lenz" data-slot-id="n-lenz" data-slot-kind="node" data-cx="159.6" data-cy="437.0" filter="url(#ccon-cardShadow)">
+  <rect x="75.6" y="406.0" width="168.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="159.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">楞次定律（阻碍变化）</text>
+  <text class="dg-sub" x="159.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">增反减同 · 能量守恒</text>
+</g>
+<g class="dg-node" data-gd-node="ampere" data-slot-id="n-ampere" data-slot-kind="node" data-cx="463.6" data-cy="437.0" filter="url(#ccon-cardShadow)">
+  <rect x="389.6" y="406.0" width="148.0" height="62.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text class="dg-label" x="463.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#5b21b6">安培力 F = BIL</text>
+  <text class="dg-sub" x="463.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">左手定则判定方向</text>
+</g>
+<g class="dg-node" data-gd-node="self_ind" data-slot-id="n-self_ind" data-slot-kind="node" data-cx="798.0" data-cy="437.0" filter="url(#ccon-cardShadow)">
+  <rect x="707.6" y="406.0" width="180.8" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="798.0" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">涡流与自感应用</text>
+  <text class="dg-sub" x="798.0" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">E = LΔI/Δt · 阻尼/驱动</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="0" data-slot-id="e-0" data-slot-kind="edge">
+  <rect x="284.1" y="194.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="335.1" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">回路闭合才产生</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="1" data-slot-id="e-1" data-slot-kind="edge">
+  <rect x="397.2" y="194.0" width="127.4" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="460.9" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">决定大小(非Φ本身)</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="2" data-slot-id="e-2" data-slot-kind="edge">
+  <rect x="567.4" y="271.0" width="90.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="612.4" y="287.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">垂直切割特例</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="3" data-slot-id="e-3" data-slot-kind="edge">
+  <rect x="148.9" y="348.0" width="66.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="181.9" y="364.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">方向遵循</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="4" data-slot-id="e-4" data-slot-kind="edge">
+  <rect x="265.6" y="425.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="316.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">阻碍体现为受力</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="5" data-slot-id="e-5" data-slot-kind="edge">
+  <rect x="615.8" y="327.8" width="125.5" height="24.0" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text class="dg-label" x="678.6" y="344.1" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#d97706">右手定I · 左手定F</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="6" data-slot-id="e-6" data-slot-kind="edge">
+  <rect x="633.3" y="368.2" width="120.7" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="693.7" y="384.5" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">自身ΔI或整块导体</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="7" data-slot-id="e-7" data-slot-kind="edge">
+  <rect x="559.6" y="425.0" width="126.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="622.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">宏观表现为阻尼驱动</text>
+</g>
+<line x1="34" y1="512" x2="62" y2="512" stroke="#2563eb" stroke-width="2.2"/>
+<text x="68" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">因果 / 决定 / 包含</text>
+<line x1="192" y1="512" x2="220" y2="512" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="226" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">易混对照</text>
+<line x1="302" y1="512" x2="330" y2="512" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="336" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">跨枝对照（易错必查）</text>
+<text x="930" y="516" text-anchor="end" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#94a3b8">SmartNote · 概念图</text>
+</svg></div>
+      <div class="canvas-meta">
+        <span id="linkProgress">已连主干线：0 / 6 ｜ 跨枝线：0 / 2</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn primary hidden" id="btnToStage4">主干连完 → 下一步：补跨枝与复盘</button>
+          <button type="button" class="btn ghost" id="btnResetConstruct">清空从第 1 步重来</button>
+        </div>
+      </div>
+      <details class="props" id="builtPropsBox">
+        <summary id="builtPropsSummary">我已连好的关系清单（0 / 8）</summary>
+        <ul id="builtPropsList"></ul>
+      </details>
+    </div>
+  </div>
+
+  <!-- Right Coach Sidebar for Construct Workbench -->
+  <aside class="coach">
+    <div class="coach-hd">
+      <b>费曼老师 · 引导</b>
+      <span class="step-badge" style="margin:0;" id="coachStageTag">第 1 步 · 先列关键词</span>
+    </div>
+    <div id="constructCoach"></div>
+  </aside>
+</div>
+
+<!-- Tab 2: 3-Level Blank Recall (v0.3 Fading Scaffold) -->
+<div id="paneBlank" class="main-grid hidden">
+  <div>
+    <div class="lvl-bar">
+      <div class="lvl-btns">
+        <button type="button" class="lvl-btn active" id="btnLvl1" data-lvl="L1">第 1 档 · 练关系词（8 空）</button>
+        <button type="button" class="lvl-btn" id="btnLvl2" data-lvl="L2">第 2 档 · 概念＋关系（13 空）</button>
+        <button type="button" class="lvl-btn" id="btnLvl3" data-lvl="L3">第 3 档 · 全图默想（14 空）</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn warn hidden" id="btnRetryRed">只重测标红空位（0）</button>
+        <button type="button" class="btn" id="btnResetBlank">重新遮蔽本档</button>
+      </div>
+      <div class="lvl-desc" id="lvlDesc">保留全部概念，专门练每条连线上的关系词（提供 3 个参考词）</div>
+    </div>
+    <div class="stage"><svg id="blankSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 538" width="964" height="538" role="img" aria-label="物理选必2 · 电磁感应核心规律与防混">
+<defs>
+  <filter id="cblk-cardShadow" x="-8%" y="-8%" width="116%" height="122%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+  </filter>
+  <marker id="cblk-arr-cause" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="cblk-arr-contrast" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="cblk-arr-cross" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="0" y="0" width="964" height="538" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="34" y="42" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="20" font-weight="700" fill="#0f172a">物理选必2 · 电磁感应核心规律与防混</text>
+<text x="34" y="65" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" fill="#475569">用关系连词串起「ΔΦ/Δt · 楞次定律 · 法拉第定律 · 右/左手定则 · 涡流与自感」</text>
+<path data-gd-edge="0" d="M 482.0 160.0 Q 327.1 206.0, 204.2 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cblk-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="1" d="M 482.0 160.0 Q 460.9 206.0, 439.8 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cblk-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="2" d="M 545.4 283.0 Q 612.4 283.0, 679.4 283.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cblk-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="3" d="M 204.2 314.0 Q 181.9 360.0, 159.6 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cblk-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="4" d="M 243.6 437.0 Q 316.6 437.0, 389.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#cblk-arr-cross)" opacity="0.9"/>
+<path data-gd-edge="5" d="M 756.6 314.0 Q 620.1 360.0, 463.6 406.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#cblk-arr-contrast)" opacity="0.9"/>
+<path data-gd-edge="6" d="M 439.8 314.0 Q 608.9 360.0, 798.0 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cblk-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="7" d="M 537.6 437.0 Q 622.6 437.0, 707.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#cblk-arr-cross)" opacity="0.9"/>
+<g class="dg-node" data-gd-node="dphi" data-slot-id="n-dphi" data-slot-kind="node" data-cx="482.0" data-cy="129.0" filter="url(#cblk-cardShadow)">
+  <rect x="396.3" y="98.0" width="171.5" height="62.0" rx="14" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text class="dg-label" x="482.0" y="124.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14.5" font-weight="700" fill="#ffffff">磁通量变化 ΔΦ/Δt</text>
+  <text class="dg-sub" x="482.0" y="143.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#dbeafe">触发磁 → 电的根本原因</text>
+</g>
+<g class="dg-node" data-gd-node="current" data-slot-id="n-current" data-slot-kind="node" data-cx="204.2" data-cy="283.0" filter="url(#cblk-cardShadow)">
+  <rect x="130.2" y="252.0" width="148.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="204.2" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">感应电流 I</text>
+  <text class="dg-sub" x="204.2" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">须同时满足回路闭合</text>
+</g>
+<g class="dg-node" data-gd-node="faraday" data-slot-id="n-faraday" data-slot-kind="node" data-cx="439.8" data-cy="283.0" filter="url(#cblk-cardShadow)">
+  <rect x="334.2" y="252.0" width="211.2" height="62.0" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text class="dg-label" x="439.8" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#1e40af">法拉第定律 E = nΔΦ/Δt</text>
+  <text class="dg-sub" x="439.8" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">断路时仍可有 E</text>
+</g>
+<g class="dg-node" data-gd-node="cut" data-slot-id="n-cut" data-slot-kind="node" data-cx="756.6" data-cy="283.0" filter="url(#cblk-cardShadow)">
+  <rect x="679.4" y="252.0" width="154.4" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="756.6" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">动生切割 E = BLv</text>
+  <text class="dg-sub" x="756.6" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">B、L、v 垂直有效长度</text>
+</g>
+<g class="dg-node" data-gd-node="lenz" data-slot-id="n-lenz" data-slot-kind="node" data-cx="159.6" data-cy="437.0" filter="url(#cblk-cardShadow)">
+  <rect x="75.6" y="406.0" width="168.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="159.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">楞次定律（阻碍变化）</text>
+  <text class="dg-sub" x="159.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">增反减同 · 能量守恒</text>
+</g>
+<g class="dg-node" data-gd-node="ampere" data-slot-id="n-ampere" data-slot-kind="node" data-cx="463.6" data-cy="437.0" filter="url(#cblk-cardShadow)">
+  <rect x="389.6" y="406.0" width="148.0" height="62.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text class="dg-label" x="463.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#5b21b6">安培力 F = BIL</text>
+  <text class="dg-sub" x="463.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">左手定则判定方向</text>
+</g>
+<g class="dg-node" data-gd-node="self_ind" data-slot-id="n-self_ind" data-slot-kind="node" data-cx="798.0" data-cy="437.0" filter="url(#cblk-cardShadow)">
+  <rect x="707.6" y="406.0" width="180.8" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="798.0" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">涡流与自感应用</text>
+  <text class="dg-sub" x="798.0" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">E = LΔI/Δt · 阻尼/驱动</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="0" data-slot-id="e-0" data-slot-kind="edge">
+  <rect x="284.1" y="194.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="335.1" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">回路闭合才产生</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="1" data-slot-id="e-1" data-slot-kind="edge">
+  <rect x="397.2" y="194.0" width="127.4" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="460.9" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">决定大小(非Φ本身)</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="2" data-slot-id="e-2" data-slot-kind="edge">
+  <rect x="567.4" y="271.0" width="90.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="612.4" y="287.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">垂直切割特例</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="3" data-slot-id="e-3" data-slot-kind="edge">
+  <rect x="148.9" y="348.0" width="66.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="181.9" y="364.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">方向遵循</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="4" data-slot-id="e-4" data-slot-kind="edge">
+  <rect x="265.6" y="425.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="316.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">阻碍体现为受力</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="5" data-slot-id="e-5" data-slot-kind="edge">
+  <rect x="615.8" y="327.8" width="125.5" height="24.0" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text class="dg-label" x="678.6" y="344.1" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#d97706">右手定I · 左手定F</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="6" data-slot-id="e-6" data-slot-kind="edge">
+  <rect x="633.3" y="368.2" width="120.7" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="693.7" y="384.5" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">自身ΔI或整块导体</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="7" data-slot-id="e-7" data-slot-kind="edge">
+  <rect x="559.6" y="425.0" width="126.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="622.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">宏观表现为阻尼驱动</text>
+</g>
+<line x1="34" y1="512" x2="62" y2="512" stroke="#2563eb" stroke-width="2.2"/>
+<text x="68" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">因果 / 决定 / 包含</text>
+<line x1="192" y1="512" x2="220" y2="512" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="226" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">易混对照</text>
+<line x1="302" y1="512" x2="330" y2="512" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="336" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">跨枝对照（易错必查）</text>
+<text x="930" y="516" text-anchor="end" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#94a3b8">SmartNote · 概念图</text>
+</svg></div>
+    <div class="canvas-meta">
+      <span id="blankStatus">当前：第 1 档 · 练关系词 ｜ 已过 0 / 8 ｜ 标红 0</span>
+    </div>
+  </div>
+  <aside class="coach">
+    <div class="coach-hd">
+      <b>挖空自测作答区</b>
+      <span class="step-badge" style="margin:0;" id="blankLvlBadge">第 1 档</span>
+    </div>
+    <div id="blankQuizPanel"></div>
+  </aside>
+</div>
+
+<!-- Tab 3: Full Reference -->
+<div id="paneFull" class="single-wrap hidden">
+  <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 538" width="964" height="538" role="img" aria-label="物理选必2 · 电磁感应核心规律与防混">
+<defs>
+  <filter id="cful-cardShadow" x="-8%" y="-8%" width="116%" height="122%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+  </filter>
+  <marker id="cful-arr-cause" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="cful-arr-contrast" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="cful-arr-cross" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="0" y="0" width="964" height="538" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="34" y="42" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="20" font-weight="700" fill="#0f172a">物理选必2 · 电磁感应核心规律与防混</text>
+<text x="34" y="65" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13" fill="#475569">用关系连词串起「ΔΦ/Δt · 楞次定律 · 法拉第定律 · 右/左手定则 · 涡流与自感」</text>
+<path data-gd-edge="0" d="M 482.0 160.0 Q 327.1 206.0, 204.2 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cful-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="1" d="M 482.0 160.0 Q 460.9 206.0, 439.8 252.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cful-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="2" d="M 545.4 283.0 Q 612.4 283.0, 679.4 283.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cful-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="3" d="M 204.2 314.0 Q 181.9 360.0, 159.6 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cful-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="4" d="M 243.6 437.0 Q 316.6 437.0, 389.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#cful-arr-cross)" opacity="0.9"/>
+<path data-gd-edge="5" d="M 756.6 314.0 Q 620.1 360.0, 463.6 406.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#cful-arr-contrast)" opacity="0.9"/>
+<path data-gd-edge="6" d="M 439.8 314.0 Q 608.9 360.0, 798.0 406.0" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#cful-arr-cause)" opacity="0.9"/>
+<path data-gd-edge="7" d="M 537.6 437.0 Q 622.6 437.0, 707.6 437.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="7,4" marker-end="url(#cful-arr-cross)" opacity="0.9"/>
+<g class="dg-node" data-gd-node="dphi" data-slot-id="n-dphi" data-slot-kind="node" data-cx="482.0" data-cy="129.0" filter="url(#cful-cardShadow)">
+  <rect x="396.3" y="98.0" width="171.5" height="62.0" rx="14" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text class="dg-label" x="482.0" y="124.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="14.5" font-weight="700" fill="#ffffff">磁通量变化 ΔΦ/Δt</text>
+  <text class="dg-sub" x="482.0" y="143.8" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#dbeafe">触发磁 → 电的根本原因</text>
+</g>
+<g class="dg-node" data-gd-node="current" data-slot-id="n-current" data-slot-kind="node" data-cx="204.2" data-cy="283.0" filter="url(#cful-cardShadow)">
+  <rect x="130.2" y="252.0" width="148.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="204.2" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">感应电流 I</text>
+  <text class="dg-sub" x="204.2" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">须同时满足回路闭合</text>
+</g>
+<g class="dg-node" data-gd-node="faraday" data-slot-id="n-faraday" data-slot-kind="node" data-cx="439.8" data-cy="283.0" filter="url(#cful-cardShadow)">
+  <rect x="334.2" y="252.0" width="211.2" height="62.0" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text class="dg-label" x="439.8" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#1e40af">法拉第定律 E = nΔΦ/Δt</text>
+  <text class="dg-sub" x="439.8" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">断路时仍可有 E</text>
+</g>
+<g class="dg-node" data-gd-node="cut" data-slot-id="n-cut" data-slot-kind="node" data-cx="756.6" data-cy="283.0" filter="url(#cful-cardShadow)">
+  <rect x="679.4" y="252.0" width="154.4" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="756.6" y="278.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">动生切割 E = BLv</text>
+  <text class="dg-sub" x="756.6" y="297.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">B、L、v 垂直有效长度</text>
+</g>
+<g class="dg-node" data-gd-node="lenz" data-slot-id="n-lenz" data-slot-kind="node" data-cx="159.6" data-cy="437.0" filter="url(#cful-cardShadow)">
+  <rect x="75.6" y="406.0" width="168.0" height="62.0" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text class="dg-label" x="159.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#065f46">楞次定律（阻碍变化）</text>
+  <text class="dg-sub" x="159.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">增反减同 · 能量守恒</text>
+</g>
+<g class="dg-node" data-gd-node="ampere" data-slot-id="n-ampere" data-slot-kind="node" data-cx="463.6" data-cy="437.0" filter="url(#cful-cardShadow)">
+  <rect x="389.6" y="406.0" width="148.0" height="62.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text class="dg-label" x="463.6" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#5b21b6">安培力 F = BIL</text>
+  <text class="dg-sub" x="463.6" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">左手定则判定方向</text>
+</g>
+<g class="dg-node" data-gd-node="self_ind" data-slot-id="n-self_ind" data-slot-kind="node" data-cx="798.0" data-cy="437.0" filter="url(#cful-cardShadow)">
+  <rect x="707.6" y="406.0" width="180.8" height="62.0" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text class="dg-label" x="798.0" y="432.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="700" fill="#92400e">涡流与自感应用</text>
+  <text class="dg-sub" x="798.0" y="451.2" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">E = LΔI/Δt · 阻尼/驱动</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="0" data-slot-id="e-0" data-slot-kind="edge">
+  <rect x="284.1" y="194.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="335.1" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">回路闭合才产生</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="1" data-slot-id="e-1" data-slot-kind="edge">
+  <rect x="397.2" y="194.0" width="127.4" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="460.9" y="210.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">决定大小(非Φ本身)</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="2" data-slot-id="e-2" data-slot-kind="edge">
+  <rect x="567.4" y="271.0" width="90.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="612.4" y="287.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">垂直切割特例</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="3" data-slot-id="e-3" data-slot-kind="edge">
+  <rect x="148.9" y="348.0" width="66.0" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="181.9" y="364.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">方向遵循</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="4" data-slot-id="e-4" data-slot-kind="edge">
+  <rect x="265.6" y="425.0" width="102.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="316.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">阻碍体现为受力</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="5" data-slot-id="e-5" data-slot-kind="edge">
+  <rect x="615.8" y="327.8" width="125.5" height="24.0" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text class="dg-label" x="678.6" y="344.1" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#d97706">右手定I · 左手定F</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="6" data-slot-id="e-6" data-slot-kind="edge">
+  <rect x="633.3" y="368.2" width="120.7" height="24.0" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text class="dg-label" x="693.7" y="384.5" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#2563eb">自身ΔI或整块导体</text>
+</g>
+<g class="dg-edge-label" data-gd-edge="7" data-slot-id="e-7" data-slot-kind="edge">
+  <rect x="559.6" y="425.0" width="126.0" height="24.0" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text class="dg-label" x="622.6" y="441.3" text-anchor="middle" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.8" font-weight="600" fill="#dc2626">宏观表现为阻尼驱动</text>
+</g>
+<line x1="34" y1="512" x2="62" y2="512" stroke="#2563eb" stroke-width="2.2"/>
+<text x="68" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">因果 / 决定 / 包含</text>
+<line x1="192" y1="512" x2="220" y2="512" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="226" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">易混对照</text>
+<line x1="302" y1="512" x2="330" y2="512" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="336" y="516" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#475569">跨枝对照（易错必查）</text>
+<text x="930" y="516" text-anchor="end" font-family='"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#94a3b8">SmartNote · 概念图</text>
+</svg></div>
+  <details class="props" open>
+    <summary>全部核心命题（共 8 条）</summary>
+    <ul><li><b>磁通量变化 ΔΦ/Δt</b> <span class="p-rel">— 回路闭合才产生 →</span> <b>感应电流 I</b></li><li><b>磁通量变化 ΔΦ/Δt</b> <span class="p-rel">— 决定大小(非Φ本身) →</span> <b>法拉第定律 E = nΔΦ/Δt</b></li><li><b>法拉第定律 E = nΔΦ/Δt</b> <span class="p-rel">— 垂直切割特例 →</span> <b>动生切割 E = BLv</b></li><li><b>感应电流 I</b> <span class="p-rel">— 方向遵循 →</span> <b>楞次定律（阻碍变化）</b></li><li><b>楞次定律（阻碍变化）</b> <span class="p-rel">— 阻碍体现为受力 →</span> <b>安培力 F = BIL</b></li><li><b>动生切割 E = BLv</b> <span class="p-rel">— 右手定I · 左手定F →</span> <b>安培力 F = BIL</b></li><li><b>法拉第定律 E = nΔΦ/Δt</b> <span class="p-rel">— 自身ΔI或整块导体 →</span> <b>涡流与自感应用</b></li><li><b>安培力 F = BIL</b> <span class="p-rel">— 宏观表现为阻尼驱动 →</span> <b>涡流与自感应用</b></li></ul>
+  </details>
+</div>
+
+<script>
+(function() {
+  var NODES = [{"id": "dphi", "label": "磁通量变化 ΔΦ/Δt", "sub": "触发磁 → 电的根本原因", "rank": 0, "root": true, "aliases": ["磁通量变化", "磁通量", "ΔΦ", "ΔΦ/Δt", "变化率", "磁通量变化率"], "probe_q": "一块强磁铁静止放在线圈里，电流表一动不动；只有插拔磁铁、改变磁场或线圈面积时才触发「磁→电」。引起这一切的总源头物理量是什么？", "rank_ok_fb": "抓准总开关了！「磁通量变化 ΔΦ/Δt」是整章电磁感应的根本起因，坐镇第 1 层统领全图。", "rank_hint": "想一想：如果这个量等于 0，后面的感应电流、感应电动势、楞次定律还会发生吗？它处在最顶源头还是下游？"}, {"id": "current", "label": "感应电流 I", "sub": "须同时满足回路闭合", "rank": 1, "root": false, "aliases": ["感应电流", "电流", "I"], "probe_q": "把闭合金属线圈放进变化的磁场里，串联的小灯泡亮了起来——回路里被激发出来的定向电荷流叫什么？", "rank_ok_fb": "放得准！「感应电流 I」直接承接源头 ΔΦ/Δt（加闭合回路条件），属于第 2 层核心物理量。", "rank_hint": "感应电流 I 既不是触发磁生电的源头，也不是最下游的延伸应用——它直接由 ΔΦ/Δt 激发，归在第 2 层。"}, {"id": "faraday", "label": "法拉第定律 E = nΔΦ/Δt", "sub": "断路时仍可有 E", "rank": 1, "root": false, "aliases": ["法拉第定律", "法拉第电磁感应定律", "法拉第", "感应电动势", "电动势", "E=nΔΦ/Δt"], "probe_q": "如果把金属线框剪开一个小缺口（断路），磁场变化时没有持续电流，但缺口两端依然存在驱动电压——定量算出感应电动势大小的根本定律叫什么？", "rank_ok_fb": "放得准！「法拉第定律」把源头变化率直接定量化为电动势 E，是第 2 层最核心的枢纽定律。", "rank_hint": "它是把磁通量变化率直接变成感应电动势 E 的核心基本定律，直接承接第 1 层源头。"}, {"id": "cut", "label": "动生切割 E = BLv", "sub": "B、L、v 垂直有效长度", "rank": 1, "root": false, "aliases": ["动生切割", "切割磁感线", "切割", "BLv", "E=BLv", "动生电动势"], "probe_q": "一根直导体棒在匀强磁场中垂直磁感线平动时，直接算出它两端感应电动势的经典特例公式（含 B、L、v）叫什么？", "rank_ok_fb": "放得准！「动生切割 E = BLv」作为法拉第定律的等价定量特例，与核心物理量和基本定律并列第 2 层。", "rank_hint": "E = BLv 是法拉第定律在导体棒平动时的核心定量特例，跟法拉第定律属于同一层。"}, {"id": "lenz", "label": "楞次定律（阻碍变化）", "sub": "增反减同 · 能量守恒", "rank": 2, "root": false, "aliases": ["楞次定律", "楞次", "阻碍变化", "增反减同", "来拒去留"], "probe_q": "回路里产生了感应电流，怎么判断它是顺时针还是逆时针？那条以「阻碍原磁通量变化」为核心的方向判定总规律叫什么？", "rank_ok_fb": "放得准！「楞次定律」承接感应电流用来定方向，并与力学里的安培力跨枝呼应，放第 3 层。", "rank_hint": "它是有了感应电流后用来判定方向的规律，并体现为下游受力阻碍，属于第 3 层。"}, {"id": "ampere", "label": "安培力 F = BIL", "sub": "左手定则判定方向", "rank": 2, "root": false, "aliases": ["安培力", "力", "BIL", "F=BIL", "左手定则", "受力"], "probe_q": "通了感应电流的导体棒处在磁场中，立刻会受到磁场给它的宏观阻力或推力（F = BIL）——这个力叫什么？", "rank_ok_fb": "放得准！「安培力 F = BIL」是感应电流在磁场中的力学表现，连接楞次定律与阻尼驱动，放第 3 层。", "rank_hint": "必须先激发出感应电流 I，导体在磁场里才会受到这个力，因此它属于下游力学表现层。"}, {"id": "self_ind", "label": "涡流与自感应用", "sub": "E = LΔI/Δt · 阻尼/驱动", "rank": 2, "root": false, "aliases": ["涡流", "自感", "涡流与自感", "互感", "电磁阻尼", "电磁驱动", "自感电动势", "LΔI/Δt"], "probe_q": "变化磁场若来自线圈自身电流变化（通断电瞬间灯泡延迟/闪亮），或是整块金属放进变化磁场产生环形电流——这两类延伸应用现象叫什么？", "rank_ok_fb": "放得准！「涡流与自感应用」把电磁感应与安培力收口到真实工程现象，放在第 3 层。", "rank_hint": "涡流和自感属于基本定律和安培力在真实器件里的延伸应用，放在最下游第 3 层。"}];
+  var EDGES = [{"idx": 0, "from": "dphi", "to": "current", "label": "回路闭合才产生", "kind": "cause", "criterion": "形成感应电流必须同时满足：磁通量变化（ΔΦ≠0）且回路闭合。", "distractors": ["断路也能产生持续电流", "只要有磁场就产生"], "accept_keywords": [["闭合", "通路", "闭环", "导通"]], "missing_cond_fb": "方向对了！再追问一步：如果把金属线框剪开一个小口（断路），还会有持续感应电流吗？试着把「回路闭合」这个前提补进关系词里。", "start_prompt": "盯着顶层源头「磁通量变化 ΔΦ/Δt」：补上「回路闭合」这个条件后，它会直接激发出哪一个核心物理量？"}, {"idx": 1, "from": "dphi", "to": "faraday", "label": "决定大小(非Φ本身)", "kind": "cause", "criterion": "法拉第定律看的是磁通量变化率 ΔΦ/Δt，Φ 很大但不变时 E = 0。", "distractors": ["磁通量Φ越大E越大", "只由线圈电阻R决定"], "accept_keywords": [["决定", "正比", "变化率", "大小", "快慢", "非Φ"]], "missing_cond_fb": "想一想：电动势 E 看的是磁通量 Φ 本身有多大，还是看它变化的快慢？试着写出「决定大小 / 变化率 / 快慢」的意思。", "start_prompt": "同样从「磁通量变化 ΔΦ/Δt」出发：哪怕回路断开，它依然定量决定哪一条核心定律里的电动势？"}, {"idx": 2, "from": "faraday", "to": "cut", "label": "垂直切割特例", "kind": "cause", "criterion": "E = BLv 是法拉第定律在导体棒垂直切割磁感线时的等价特例。", "distractors": ["任意平行运动均适用", "与法拉第定律相互独立"], "accept_keywords": [["切割", "特例", "特殊", "动生", "垂直"]], "missing_cond_fb": "提示：E = BLv 并不是独立于法拉第定律的新规律，它是在什么几何条件下化简出来的特例？写出「切割」或「特例」。", "start_prompt": "看看第 2 层中间的「法拉第定律 E = nΔΦ/Δt」：当场景变成一根直导体棒匀速切割磁感线时，化简成旁边哪个节点？"}, {"idx": 3, "from": "current", "to": "lenz", "label": "方向遵循", "kind": "cause", "criterion": "楞次定律用来判定感应电流的方向（阻碍原磁通量变化），适用于一切电磁感应。", "distractors": ["大小定量由其算出", "仅适用直线导体棒"], "accept_keywords": [["方向", "遵循", "判定", "判断", "阻碍"]], "missing_cond_fb": "想想这条连线解决的是感应电流的「大小」还是「方向」？试着把「方向」或「判定/遵循」写出来。", "start_prompt": "看看左边的「感应电流 I」：我们用下方哪一条总规律来判定它的流动方向？"}, {"idx": 4, "from": "lenz", "to": "ampere", "label": "阻碍体现为受力", "kind": "cross", "criterion": "阻碍相对运动在力学上就表现为安培力反抗引起感应电流的运动（来拒去留）。", "distractors": ["助推导体加速离开", "与磁场受力无关"], "accept_keywords": [["阻碍", "受力", "力", "反抗", "来拒去留", "力学"]], "missing_cond_fb": "把「阻碍相对运动」翻译成力学语言：在导体棒运动时，这种阻碍具体体现为什么？写出「阻碍」或「受力」。", "start_prompt": "跨枝挑战：左边「楞次定律（阻碍变化）」里的“来拒去留”，在力学上直接体现为中间哪一个力？"}, {"idx": 5, "from": "cut", "to": "ampere", "label": "右手定I · 左手定F", "kind": "contrast", "criterion": "动生发电（判感应电流 I）用右手定则；通电受力（判安培力 F）用左手定则。", "distractors": ["全用左手一次判完", "全用右手一次判完"], "accept_keywords": [["右手", "右"], ["左手", "左"]], "missing_cond_fb": "易错防混关键：导体棒切割生电（定 I）与通电导体受力（定 F）各自用哪只手？把「右手」和「左手」的分工同时写清！", "start_prompt": "看看右边的「动生切割 E = BLv」：切割生出电流后就会在磁场里受力——它与下方哪个节点最需要写清左右手分工？"}, {"idx": 6, "from": "faraday", "to": "self_ind", "label": "自身ΔI或整块导体", "kind": "cause", "criterion": "线圈自身电流变化引发自感，整块金属处于变化磁场中形成涡流，本质同属电磁感应。", "distractors": ["只发生在恒定直流电路", "属于静电场感应现象"], "accept_keywords": [["自身", "自己", "自感", "涡流", "整块", "ΔI", "电流变化"]], "missing_cond_fb": "想想法拉第定律怎么延伸到右下角：一种是线圈「自身电流变化」，一种是「整块导体」处在变化磁场——写出其中一个条件即可通过！", "start_prompt": "再看「法拉第定律 E = nΔΦ/Δt」：当变化磁场来自线圈自身电流或作用在整块导体时，连向右下哪一个应用节点？"}, {"idx": 7, "from": "ampere", "to": "self_ind", "label": "宏观表现为阻尼驱动", "kind": "cross", "criterion": "涡流在磁场中受到安培力，相对静止导体表现为电磁阻尼，随旋转磁场表现为电磁驱动。", "distractors": ["抵消全部电能消耗", "使磁场永久消失"], "accept_keywords": [["阻尼", "驱动", "制动", "宏观", "刹车", "转动"]], "missing_cond_fb": "涡流在磁场里受到安培力后，在磁电式仪表或电磁制动/感应电机里表现为哪两个经典现象？写出「阻尼」或「驱动」。", "start_prompt": "最后一条跨枝：中间「安培力 F = BIL」作用在整块金属的涡流上，会对应右下角哪一类宏观现象？"}];
+  var TIERS = [{"rank": 0, "title": "第 1 层 · 总源头 / 根本开关", "desc": "触发整章电磁感应的根本起因：它不变，后面一切都不会发生", "target_count": 1}, {"rank": 1, "title": "第 2 层 · 核心物理量与基本定律", "desc": "直接承接源头：谁管感应电流产生？谁管电动势定量计算？谁是切割特例？", "target_count": 3}, {"rank": 2, "title": "第 3 层 · 方向规律、力学表现与延伸应用", "desc": "判定方向的总规律、导体在磁场中的受力表现，以及自感与涡流应用", "target_count": 3}];
+  var DISTRACTORS = [{"label": "洛伦兹力 f = qvB", "aliases": ["洛伦兹力", "qvB"], "reason": "洛伦兹力是磁场对单个运动点电荷的作用力（选必2第一章）；本章聚焦磁通量变化生电及宏观导体所受安培力。"}, {"label": "库仑定律 F = kQq/r²", "aliases": ["库仑定律", "库仑力"], "reason": "库仑定律描述静止点电荷之间的静电力（必修三内容），不涉及变化磁场激发电磁感应。"}, {"label": "电容器电容 C = Q/U", "aliases": ["电容", "电容器"], "reason": "电容器属于静电场储电元件（必修三），并非电磁感应核心规律节点。"}, {"label": "静电屏蔽", "aliases": ["静电屏蔽", "静电平衡"], "reason": "静电屏蔽是导体在静电场中的现象；变化磁场里整块导体出现的是涡流与电磁阻尼。"}];
+  var SLOTS = {"n-dphi": {"id": "n-dphi", "kind": "node", "answer": "磁通量变化 ΔΦ/Δt", "sub": "触发磁 → 电的根本原因", "rank": 1, "is_root": true, "degree": 2, "in_refs": [], "out_refs": [{"to": "current", "edge": "e-0"}, {"to": "faraday", "edge": "e-1"}], "distractors": ["感应电流 I", "法拉第定律 E = nΔΦ/Δt"], "criterion": "结合上下游关系验证：该位置概念核心特征为「触发磁 → 电的根本原因」。"}, "n-current": {"id": "n-current", "kind": "node", "answer": "感应电流 I", "sub": "须同时满足回路闭合", "rank": 2, "is_root": false, "degree": 2, "in_refs": [{"from": "dphi", "edge": "e-0"}], "out_refs": [{"to": "lenz", "edge": "e-3"}], "distractors": ["法拉第定律 E = nΔΦ/Δt", "动生切割 E = BLv"], "criterion": "结合上下游关系验证：该位置概念核心特征为「须同时满足回路闭合」。"}, "n-faraday": {"id": "n-faraday", "kind": "node", "answer": "法拉第定律 E = nΔΦ/Δt", "sub": "断路时仍可有 E", "rank": 2, "is_root": false, "degree": 3, "in_refs": [{"from": "dphi", "edge": "e-1"}], "out_refs": [{"to": "cut", "edge": "e-2"}, {"to": "self_ind", "edge": "e-6"}], "distractors": ["感应电流 I", "动生切割 E = BLv"], "criterion": "结合上下游关系验证：该位置概念核心特征为「断路时仍可有 E」。"}, "n-cut": {"id": "n-cut", "kind": "node", "answer": "动生切割 E = BLv", "sub": "B、L、v 垂直有效长度", "rank": 2, "is_root": false, "degree": 2, "in_refs": [{"from": "faraday", "edge": "e-2"}], "out_refs": [{"to": "ampere", "edge": "e-5"}], "distractors": ["感应电流 I", "法拉第定律 E = nΔΦ/Δt"], "criterion": "结合上下游关系验证：该位置概念核心特征为「B、L、v 垂直有效长度」。"}, "n-lenz": {"id": "n-lenz", "kind": "node", "answer": "楞次定律（阻碍变化）", "sub": "增反减同 · 能量守恒", "rank": 3, "is_root": false, "degree": 2, "in_refs": [{"from": "current", "edge": "e-3"}], "out_refs": [{"to": "ampere", "edge": "e-4"}], "distractors": ["感应电流 I", "法拉第定律 E = nΔΦ/Δt"], "criterion": "结合上下游关系验证：该位置概念核心特征为「增反减同 · 能量守恒」。"}, "n-ampere": {"id": "n-ampere", "kind": "node", "answer": "安培力 F = BIL", "sub": "左手定则判定方向", "rank": 3, "is_root": false, "degree": 3, "in_refs": [{"from": "lenz", "edge": "e-4"}, {"from": "cut", "edge": "e-5"}], "out_refs": [{"to": "self_ind", "edge": "e-7"}], "distractors": ["感应电流 I", "法拉第定律 E = nΔΦ/Δt"], "criterion": "结合上下游关系验证：该位置概念核心特征为「左手定则判定方向」。"}, "n-self_ind": {"id": "n-self_ind", "kind": "node", "answer": "涡流与自感应用", "sub": "E = LΔI/Δt · 阻尼/驱动", "rank": 3, "is_root": false, "degree": 2, "in_refs": [{"from": "faraday", "edge": "e-6"}, {"from": "ampere", "edge": "e-7"}], "out_refs": [], "distractors": ["感应电流 I", "法拉第定律 E = nΔΦ/Δt"], "criterion": "结合上下游关系验证：该位置概念核心特征为「E = LΔI/Δt · 阻尼/驱动」。"}, "e-0": {"id": "e-0", "kind": "edge", "answer": "回路闭合才产生", "sub": "", "from_id": "n-dphi", "to_id": "n-current", "is_root": false, "degree": 1, "edge_kind": "cause", "distractors": ["断路也能产生持续电流", "只要有磁场就产生"], "criterion": "形成感应电流必须同时满足：磁通量变化（ΔΦ≠0）且回路闭合。"}, "e-1": {"id": "e-1", "kind": "edge", "answer": "决定大小(非Φ本身)", "sub": "", "from_id": "n-dphi", "to_id": "n-faraday", "is_root": false, "degree": 1, "edge_kind": "cause", "distractors": ["磁通量Φ越大E越大", "只由线圈电阻R决定"], "criterion": "法拉第定律看的是磁通量变化率 ΔΦ/Δt，Φ 很大但不变时 E = 0。"}, "e-2": {"id": "e-2", "kind": "edge", "answer": "垂直切割特例", "sub": "", "from_id": "n-faraday", "to_id": "n-cut", "is_root": false, "degree": 1, "edge_kind": "cause", "distractors": ["任意平行运动均适用", "与法拉第定律相互独立"], "criterion": "E = BLv 是法拉第定律在导体棒垂直切割磁感线时的等价特例。"}, "e-3": {"id": "e-3", "kind": "edge", "answer": "方向遵循", "sub": "", "from_id": "n-current", "to_id": "n-lenz", "is_root": false, "degree": 1, "edge_kind": "cause", "distractors": ["大小定量由其算出", "仅适用直线导体棒"], "criterion": "楞次定律用来判定感应电流的方向（阻碍原磁通量变化），适用于一切电磁感应。"}, "e-4": {"id": "e-4", "kind": "edge", "answer": "阻碍体现为受力", "sub": "", "from_id": "n-lenz", "to_id": "n-ampere", "is_root": false, "degree": 1, "edge_kind": "cross", "distractors": ["助推导体加速离开", "与磁场受力无关"], "criterion": "阻碍相对运动在力学上就表现为安培力反抗引起感应电流的运动（来拒去留）。"}, "e-5": {"id": "e-5", "kind": "edge", "answer": "右手定I · 左手定F", "sub": "", "from_id": "n-cut", "to_id": "n-ampere", "is_root": false, "degree": 1, "edge_kind": "contrast", "distractors": ["全用左手一次判完", "全用右手一次判完"], "criterion": "动生发电（判感应电流 I）用右手定则；通电受力（判安培力 F）用左手定则。"}, "e-6": {"id": "e-6", "kind": "edge", "answer": "自身ΔI或整块导体", "sub": "", "from_id": "n-faraday", "to_id": "n-self_ind", "is_root": false, "degree": 1, "edge_kind": "cause", "distractors": ["只发生在恒定直流电路", "属于静电场感应现象"], "criterion": "线圈自身电流变化引发自感，整块金属处于变化磁场中形成涡流，本质同属电磁感应。"}, "e-7": {"id": "e-7", "kind": "edge", "answer": "宏观表现为阻尼驱动", "sub": "", "from_id": "n-ampere", "to_id": "n-self_ind", "is_root": false, "degree": 1, "edge_kind": "cross", "distractors": ["抵消全部电能消耗", "使磁场永久消失"], "criterion": "涡流在磁场中受到安培力，相对静止导体表现为电磁阻尼，随旋转磁场表现为电磁驱动。"}};
+  var LEVELS = {"L1": {"short": "第 1 档", "name": "第 1 档 · 练关系词", "desc": "保留全部概念，专门练每条连线上的关系词（提供 3 个参考词）", "mode": "choice", "ids": ["e-0", "e-1", "e-2", "e-3", "e-4", "e-5", "e-6", "e-7"]}, "L2": {"short": "第 2 档", "name": "第 2 档 · 概念＋关系", "desc": "根据前后连线关系，同时补出中间概念和关系词（提供 3 个参考词）", "mode": "choice", "ids": ["n-current", "n-faraday", "n-cut", "n-lenz", "n-ampere", "e-0", "e-1", "e-2", "e-3", "e-4", "e-5", "e-6", "e-7"]}, "L3": {"short": "第 3 档", "name": "第 3 档 · 全图默想重建", "desc": "不给参考词，只留最顶 1 个起点，先默想再翻开核对，没想起来的标红重测", "mode": "recall", "ids": ["n-current", "n-faraday", "n-cut", "n-lenz", "n-ampere", "n-self_ind", "e-0", "e-1", "e-2", "e-3", "e-4", "e-5", "e-6", "e-7"]}};
+  var REFLECT_PROMPT = "回头看你刚才连好的 8 条关系：哪一条前提条件或防混关系一开始最容易漏掉？点选标星，再去第 3 档全图默想试一遍。";
+  var FULL_SVG_STR = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 964 538\" width=\"964\" height=\"538\" role=\"img\" aria-label=\"物理选必2 · 电磁感应核心规律与防混\">\n<defs>\n  <filter id=\"cardShadow\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"122%\">\n    <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"3\" flood-color=\"#0f172a\" flood-opacity=\"0.06\"/>\n  </filter>\n  <marker id=\"arr-cause\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9.5 5 L 0 8.8 z\" fill=\"#2563eb\"/></marker>\n  <marker id=\"arr-contrast\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9.5 5 L 0 8.8 z\" fill=\"#d97706\"/></marker>\n  <marker id=\"arr-cross\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9.5 5 L 0 8.8 z\" fill=\"#dc2626\"/></marker>\n</defs>\n<rect x=\"0\" y=\"0\" width=\"964\" height=\"538\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n<text x=\"34\" y=\"42\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"20\" font-weight=\"700\" fill=\"#0f172a\">物理选必2 · 电磁感应核心规律与防混</text>\n<text x=\"34\" y=\"65\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13\" fill=\"#475569\">用关系连词串起「ΔΦ/Δt · 楞次定律 · 法拉第定律 · 右/左手定则 · 涡流与自感」</text>\n<path data-gd-edge=\"0\" d=\"M 482.0 160.0 Q 327.1 206.0, 204.2 252.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.1\" marker-end=\"url(#arr-cause)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"1\" d=\"M 482.0 160.0 Q 460.9 206.0, 439.8 252.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.1\" marker-end=\"url(#arr-cause)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"2\" d=\"M 545.4 283.0 Q 612.4 283.0, 679.4 283.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.1\" marker-end=\"url(#arr-cause)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"3\" d=\"M 204.2 314.0 Q 181.9 360.0, 159.6 406.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.1\" marker-end=\"url(#arr-cause)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"4\" d=\"M 243.6 437.0 Q 316.6 437.0, 389.6 437.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-dasharray=\"7,4\" marker-end=\"url(#arr-cross)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"5\" d=\"M 756.6 314.0 Q 620.1 360.0, 463.6 406.0\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.1\" stroke-dasharray=\"6,4\" marker-end=\"url(#arr-contrast)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"6\" d=\"M 439.8 314.0 Q 608.9 360.0, 798.0 406.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.1\" marker-end=\"url(#arr-cause)\" opacity=\"0.9\"/>\n<path data-gd-edge=\"7\" d=\"M 537.6 437.0 Q 622.6 437.0, 707.6 437.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-dasharray=\"7,4\" marker-end=\"url(#arr-cross)\" opacity=\"0.9\"/>\n<g class=\"dg-node\" data-gd-node=\"dphi\" data-slot-id=\"n-dphi\" data-slot-kind=\"node\" data-cx=\"482.0\" data-cy=\"129.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"396.3\" y=\"98.0\" width=\"171.5\" height=\"62.0\" rx=\"14\" fill=\"#1e3a8a\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"482.0\" y=\"124.8\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">磁通量变化 ΔΦ/Δt</text>\n  <text class=\"dg-sub\" x=\"482.0\" y=\"143.8\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#dbeafe\">触发磁 → 电的根本原因</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"current\" data-slot-id=\"n-current\" data-slot-kind=\"node\" data-cx=\"204.2\" data-cy=\"283.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"130.2\" y=\"252.0\" width=\"148.0\" height=\"62.0\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"204.2\" y=\"278.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#065f46\">感应电流 I</text>\n  <text class=\"dg-sub\" x=\"204.2\" y=\"297.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">须同时满足回路闭合</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"faraday\" data-slot-id=\"n-faraday\" data-slot-kind=\"node\" data-cx=\"439.8\" data-cy=\"283.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"334.2\" y=\"252.0\" width=\"211.2\" height=\"62.0\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"439.8\" y=\"278.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#1e40af\">法拉第定律 E = nΔΦ/Δt</text>\n  <text class=\"dg-sub\" x=\"439.8\" y=\"297.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">断路时仍可有 E</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"cut\" data-slot-id=\"n-cut\" data-slot-kind=\"node\" data-cx=\"756.6\" data-cy=\"283.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"679.4\" y=\"252.0\" width=\"154.4\" height=\"62.0\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"756.6\" y=\"278.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#92400e\">动生切割 E = BLv</text>\n  <text class=\"dg-sub\" x=\"756.6\" y=\"297.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">B、L、v 垂直有效长度</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"lenz\" data-slot-id=\"n-lenz\" data-slot-kind=\"node\" data-cx=\"159.6\" data-cy=\"437.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"75.6\" y=\"406.0\" width=\"168.0\" height=\"62.0\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"159.6\" y=\"432.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#065f46\">楞次定律（阻碍变化）</text>\n  <text class=\"dg-sub\" x=\"159.6\" y=\"451.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">增反减同 · 能量守恒</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"ampere\" data-slot-id=\"n-ampere\" data-slot-kind=\"node\" data-cx=\"463.6\" data-cy=\"437.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"389.6\" y=\"406.0\" width=\"148.0\" height=\"62.0\" rx=\"12\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"463.6\" y=\"432.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#5b21b6\">安培力 F = BIL</text>\n  <text class=\"dg-sub\" x=\"463.6\" y=\"451.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">左手定则判定方向</text>\n</g>\n<g class=\"dg-node\" data-gd-node=\"self_ind\" data-slot-id=\"n-self_ind\" data-slot-kind=\"node\" data-cx=\"798.0\" data-cy=\"437.0\" filter=\"url(#cardShadow)\">\n  <rect x=\"707.6\" y=\"406.0\" width=\"180.8\" height=\"62.0\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text class=\"dg-label\" x=\"798.0\" y=\"432.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"13.5\" font-weight=\"700\" fill=\"#92400e\">涡流与自感应用</text>\n  <text class=\"dg-sub\" x=\"798.0\" y=\"451.2\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">E = LΔI/Δt · 阻尼/驱动</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"0\" data-slot-id=\"e-0\" data-slot-kind=\"edge\">\n  <rect x=\"284.1\" y=\"194.0\" width=\"102.0\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"335.1\" y=\"210.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#2563eb\">回路闭合才产生</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"1\" data-slot-id=\"e-1\" data-slot-kind=\"edge\">\n  <rect x=\"397.2\" y=\"194.0\" width=\"127.4\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"460.9\" y=\"210.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#2563eb\">决定大小(非Φ本身)</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"2\" data-slot-id=\"e-2\" data-slot-kind=\"edge\">\n  <rect x=\"567.4\" y=\"271.0\" width=\"90.0\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"612.4\" y=\"287.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#2563eb\">垂直切割特例</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"3\" data-slot-id=\"e-3\" data-slot-kind=\"edge\">\n  <rect x=\"148.9\" y=\"348.0\" width=\"66.0\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"181.9\" y=\"364.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#2563eb\">方向遵循</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"4\" data-slot-id=\"e-4\" data-slot-kind=\"edge\">\n  <rect x=\"265.6\" y=\"425.0\" width=\"102.0\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"316.6\" y=\"441.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#dc2626\">阻碍体现为受力</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"5\" data-slot-id=\"e-5\" data-slot-kind=\"edge\">\n  <rect x=\"615.8\" y=\"327.8\" width=\"125.5\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"678.6\" y=\"344.1\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#d97706\">右手定I · 左手定F</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"6\" data-slot-id=\"e-6\" data-slot-kind=\"edge\">\n  <rect x=\"633.3\" y=\"368.2\" width=\"120.7\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"693.7\" y=\"384.5\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#2563eb\">自身ΔI或整块导体</text>\n</g>\n<g class=\"dg-edge-label\" data-gd-edge=\"7\" data-slot-id=\"e-7\" data-slot-kind=\"edge\">\n  <rect x=\"559.6\" y=\"425.0\" width=\"126.0\" height=\"24.0\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.3\"/>\n  <text class=\"dg-label\" x=\"622.6\" y=\"441.3\" text-anchor=\"middle\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.8\" font-weight=\"600\" fill=\"#dc2626\">宏观表现为阻尼驱动</text>\n</g>\n<line x1=\"34\" y1=\"512\" x2=\"62\" y2=\"512\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n<text x=\"68\" y=\"516\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">因果 / 决定 / 包含</text>\n<line x1=\"192\" y1=\"512\" x2=\"220\" y2=\"512\" stroke=\"#d97706\" stroke-width=\"2.2\" stroke-dasharray=\"5,4\"/>\n<text x=\"226\" y=\"516\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">易混对照</text>\n<line x1=\"302\" y1=\"512\" x2=\"330\" y2=\"512\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"6,4\"/>\n<text x=\"336\" y=\"516\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#475569\">跨枝对照（易错必查）</text>\n<text x=\"930\" y=\"516\" text-anchor=\"end\" font-family='\"PingFang SC\", \"Noto Sans CJK SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif' font-size=\"11.5\" fill=\"#94a3b8\">SmartNote · 概念图</text>\n</svg>";
+
+  var nodeById = {};
+  NODES.forEach(function(n) { nodeById[n.id] = n; });
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function normTxt(s) {
+    return String(s || '').toLowerCase().replace(/[\s·，。、（）()\-_=+→←]/g, '');
+  }
+  function stableShuffle(arr, seedStr) {
+    var h = 17;
+    for (var i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+    var out = arr.slice();
+    for (var j = out.length - 1; j > 0; j--) {
+      var k = (h + j * 11) % (j + 1);
+      var tmp = out[j]; out[j] = out[k]; out[k] = tmp;
+    }
+    return out;
+  }
+
+  var tabConstruct = document.getElementById('tabConstruct');
+  var tabBlank = document.getElementById('tabBlank');
+  var tabFull = document.getElementById('tabFull');
+  var paneConstruct = document.getElementById('paneConstruct');
+  var paneBlank = document.getElementById('paneBlank');
+  var paneFull = document.getElementById('paneFull');
+
+  function switchTab(mode) {
+    tabConstruct.classList.toggle('active', mode === 'construct');
+    tabBlank.classList.toggle('active', mode === 'blank');
+    tabFull.classList.toggle('active', mode === 'full');
+    paneConstruct.classList.toggle('hidden', mode !== 'construct');
+    paneBlank.classList.toggle('hidden', mode !== 'blank');
+    paneFull.classList.toggle('hidden', mode !== 'full');
+  }
+
+  function downloadSvg() {
+    var blob = new Blob([FULL_SVG_STR], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'phys_x2_ch2_concept_my_construct_map.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 500);
+  }
+
+  /* ================= v0.4 4-Stage Constructive State ================= */
+  var drawerItems = stableShuffle(
+    NODES.map(function(n) { return { kind: 'core', id: n.id, label: n.label }; }).concat(
+      DISTRACTORS.map(function(d, idx) { return { kind: 'dist', id: 'd-' + idx, label: d.label, reason: d.reason, aliases: d.aliases || [d.label] }; })
+    ),
+    'phys_x2_ch2_concept_drawer'
+  );
+  var rankOrder = stableShuffle(NODES.map(function(n) { return n.id; }), 'phys_x2_ch2_concept_rank');
+
+  var cState = {
+    stage: 1,              // 1=pool, 2=rank, 3=link, 4=reflect
+    maxStage: 1,
+    collected: {},        // nodeId -> true
+    rejectedDist: {},     // distId -> true
+    drawerOpen: false,
+    poolFbKind: 'info',
+    poolFbText: '先合上书凭记忆输入关键词；想不起来时，可以点「检查有没有漏掉关键词」听提示，或翻开备选词抽屉自己挑。',
+    // Stage 2
+    placed: {},           // nodeId -> rank
+    selectedRankNode: null,
+    rankFbKind: 'info',
+    rankFbText: '先在下方选 1 张卡片，再点左侧对应的层级区域放进去。想想谁是触发整章的「总开关」？',
+    rankErrors: 0,
+    // Stage 3 & 4
+    linkedEdges: {},      // edgeIdx -> 'typed' | 'choice'
+    srcNode: null,
+    activeEdgeIdx: null,
+    showRelChoices: false,
+    hintNodeId: null,
+    linkFbKind: 'info',
+    linkFbText: '现在 7 个节点都就位了（连线为 0）。请在左图依次点击「起点概念」→「终点概念」，亲手搭出它们之间的因果或辨析关系。',
+    markedReflect: {}     // edgeIdx -> true
+  };
+
+  var stagePool = document.getElementById('stagePool');
+  var stageRank = document.getElementById('stageRank');
+  var stageLink = document.getElementById('stageLink');
+  var stepBtns = [
+    document.getElementById('stepBtn1'),
+    document.getElementById('stepBtn2'),
+    document.getElementById('stepBtn3'),
+    document.getElementById('stepBtn4')
+  ];
+  var coachStageTag = document.getElementById('coachStageTag');
+  var constructCoach = document.getElementById('constructCoach');
+  var poolInput = document.getElementById('poolInput');
+  var btnPoolAdd = document.getElementById('btnPoolAdd');
+  var poolChips = document.getElementById('poolChips');
+  var poolCount = document.getElementById('poolCount');
+  var btnToggleDrawer = document.getElementById('btnToggleDrawer');
+  var mixedDrawer = document.getElementById('mixedDrawer');
+  var drawerChips = document.getElementById('drawerChips');
+  var btnCheckPool = document.getElementById('btnCheckPool');
+  var btnToStage2 = document.getElementById('btnToStage2');
+  var tierLanes = document.getElementById('tierLanes');
+  var btnToStage3 = document.getElementById('btnToStage3');
+  var constructSvg = document.getElementById('constructSvg');
+  var previewLayer = document.getElementById('previewLayer');
+  var linkProgress = document.getElementById('linkProgress');
+  var btnToStage4 = document.getElementById('btnToStage4');
+  var btnResetConstruct = document.getElementById('btnResetConstruct');
+  var builtPropsSummary = document.getElementById('builtPropsSummary');
+  var builtPropsList = document.getElementById('builtPropsList');
+
+  function countKeys(o) { return Object.keys(o).length; }
+  function backboneDoneCount() {
+    return EDGES.filter(function(e) { return e.kind !== 'cross' && !!cState.linkedEdges[e.idx]; }).length;
+  }
+  function crossDoneCount() {
+    return EDGES.filter(function(e) { return e.kind === 'cross' && !!cState.linkedEdges[e.idx]; }).length;
+  }
+  var BACKBONE_TOTAL = EDGES.filter(function(e) { return e.kind !== 'cross'; }).length;
+  var CROSS_TOTAL = EDGES.filter(function(e) { return e.kind === 'cross'; }).length;
+
+  function setStage(st) {
+    cState.stage = st;
+    if (st > cState.maxStage) cState.maxStage = st;
+    cState.srcNode = null;
+    cState.activeEdgeIdx = null;
+    cState.showRelChoices = false;
+    cState.hintNodeId = null;
+    if (st === 2 && !cState.selectedRankNode) {
+      var firstUnplaced = rankOrder.find(function(id) { return cState.placed[id] === undefined; });
+      cState.selectedRankNode = firstUnplaced || null;
+    }
+    if (st === 4 && crossDoneCount() < CROSS_TOTAL) {
+      cState.linkFbKind = 'info';
+      cState.linkFbText = '主干连线已全部完成！现在找找跨分支的防混连线（还剩 ' + (CROSS_TOTAL - crossDoneCount()) + ' 条）：在左图不同分支之间点选起点和终点试试。';
+    }
+    renderConstruct();
+  }
+
+  function renderStepper() {
+    var tags = ['', '第 1 步 · 先列关键词', '第 2 步 · 分层摆位置', '第 3 步 · 连线写关系', '第 4 步 · 补跨枝与复盘'];
+    coachStageTag.textContent = tags[cState.stage] || '';
+    stepBtns.forEach(function(btn, idx) {
+      var sNum = idx + 1;
+      btn.disabled = sNum > cState.maxStage;
+      btn.classList.remove('cur', 'done');
+      if (sNum === cState.stage) btn.classList.add('cur');
+      else if (sNum < cState.maxStage || (sNum === 4 && countKeys(cState.linkedEdges) === EDGES.length)) btn.classList.add('done');
+    });
+    stagePool.classList.toggle('hidden', cState.stage !== 1);
+    stageRank.classList.toggle('hidden', cState.stage !== 2);
+    stageLink.classList.toggle('hidden', cState.stage !== 3 && cState.stage !== 4);
+  }
+
+  /* ---------- Stage 1: Pool ---------- */
+  function matchPoolInput(raw) {
+    var q = normTxt(raw);
+    if (!q) return null;
+    // Pass 1: exact match on distractors first, then core nodes
+    for (var d0 = 0; d0 < DISTRACTORS.length; d0++) {
+      var dd0 = DISTRACTORS[d0];
+      var dc0 = [dd0.label].concat(dd0.aliases || []);
+      for (var m0 = 0; m0 < dc0.length; m0++) {
+        if (normTxt(dc0[m0]) === q) return { kind: 'dist', dist: dd0, idx: d0 };
+      }
+    }
+    for (var i0 = 0; i0 < NODES.length; i0++) {
+      var n0 = NODES[i0];
+      var c0 = [n0.label].concat(n0.aliases || []);
+      for (var j0 = 0; j0 < c0.length; j0++) {
+        if (normTxt(c0[j0]) === q) return { kind: 'core', node: n0 };
+      }
+    }
+    // Pass 2: substring match (require >=2 chars on both sides so 1-char aliases never hijack other terms)
+    if (q.length < 2) return null;
+    for (var k = 0; k < DISTRACTORS.length; k++) {
+      var d = DISTRACTORS[k];
+      var dc = [d.label].concat(d.aliases || []);
+      for (var m = 0; m < dc.length; m++) {
+        var dn = normTxt(dc[m]);
+        if (dn.length >= 2 && (q.indexOf(dn) !== -1 || dn.indexOf(q) !== -1)) {
+          return { kind: 'dist', dist: d, idx: k };
+        }
+      }
+    }
+    for (var i = 0; i < NODES.length; i++) {
+      var n = NODES[i];
+      var cands = [n.label].concat(n.aliases || []);
+      for (var j = 0; j < cands.length; j++) {
+        var c = normTxt(cands[j]);
+        if (c.length >= 2 && (q.indexOf(c) !== -1 || c.indexOf(q) !== -1)) {
+          return { kind: 'core', node: n };
+        }
+      }
+    }
+    return null;
+  }
+
+  function handlePoolSubmit() {
+    var raw = (poolInput.value || '').trim();
+    if (!raw) return;
+    var hit = matchPoolInput(raw);
+    poolInput.value = '';
+    if (!hit) {
+      cState.poolFbKind = 'bad';
+      cState.poolFbText = '「' + raw + '」暂未匹配到本章核心主节点。可以换更贴近教材的标准概念名再试，或者翻开下方「混合概念抽屉」甄别。';
+    } else if (hit.kind === 'dist') {
+      cState.rejectedDist['d-' + hit.idx] = true;
+      cState.poolFbKind = 'bad';
+      cState.poolFbText = '「' + hit.dist.label + '」属于干扰概念，不收入本章核心池：' + hit.dist.reason;
+    } else {
+      if (cState.collected[hit.node.id]) {
+        cState.poolFbKind = 'info';
+        cState.poolFbText = '「' + hit.node.label + '」已经在你的概念池里了，继续回想其他概念吧！';
+      } else {
+        cState.collected[hit.node.id] = true;
+        var cnt = countKeys(cState.collected);
+        cState.poolFbKind = 'ok';
+        cState.poolFbText = '抓得准！已收入「' + hit.node.label + '」（当前 ' + cnt + ' / ' + NODES.length + '）。'
+          + (cnt === NODES.length ? '全部核心词已集齐，可以进入下一步分层摆位置！' : '继续回想下一个词。');
+      }
+    }
+    renderConstruct();
+  }
+
+  function renderStage1() {
+    var cnt = countKeys(cState.collected);
+    poolCount.textContent = cnt + ' / ' + NODES.length + ' 个核心节点';
+    if (cnt === 0) {
+      poolChips.innerHTML = '<span style="font-size:13px;color:#94a3b8;">概念池还是空的——在上方输入框敲出你脑海里的第一个概念试试！</span>';
+    } else {
+      poolChips.innerHTML = NODES.filter(function(n) { return !!cState.collected[n.id]; }).map(function(n) {
+        return '<span class="pool-chip">' + escHtml(n.label) + '</span>';
+      }).join('');
+    }
+    btnToStage2.disabled = cnt < NODES.length;
+    if (cnt === NODES.length && cState.maxStage < 2) cState.maxStage = 2;
+
+    mixedDrawer.classList.toggle('hidden', !cState.drawerOpen);
+    btnToggleDrawer.textContent = cState.drawerOpen ? '收起备选词抽屉' : '卡住了？翻开备选词抽屉（含干扰词，需自己挑）';
+    drawerChips.innerHTML = drawerItems.map(function(it) {
+      var cls = 'drawer-chip';
+      var dis = '';
+      if (it.kind === 'core' && cState.collected[it.id]) { cls += ' picked'; dis = ' disabled'; }
+      if (it.kind === 'dist' && cState.rejectedDist[it.id]) { cls += ' rejected'; }
+      return '<button type="button" class="' + cls + '" data-drawer-id="' + escHtml(it.id) + '" data-drawer-kind="' + it.kind + '"' + dis + '>' + escHtml(it.label) + '</button>';
+    }).join('');
+    drawerChips.querySelectorAll('[data-drawer-id]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var kind = btn.getAttribute('data-drawer-kind');
+        var did = btn.getAttribute('data-drawer-id');
+        var item = drawerItems.find(function(x) { return x.id === did; });
+        if (!item) return;
+        if (kind === 'dist') {
+          cState.rejectedDist[did] = true;
+          cState.poolFbKind = 'bad';
+          cState.poolFbText = '「' + item.label + '」不收入本章核心池：' + item.reason;
+        } else {
+          cState.collected[did] = true;
+          var curCnt = countKeys(cState.collected);
+          cState.poolFbKind = 'ok';
+          cState.poolFbText = '辨别准确！已收入「' + item.label + '」（' + curCnt + ' / ' + NODES.length + '）。'
+            + (curCnt === NODES.length ? '全部核心节点已集齐，点左侧蓝色按钮进入第 2 步！' : '');
+        }
+        renderConstruct();
+      });
+    });
+
+    constructCoach.innerHTML =
+      '<div style="font-size:13.5px;color:#475569;margin-bottom:8px;">'
+      + '先自己把关键词想全，再动手连关系，记得最牢。'
+      + '</div>'
+      + '<div class="fb-box ' + cState.poolFbKind + '">' + escHtml(cState.poolFbText) + '</div>'
+      + '<div style="margin-top:12px;font-size:12.5px;color:#475569;">'
+      + '进度：已收入 <b>' + cnt + ' / ' + NODES.length + '</b> 个核心概念。'
+      + '</div>';
+  }
+
+  /* ---------- Stage 2: Tier Ranking ---------- */
+  function renderStage2() {
+    var placedCnt = countKeys(cState.placed);
+    tierLanes.innerHTML = TIERS.map(function(t) {
+      var inLane = NODES.filter(function(n) { return cState.placed[n.id] === t.rank; });
+      var isFull = inLane.length >= t.target_count;
+      var chips = inLane.length
+        ? inLane.map(function(n) { return '<span class="pool-chip">' + escHtml(n.label) + '</span>'; }).join('')
+        : '<span style="font-size:12.5px;color:#94a3b8;">点击此处把右侧选中的概念放到这一层</span>';
+      return '<div class="tier-lane' + (isFull ? ' full' : '') + '" id="lane-' + t.rank + '" data-lane-rank="' + t.rank + '">'
+        + '<div class="lane-hd"><b>' + escHtml(t.title) + '</b><span>' + inLane.length + ' / ' + t.target_count + '</span></div>'
+        + '<div class="lane-desc">' + escHtml(t.desc) + '</div>'
+        + '<div class="chip-wrap">' + chips + '</div>'
+        + '</div>';
+    }).join('');
+
+    tierLanes.querySelectorAll('[data-lane-rank]').forEach(function(laneEl) {
+      laneEl.addEventListener('click', function() {
+        var targetRank = parseInt(laneEl.getAttribute('data-lane-rank'), 10);
+        if (!cState.selectedRankNode) return;
+        var n = nodeById[cState.selectedRankNode];
+        if (!n) return;
+        if (n.rank === targetRank) {
+          cState.placed[n.id] = targetRank;
+          cState.rankFbKind = 'ok';
+          cState.rankFbText = n.rank_ok_fb;
+          var nextId = rankOrder.find(function(id) { return cState.placed[id] === undefined; });
+          cState.selectedRankNode = nextId || null;
+        } else {
+          cState.rankErrors += 1;
+          cState.rankFbKind = 'bad';
+          cState.rankFbText = '「' + n.label + '」放这里不太合适——' + n.rank_hint;
+        }
+        renderConstruct();
+      });
+    });
+
+    btnToStage3.disabled = placedCnt < NODES.length;
+    if (placedCnt === NODES.length && cState.maxStage < 3) cState.maxStage = 3;
+
+    var unplacedIds = rankOrder.filter(function(id) { return cState.placed[id] === undefined; });
+    var cardsHtml = unplacedIds.length
+      ? '<div class="opt-list" style="margin-top:8px;">' + unplacedIds.map(function(id) {
+          var n = nodeById[id];
+          var cls = 'rank-card' + (cState.selectedRankNode === id ? ' selected' : '');
+          return '<button type="button" class="' + cls + '" data-rank-card="' + escHtml(id) + '">' + escHtml(n.label) + '</button>';
+        }).join('') + '</div>'
+      : '<div class="fb-box ok"><b>7 个概念全部定层完成 ✓</b><br>点击左侧蓝色按钮，进入第 3 步亲手点节点连线造句！</div>';
+
+    constructCoach.innerHTML =
+      '<div class="fb-box ' + cState.rankFbKind + '">' + escHtml(cState.rankFbText) + '</div>'
+      + '<div style="margin-top:12px;font-size:12.5px;font-weight:600;color:#475569;">待摆放卡片（剩余 ' + unplacedIds.length + ' 张）：</div>'
+      + cardsHtml;
+
+    constructCoach.querySelectorAll('[data-rank-card]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        cState.selectedRankNode = btn.getAttribute('data-rank-card');
+        renderConstruct();
+      });
+    });
+  }
+
+  /* ---------- Stage 3 & 4: Linking & Reflection ---------- */
+  function drawPreviewArrow(fromId, toId) {
+    if (!previewLayer) return;
+    if (!fromId || !toId) { previewLayer.innerHTML = ''; return; }
+    var a = constructSvg.querySelector('[data-gd-node="' + fromId + '"]');
+    var b = constructSvg.querySelector('[data-gd-node="' + toId + '"]');
+    if (!a || !b) { previewLayer.innerHTML = ''; return; }
+    var x1 = a.getAttribute('data-cx'), y1 = a.getAttribute('data-cy');
+    var x2 = b.getAttribute('data-cx'), y2 = b.getAttribute('data-cy');
+    previewLayer.innerHTML =
+      '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" '
+      + 'stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,4" opacity="0.85"/>';
+  }
+
+  function syncConstructSvg() {
+    var activeE = cState.activeEdgeIdx !== null ? EDGES[cState.activeEdgeIdx] : null;
+    constructSvg.querySelectorAll('[data-gd-node]').forEach(function(el) {
+      var nid = el.getAttribute('data-gd-node');
+      el.classList.toggle('con-src', nid === cState.srcNode || (activeE && nid === activeE.from));
+      el.classList.toggle('con-tgt', !!(activeE && nid === activeE.to));
+      el.classList.toggle('con-hint', nid === cState.hintNodeId && nid !== cState.srcNode);
+    });
+    constructSvg.querySelectorAll('[data-gd-edge]').forEach(function(el) {
+      var eidx = parseInt(el.getAttribute('data-gd-edge'), 10);
+      el.classList.toggle('is-drawn', !!cState.linkedEdges[eidx]);
+    });
+    if (activeE) drawPreviewArrow(activeE.from, activeE.to);
+    else drawPreviewArrow(null, null);
+
+    var bDone = backboneDoneCount();
+    var cDone = crossDoneCount();
+    var allDone = countKeys(cState.linkedEdges);
+    linkProgress.textContent =
+      '已连主干线：' + bDone + ' / ' + BACKBONE_TOTAL + ' ｜ 跨枝线：' + cDone + ' / ' + CROSS_TOTAL;
+    if (bDone === BACKBONE_TOTAL && cState.maxStage < 4) cState.maxStage = 4;
+    btnToStage4.classList.toggle('hidden', !(cState.stage === 3 && bDone === BACKBONE_TOTAL));
+
+    builtPropsSummary.textContent = '我已连好的关系清单（' + allDone + ' / ' + EDGES.length + '）';
+    var items = EDGES.filter(function(e) { return !!cState.linkedEdges[e.idx]; }).map(function(e) {
+      var tag = cState.linkedEdges[e.idx] === 'typed' ? '（自写通过）' : '（辨析通过）';
+      return '<li><b>' + escHtml(nodeById[e.from].label) + '</b> <span class="p-rel">— '
+        + escHtml(e.label) + ' →</span> <b>' + escHtml(nodeById[e.to].label) + '</b> <span style="font-size:11.5px;color:#475569;">' + tag + '</span></li>';
+    });
+    builtPropsList.innerHTML = items.length ? items.join('') : '<li style="color:#94a3b8;">还没有连线——先在上方点选两个概念开始建构！</li>';
+  }
+
+  function checkTypedRelation(edge, rawInput) {
+    var txt = normTxt(rawInput);
+    if (!txt) return { ok: false, msg: '先试着用自己的话写 3–10 个字（写出因果动词或前提条件）。' };
+    var std = normTxt(edge.label);
+    if (txt.indexOf(std) !== -1 || (txt.length >= 3 && std.indexOf(txt) !== -1 && txt.length >= Math.floor(std.length * 0.6))) {
+      return { ok: true };
+    }
+    var groups = edge.accept_keywords || [];
+    if (groups.length > 0) {
+      var allGroupsHit = groups.every(function(grp) {
+        return grp.some(function(kw) { return txt.indexOf(normTxt(kw)) !== -1; });
+      });
+      if (allGroupsHit) return { ok: true };
+    }
+    return { ok: false, msg: edge.missing_cond_fb };
+  }
+
+  function handleNodeClickInLink(nid) {
+    if (countKeys(cState.linkedEdges) === EDGES.length) return;
+    cState.hintNodeId = null;
+    if (cState.activeEdgeIdx !== null) {
+      cState.activeEdgeIdx = null;
+      cState.showRelChoices = false;
+    }
+    if (!cState.srcNode) {
+      cState.srcNode = nid;
+      cState.linkFbKind = 'info';
+      cState.linkFbText = '已选起点「' + nodeById[nid].label + '」——现在点击左图里它指向的「终点概念」（再点一次起点可取消）。';
+      renderConstruct();
+      return;
+    }
+    if (cState.srcNode === nid) {
+      cState.srcNode = null;
+      cState.linkFbKind = 'info';
+      cState.linkFbText = '已取消起点选择。重新点选你想连接的「起点概念」→「终点概念」。';
+      renderConstruct();
+      return;
+    }
+    var fromId = cState.srcNode;
+    var toId = nid;
+    var exact = EDGES.find(function(e) { return e.from === fromId && e.to === toId; });
+    var rev = EDGES.find(function(e) { return e.from === toId && e.to === fromId; });
+    if (exact) {
+      if (cState.linkedEdges[exact.idx]) {
+        cState.srcNode = null;
+        cState.linkFbKind = 'info';
+        cState.linkFbText = '「' + nodeById[fromId].label + ' → ' + nodeById[toId].label + '」已经连好了，试着找另一对未连节点！';
+      } else {
+        cState.activeEdgeIdx = exact.idx;
+        cState.showRelChoices = false;
+        cState.srcNode = null;
+        cState.linkFbKind = 'info';
+        cState.linkFbText = '起点与终点选准了！现在先用你自己的话写出箭头上的「关系连词或前提条件」。';
+      }
+    } else if (rev && !cState.linkedEdges[rev.idx]) {
+      cState.srcNode = null;
+      cState.linkFbKind = 'bad';
+      cState.linkFbText = '因果方向反了！你点的是「' + nodeById[fromId].label + ' → ' + nodeById[toId].label + '」——仔细想想：究竟是「' + nodeById[toId].label + '」决定/引发「' + nodeById[fromId].label + '」，还是反过来？调换顺序再点一次！';
+    } else {
+      cState.srcNode = null;
+      cState.linkFbKind = 'bad';
+      cState.linkFbText = '「' + nodeById[fromId].label + '」与「' + nodeById[toId].label + '」在本图中没有直接主命题边（中间可能隔着枢纽节点）。换一对更直接的上下游概念试试，或点下方获取起点思路提示。';
+    }
+    renderConstruct();
+  }
+
+  function renderStage34Coach() {
+    syncConstructSvg();
+    var allDone = countKeys(cState.linkedEdges) === EDGES.length;
+    if (allDone) {
+      var typedCnt = Object.keys(cState.linkedEdges).filter(function(k) { return cState.linkedEdges[k] === 'typed'; }).length;
+      var choiceCnt = EDGES.length - typedCnt;
+      var reflectHtml = EDGES.map(function(e) {
+        var marked = !!cState.markedReflect[e.idx];
+        return '<button type="button" class="reflect-item' + (marked ? ' marked' : '') + '" data-ref-idx="' + e.idx + '">'
+          + (marked ? '★ 已标重点：' : '☆ ') + escHtml(nodeById[e.from].label) + ' — ' + escHtml(e.label) + ' → ' + escHtml(nodeById[e.to].label)
+          + '</button>';
+      }).join('');
+      constructCoach.innerHTML =
+        '<div class="fb-box ok"><b>整张概念图已由你独立搭完 ✓</b><br>从零列关键词、分层摆位置、连线写关系并补齐了跨枝对照！</div>'
+        + '<div class="stat-grid">'
+        +   '<div class="stat-cell"><b>' + typedCnt + '</b><span>自写连词通过</span></div>'
+        +   '<div class="stat-cell"><b>' + choiceCnt + '</b><span>参考词通过</span></div>'
+        +   '<div class="stat-cell"><b>' + cState.rankErrors + '</b><span>分层调整次数</span></div>'
+        + '</div>'
+        + '<div style="font-size:13px;color:#0f172a;font-weight:600;margin-top:6px;">自查复盘：</div>'
+        + '<div style="font-size:12.5px;color:#475569;margin-bottom:6px;">' + escHtml(REFLECT_PROMPT) + '</div>'
+        + '<div style="max-height:210px;overflow-y:auto;">' + reflectHtml + '</div>'
+        + '<div class="coach-actions">'
+        +   '<button type="button" class="btn primary" id="btnFinGoBlank">切到第 3 档全图默想检验</button>'
+        +   '<button type="button" class="btn" id="btnFinGoFull">对照完整参照图</button>'
+        +   '<button type="button" class="btn" id="btnFinExport">导出 SVG</button>'
+        + '</div>';
+      constructCoach.querySelectorAll('[data-ref-idx]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var ei = parseInt(btn.getAttribute('data-ref-idx'), 10);
+          cState.markedReflect[ei] = !cState.markedReflect[ei];
+          renderConstruct();
+        });
+      });
+      document.getElementById('btnFinGoBlank').addEventListener('click', function() { switchTab('blank'); setBlankLevel('L3'); });
+      document.getElementById('btnFinGoFull').addEventListener('click', function() { switchTab('full'); });
+      document.getElementById('btnFinExport').addEventListener('click', downloadSvg);
+      return;
+    }
+
+    if (cState.activeEdgeIdx !== null) {
+      var edge = EDGES[cState.activeEdgeIdx];
+      var choicesHtml = '';
+      if (cState.showRelChoices) {
+        var opts = stableShuffle([edge.label].concat(edge.distractors || []), 'rel_' + edge.idx);
+        choicesHtml =
+          '<div style="font-size:12.5px;color:#475569;margin:10px 0 6px;"><b>3 个参考词</b>（选错给判据不直接翻牌）：</div>'
+          + '<div class="opt-list">' + opts.map(function(c) {
+              return '<button type="button" class="opt-btn" data-rel-opt="' + escHtml(c) + '">' + escHtml(c) + '</button>';
+            }).join('') + '</div>';
+      }
+      constructCoach.innerHTML =
+        '<div class="step-badge">' + (edge.kind === 'cross' ? '跨枝防混连线' : '主干关系连线') + '</div>'
+        + '<div class="quiz-clue">「' + escHtml(nodeById[edge.from].label) + '」 —— [ ？ ] ——→ 「' + escHtml(nodeById[edge.to].label) + '」</div>'
+        + '<div class="input-row" style="margin-top:10px;">'
+        +   '<input type="text" id="relInput" class="text-input" placeholder="先用自己的话写关系词或前提条件…" autocomplete="off">'
+        + '</div>'
+        + '<div class="coach-actions" style="margin-top:0;">'
+        +   '<button type="button" class="btn primary" id="btnCheckRel">检验我的关系连词</button>'
+        +   (!cState.showRelChoices ? '<button type="button" class="btn ghost" id="btnShowRelChoices">词不达意？给我 3 个参考词</button>' : '')
+        +   '<button type="button" class="btn ghost" id="btnCancelPair">重选节点</button>'
+        + '</div>'
+        + choicesHtml
+        + '<div class="fb-box ' + cState.linkFbKind + '">' + escHtml(cState.linkFbText) + '</div>';
+
+      var relInput = document.getElementById('relInput');
+      var doRelCheck = function() {
+        var res = checkTypedRelation(edge, relInput ? relInput.value : '');
+        if (res.ok) {
+          cState.linkedEdges[edge.idx] = 'typed';
+          cState.activeEdgeIdx = null;
+          cState.showRelChoices = false;
+          cState.linkFbKind = 'ok';
+          cState.linkFbText = '自主造句通过！标准凝练表达为「' + edge.label + '」——' + edge.criterion;
+          if (cState.stage === 3 && backboneDoneCount() === BACKBONE_TOTAL && crossDoneCount() === CROSS_TOTAL) cState.stage = 4;
+          renderConstruct();
+        } else {
+          cState.linkFbKind = 'bad';
+          cState.linkFbText = res.msg;
+          renderConstruct();
+        }
+      };
+      document.getElementById('btnCheckRel').addEventListener('click', doRelCheck);
+      if (relInput) relInput.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') doRelCheck(); });
+      var bShow = document.getElementById('btnShowRelChoices');
+      if (bShow) bShow.addEventListener('click', function() { cState.showRelChoices = true; renderConstruct(); });
+      document.getElementById('btnCancelPair').addEventListener('click', function() {
+        cState.activeEdgeIdx = null; cState.showRelChoices = false; renderConstruct();
+      });
+      constructCoach.querySelectorAll('[data-rel-opt]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var val = btn.getAttribute('data-rel-opt');
+          if (val === edge.label) {
+            cState.linkedEdges[edge.idx] = 'choice';
+            cState.activeEdgeIdx = null;
+            cState.showRelChoices = false;
+            cState.linkFbKind = 'ok';
+            cState.linkFbText = '辨析准确！边「' + edge.label + '」已连入概念图——' + edge.criterion;
+            if (cState.stage === 3 && backboneDoneCount() === BACKBONE_TOTAL && crossDoneCount() === CROSS_TOTAL) cState.stage = 4;
+            renderConstruct();
+          } else {
+            cState.linkFbKind = 'bad';
+            cState.linkFbText = '此处不填「' + val + '」——' + edge.criterion;
+            renderConstruct();
+          }
+        });
+      });
+      return;
+    }
+
+    var isCrossFocus = cState.stage === 4;
+    var remText = isCrossFocus
+      ? '还剩 <b>' + (CROSS_TOTAL - crossDoneCount()) + '</b> 条跨枝连线待发现（在左图不同分支的节点之间点选起点→终点）。'
+      : '主干线已连 <b>' + backboneDoneCount() + ' / ' + BACKBONE_TOTAL + '</b> 条（跨枝线已连 ' + crossDoneCount() + ' / ' + CROSS_TOTAL + ' 条）。';
+
+    constructCoach.innerHTML =
+      '<div style="font-size:13.3px;color:#475569;">' + remText + '</div>'
+      + '<div class="fb-box ' + cState.linkFbKind + '">' + escHtml(cState.linkFbText) + '</div>'
+      + '<div class="coach-actions">'
+      +   '<button type="button" class="btn ghost" id="btnSuggestPair">' + (isCrossFocus ? '给我一条跨枝起点提示' : '没头绪？给我一个起点思路提示') + '</button>'
+      + '</div>';
+
+    document.getElementById('btnSuggestPair').addEventListener('click', function() {
+      var targetEdge = isCrossFocus
+        ? EDGES.find(function(e) { return e.kind === 'cross' && !cState.linkedEdges[e.idx]; })
+        : EDGES.find(function(e) { return e.kind !== 'cross' && !cState.linkedEdges[e.idx]; });
+      if (!targetEdge) targetEdge = EDGES.find(function(e) { return !cState.linkedEdges[e.idx]; });
+      if (!targetEdge) return;
+      cState.hintNodeId = targetEdge.from;
+      cState.linkFbKind = 'info';
+      cState.linkFbText = '思路提示（不直接连线）：' + targetEdge.start_prompt;
+      renderConstruct();
+    });
+  }
+
+  function renderConstruct() {
+    renderStepper();
+    if (cState.stage === 1) renderStage1();
+    else if (cState.stage === 2) renderStage2();
+    else renderStage34Coach();
+  }
+
+  btnPoolAdd.addEventListener('click', handlePoolSubmit);
+  poolInput.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') handlePoolSubmit(); });
+  btnToggleDrawer.addEventListener('click', function() { cState.drawerOpen = !cState.drawerOpen; renderConstruct(); });
+  btnCheckPool.addEventListener('click', function() {
+    var missing = NODES.filter(function(n) { return !cState.collected[n.id]; });
+    if (!missing.length) {
+      cState.poolFbKind = 'ok';
+      cState.poolFbText = '全部 ' + NODES.length + ' 个核心词已集齐！点击蓝色按钮进入下一步分层摆位置。';
+    } else {
+      cState.poolFbKind = 'info';
+      cState.poolFbText = '还漏了 ' + missing.length + ' 个核心节点（先不剧透名字），听一个情境追问：' + missing[0].probe_q;
+    }
+    renderConstruct();
+  });
+  btnToStage2.addEventListener('click', function() { setStage(2); });
+  btnToStage3.addEventListener('click', function() { setStage(3); });
+  btnToStage4.addEventListener('click', function() { setStage(4); });
+  stepBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = parseInt(btn.getAttribute('data-cstage'), 10);
+      if (target <= cState.maxStage) setStage(target);
+    });
+  });
+  constructSvg.querySelectorAll('[data-gd-node]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      handleNodeClickInLink(el.getAttribute('data-gd-node'));
+    });
+  });
+  btnResetConstruct.addEventListener('click', function() {
+    cState.stage = 1; cState.maxStage = 1;
+    cState.collected = {}; cState.rejectedDist = {}; cState.drawerOpen = false;
+    cState.placed = {}; cState.selectedRankNode = null; cState.rankErrors = 0;
+    cState.linkedEdges = {}; cState.srcNode = null; cState.activeEdgeIdx = null;
+    cState.showRelChoices = false; cState.hintNodeId = null; cState.markedReflect = {};
+    cState.poolFbKind = 'info'; cState.poolFbText = '已清空，重新开始第 1 步列关键词！';
+    cState.rankFbKind = 'info'; cState.rankFbText = '先在下方选 1 张卡片，再点左侧对应的层级区域放进去。';
+    cState.linkFbKind = 'info'; cState.linkFbText = '请在左图依次点击「起点概念」→「终点概念」，亲手搭出关系。';
+    renderConstruct();
+  });
+
+  /* ================= Tab 2: Blank Recall (v0.3 L1/L2/L3 Engine) ================= */
+  var blankSvg = document.getElementById('blankSvg');
+  var blankStatus = document.getElementById('blankStatus');
+  var lvlDesc = document.getElementById('lvlDesc');
+  var blankQuizPanel = document.getElementById('blankQuizPanel');
+  var btnRetryRed = document.getElementById('btnRetryRed');
+  var btnResetBlank = document.getElementById('btnResetBlank');
+  var lvlBtns = {
+    L1: document.getElementById('btnLvl1'),
+    L2: document.getElementById('btnLvl2'),
+    L3: document.getElementById('btnLvl3')
+  };
+  var bState = {
+    level: 'L1',
+    targetIds: LEVELS.L1.ids.slice(),
+    statusMap: {},
+    activeSid: null,
+    recallRevealed: false,
+    wrongText: ''
+  };
+
+  function setSlotVisual(sid, st) {
+    var el = blankSvg.querySelector('[data-slot-id="' + sid + '"]');
+    if (!el) return;
+    var slot = SLOTS[sid];
+    var lbl = el.querySelector('.dg-label');
+    el.classList.remove('slot-masked', 'slot-ok', 'slot-red', 'slot-active');
+    if (st === 'masked') {
+      el.classList.add('slot-masked');
+      if (lbl) lbl.textContent = slot.kind === 'edge' ? '？ 关系词' : '？ 点击作答';
+    } else if (st === 'ok') {
+      el.classList.add('slot-ok');
+      if (lbl) lbl.textContent = slot.answer;
+    } else if (st === 'red') {
+      el.classList.add('slot-red');
+      if (lbl) lbl.textContent = slot.answer;
+    } else {
+      if (lbl) lbl.textContent = slot.answer;
+    }
+    if (bState.activeSid === sid) el.classList.add('slot-active');
+  }
+
+  function syncBlankCanvas() {
+    var okCnt = 0, redCnt = 0;
+    Object.keys(SLOTS).forEach(function(sid) {
+      var st = bState.statusMap[sid] || 'open';
+      setSlotVisual(sid, st);
+      if (st === 'ok') okCnt += 1;
+      if (st === 'red') redCnt += 1;
+    });
+    var total = bState.targetIds.length;
+    var lv = LEVELS[bState.level];
+    blankStatus.textContent =
+      '当前档位：' + lv.name + ' ｜ 已稳过 ' + okCnt + ' / ' + total
+      + ' ｜ 标红待重测 ' + redCnt
+      + (okCnt === total && total > 0 ? '（本档全部稳过！）' : '');
+    btnRetryRed.textContent = '只重测标红空位（' + redCnt + '）';
+    btnRetryRed.classList.toggle('hidden', redCnt === 0);
+  }
+
+  function visibleName(sid) {
+    var s = SLOTS[sid];
+    if (!s) return '（未知）';
+    if (bState.statusMap[sid] === 'masked') return s.kind === 'edge' ? '？关系词' : '待重建概念';
+    return s.answer;
+  }
+
+  function buildDynamicClue(slot) {
+    if (slot.kind === 'edge') {
+      return '「' + visibleName(slot.from_id) + '」 —— [ ？ ] ——→ 「' + visibleName(slot.to_id) + '」';
+    }
+    var parts = [];
+    (slot.in_refs || []).forEach(function(r) {
+      parts.push('「' + visibleName('n-' + r.from) + '」—' + visibleName(r.edge) + '→ [ ？ ]');
+    });
+    (slot.out_refs || []).forEach(function(r) {
+      parts.push('[ ？ ]—' + visibleName(r.edge) + '→「' + visibleName('n-' + r.to) + '」');
+    });
+    return parts.length ? parts.slice(0, 2).join(' ； ') : ('第 ' + (slot.rank || 2) + ' 层核心概念位');
+  }
+
+  function renderQuizPanel() {
+    var sid = bState.activeSid;
+    var badge = document.getElementById('blankLvlBadge');
+    var lv = LEVELS[bState.level];
+    if (badge) badge.textContent = lv.short || bState.level;
+    if (!sid || !SLOTS[sid]) {
+      var rem = bState.targetIds.filter(function(id) { return bState.statusMap[id] === 'masked'; }).length;
+      blankQuizPanel.innerHTML =
+        '<div style="font-size:13.5px;color:#475569;line-height:1.65;">'
+        + '<p style="margin:0 0 8px;"><b>操作说明：</b>点击左侧图中任意<b style="color:#92400e;">黄色虚线槽</b>，这里会立刻出现对应的选择题或核对区。</p>'
+        + '<p style="margin:0;">当前本档还剩 <b>' + rem + '</b> 个待填虚线槽。</p>'
+        + '</div>';
+      return;
+    }
+    var slot = SLOTS[sid];
+    var clueText = buildDynamicClue(slot);
+    var kindTag = slot.kind === 'edge' ? '关系连词辨析' : '核心概念反推';
+
+    if (lv.mode === 'choice') {
+      var choices = stableShuffle([slot.answer].concat(slot.distractors || []), slot.id);
+      var pills = choices.map(function(c, idx) {
+        return '<button type="button" class="opt-btn" data-quiz-choice="' + escHtml(c) + '" data-quiz-idx="' + idx + '">' + escHtml(c) + '</button>';
+      }).join('');
+      var fb = bState.wrongText ? '<div class="quiz-fb bad">' + escHtml(bState.wrongText) + '</div>' : '';
+      blankQuizPanel.innerHTML =
+        '<div class="step-badge">' + kindTag + '</div>'
+        + '<div class="quiz-clue">' + escHtml(clueText) + '</div>'
+        + '<div class="opt-list" style="margin-top:10px;">' + pills + '</div>'
+        + fb;
+      blankQuizPanel.querySelectorAll('[data-quiz-choice]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var val = btn.getAttribute('data-quiz-choice');
+          if (val === slot.answer) {
+            bState.statusMap[sid] = 'ok'; bState.wrongText = ''; bState.activeSid = null;
+            syncBlankCanvas(); renderQuizPanel();
+          } else {
+            bState.wrongText = '此处不填「' + val + '」——' + slot.criterion;
+            renderQuizPanel();
+          }
+        });
+      });
+    } else {
+      var body = !bState.recallRevealed
+        ? '<div style="font-size:13.2px;color:#475569;margin-top:8px;">先在脑中默想（或草稿纸写下）这个蓝色高亮空位的概念/关系词，想好再翻开核对：</div>'
+          + '<div class="coach-actions"><button type="button" class="btn primary" id="btnRecallReveal">我想好了，翻开核对</button></div>'
+        : '<div class="recall-ans"><b>参考内容：</b>' + escHtml(slot.answer)
+          + (slot.sub ? '<div style="font-size:12.5px;color:#475569;margin-top:4px;">关键特征/前提：' + escHtml(slot.sub) + '</div>' : '')
+          + '</div><div class="coach-actions">'
+          + '<button type="button" class="btn primary" id="btnRateOk">我想对了 ✓</button>'
+          + '<button type="button" class="btn warn" id="btnRateRed">没想起来（标红重测）</button>'
+          + '</div>';
+      blankQuizPanel.innerHTML =
+        '<div class="step-badge">第 3 档默想 · ' + kindTag + '</div>'
+        + '<div class="quiz-clue">' + escHtml(clueText) + '</div>'
+        + body;
+      var bRev = document.getElementById('btnRecallReveal');
+      if (bRev) bRev.addEventListener('click', function() { bState.recallRevealed = true; renderQuizPanel(); });
+      var bOk = document.getElementById('btnRateOk');
+      if (bOk) bOk.addEventListener('click', function() {
+        bState.statusMap[sid] = 'ok'; bState.activeSid = null; bState.recallRevealed = false;
+        syncBlankCanvas(); renderQuizPanel();
+      });
+      var bRed = document.getElementById('btnRateRed');
+      if (bRed) bRed.addEventListener('click', function() {
+        bState.statusMap[sid] = 'red'; bState.activeSid = null; bState.recallRevealed = false;
+        syncBlankCanvas(); renderQuizPanel();
+      });
+    }
+  }
+
+  function setBlankLevel(lvlKey, customIds) {
+    bState.level = lvlKey;
+    bState.targetIds = (customIds || LEVELS[lvlKey].ids).slice();
+    bState.statusMap = {};
+    bState.targetIds.forEach(function(sid) { bState.statusMap[sid] = 'masked'; });
+    bState.activeSid = null; bState.recallRevealed = false; bState.wrongText = '';
+    Object.keys(lvlBtns).forEach(function(k) {
+      if (lvlBtns[k]) lvlBtns[k].classList.toggle('active', k === lvlKey);
+    });
+    lvlDesc.textContent = customIds
+      ? '针对刚才标红的 ' + customIds.length + ' 处薄弱空位定向重测（其余已稳过项保留显示）'
+      : LEVELS[lvlKey].desc;
+    syncBlankCanvas(); renderQuizPanel();
+  }
+
+  blankSvg.querySelectorAll('[data-slot-id]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var sid = el.getAttribute('data-slot-id');
+      var st = bState.statusMap[sid];
+      if (st !== 'masked' && st !== 'red') return;
+      bState.activeSid = sid; bState.wrongText = ''; bState.recallRevealed = false;
+      syncBlankCanvas(); renderQuizPanel();
+    });
+  });
+
+  Object.keys(lvlBtns).forEach(function(k) {
+    if (lvlBtns[k]) lvlBtns[k].addEventListener('click', function() { setBlankLevel(k); });
+  });
+  btnResetBlank.addEventListener('click', function() { setBlankLevel(bState.level); });
+  btnRetryRed.addEventListener('click', function() {
+    var reds = Object.keys(bState.statusMap).filter(function(sid) { return bState.statusMap[sid] === 'red'; });
+    if (reds.length) setBlankLevel(bState.level, reds);
+  });
+
+  tabConstruct.addEventListener('click', function() { switchTab('construct'); });
+  tabBlank.addEventListener('click', function() { switchTab('blank'); });
+  tabFull.addEventListener('click', function() { switchTab('full'); });
+
+  renderConstruct();
+  setBlankLevel('L1');
+})();
+</script>
+
+<div id="svgLightbox" class="svg-lbx hidden" role="dialog" aria-modal="true" aria-label="全屏放大查看图示">
+  <div class="svg-lbx-bar">
+    <b style="font-size:14px;">全屏高清放大查看（矢量无损缩放）</b>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="svg-zoom-btn" id="lbxZoomOut">－ 缩小</button>
+      <span class="svg-zoom-pct" id="lbxZoomPct">100%</span>
+      <button type="button" class="svg-zoom-btn" id="lbxZoomIn">＋ 放大</button>
+      <button type="button" class="svg-zoom-btn" id="lbxZoomReset">还原</button>
+      <button type="button" class="svg-zoom-btn" id="lbxExportSvg">导出高清 SVG</button>
+      <button type="button" class="svg-zoom-btn" id="lbxClose" style="background:#2563eb;color:#fff;border-color:#2563eb;">关闭 (Esc)</button>
+    </div>
+  </div>
+  <div class="svg-lbx-body" id="lbxBody"></div>
+</div>
+<script>
+(function() {
+  var STEPS_PCT = [75, 100, 125, 150, 180, 220];
+  var lbx = document.getElementById('svgLightbox');
+  var lbxBody = document.getElementById('lbxBody');
+  var lbxPctEl = document.getElementById('lbxZoomPct');
+  var lbxPct = 100;
+  var lbxRawSvg = '';
+
+  function findActiveSvg(stage) {
+    var svgs = stage.querySelectorAll('svg');
+    for (var i = 0; i < svgs.length; i++) {
+      var p = svgs[i].parentElement;
+      if (!p || !p.classList || !p.classList.contains('hidden')) return svgs[i];
+    }
+    return svgs[0] || null;
+  }
+
+  function applyZoom(svg, pct) {
+    if (!svg) return;
+    svg.style.width = pct + '%';
+    svg.style.minWidth = pct > 100 ? '0' : '';
+    svg.style.maxWidth = 'none';
+  }
+
+  function scopeLbxSvg(raw) {
+    return raw.replace(/id="([a-zA-Z0-9_-]+)"/g, function(m, id) {
+      if (/^(cardShadow|arr-cause|arr-contrast|arr-cross)$/.test(id) || /^[a-z]+-(cardShadow|arr-cause|arr-contrast|arr-cross)$/.test(id)) {
+        return 'id="lbx-' + id + '"';
+      }
+      return m;
+    }).replace(/url\(#([a-zA-Z0-9_-]+)\)/g, function(m, id) {
+      if (/^(cardShadow|arr-cause|arr-contrast|arr-cross)$/.test(id) || /^[a-z]+-(cardShadow|arr-cause|arr-contrast|arr-cross)$/.test(id)) {
+        return 'url(#lbx-' + id + ')';
+      }
+      return m;
+    });
+  }
+
+  function openLightbox(svg) {
+    if (!svg || !lbx || !lbxBody) return;
+    var raw = svg.outerHTML || '';
+    lbxRawSvg = raw;
+    lbxPct = 100;
+    lbxBody.innerHTML = scopeLbxSvg(raw);
+    var cloned = lbxBody.querySelector('svg');
+    if (cloned) {
+      cloned.removeAttribute('id');
+      cloned.style.width = '100%';
+      cloned.style.maxWidth = '1280px';
+    }
+    if (lbxPctEl) lbxPctEl.textContent = '100%';
+    lbx.classList.remove('hidden');
+  }
+
+  function setLbxZoom(pct) {
+    lbxPct = pct;
+    var cloned = lbxBody ? lbxBody.querySelector('svg') : null;
+    if (cloned) {
+      cloned.style.width = pct + '%';
+      cloned.style.maxWidth = pct > 100 ? 'none' : '1280px';
+    }
+    if (lbxPctEl) lbxPctEl.textContent = pct + '%';
+  }
+
+  function stepPct(cur, delta) {
+    var idx = STEPS_PCT.indexOf(cur);
+    if (idx === -1) idx = 1;
+    var next = Math.max(0, Math.min(STEPS_PCT.length - 1, idx + delta));
+    return STEPS_PCT[next];
+  }
+
+  document.querySelectorAll('.stage').forEach(function(stage) {
+    if (!stage.querySelector('svg')) return;
+    var curPct = 100;
+    var bar = document.createElement('div');
+    bar.className = 'svg-zoom-bar';
+    bar.innerHTML =
+      '<button type="button" class="svg-zoom-btn" data-zact="out">－</button>'
+      + '<span class="svg-zoom-pct" data-zpct="1">100%</span>'
+      + '<button type="button" class="svg-zoom-btn" data-zact="in">＋</button>'
+      + '<button type="button" class="svg-zoom-btn" data-zact="reset">还原</button>'
+      + '<button type="button" class="svg-zoom-btn" data-zact="full">全屏放大看图</button>';
+    stage.insertBefore(bar, stage.firstChild);
+    var pctSpan = bar.querySelector('[data-zpct]');
+    bar.querySelectorAll('[data-zact]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var act = btn.getAttribute('data-zact');
+        var svg = findActiveSvg(stage);
+        if (act === 'full') { openLightbox(svg); return; }
+        if (act === 'out') curPct = stepPct(curPct, -1);
+        else if (act === 'in') curPct = stepPct(curPct, 1);
+        else curPct = 100;
+        stage.querySelectorAll('svg').forEach(function(s) { applyZoom(s, curPct); });
+        if (pctSpan) pctSpan.textContent = curPct + '%';
+      });
+    });
+  });
+
+  var bOut = document.getElementById('lbxZoomOut');
+  var bIn = document.getElementById('lbxZoomIn');
+  var bReset = document.getElementById('lbxZoomReset');
+  var bExp = document.getElementById('lbxExportSvg');
+  var bClose = document.getElementById('lbxClose');
+  if (bOut) bOut.addEventListener('click', function() { setLbxZoom(stepPct(lbxPct, -1)); });
+  if (bIn) bIn.addEventListener('click', function() { setLbxZoom(stepPct(lbxPct, 1)); });
+  if (bReset) bReset.addEventListener('click', function() { setLbxZoom(100); });
+  if (bClose) bClose.addEventListener('click', function() { lbx.classList.add('hidden'); });
+  if (lbx) lbx.addEventListener('click', function(ev) { if (ev.target === lbx) lbx.classList.add('hidden'); });
+  if (bExp) bExp.addEventListener('click', function() {
+    if (!lbxRawSvg) return;
+    var blob = new Blob([lbxRawSvg], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'phys_x2_ch2_concept_zoom.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 500);
+  });
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape' && lbx && !lbx.classList.contains('hidden')) lbx.classList.add('hidden');
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

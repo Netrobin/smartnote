@@ -24,6 +24,10 @@
     --danger-bg: #fef2f2;
     --purple: #6d28d9;
     --purple-bg: #faf5ff;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --indigo: #4338ca;
+    --indigo-bg: #eef2ff;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -63,6 +67,11 @@
     display: flex; align-items: center; gap: 7px; white-space: nowrap;
   }
   .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+  .brand-sub {
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    padding-left: 8px; border-left: 1px solid var(--line);
+    white-space: nowrap;
+  }
   .tabs { display: flex; background: #f1f5f9; padding: 3px; border-radius: 9px; gap: 2px; }
   .tab-btn {
     border: none; background: transparent; color: var(--muted);
@@ -90,8 +99,8 @@
   /* ==================== UNIFIED 3-COLUMN RIGHT-TUTOR LAYOUT ==================== */
   .book-layout {
     display: grid;
-    grid-template-columns: 256px minmax(0, 1fr) 380px;
-    max-width: 1520px; width: 100%; margin: 0 auto;
+    grid-template-columns: 256px minmax(0, 1fr) 388px;
+    max-width: 1540px; width: 100%; margin: 0 auto;
     height: calc(100vh - 54px);
     min-height: calc(100vh - 54px);
   }
@@ -177,7 +186,7 @@
     background: #fff; border: 1px solid var(--line); border-radius: 16px;
     padding: 30px 32px; box-shadow: 0 2px 12px rgba(15,23,42,.04);
   }
-  .home-kicker { font-size: 12px; font-weight: 700; color: var(--brand); margin-bottom: 6px; }
+  .home-kicker { font-size: 12px; font-weight: 700; color: var(--indigo); margin-bottom: 6px; }
   .home-title { font-size: 22px; font-weight: 800; margin: 0 0 8px; line-height: 1.35; }
   .home-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
   .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
@@ -185,8 +194,8 @@
   .stat-num { font-size: 20px; font-weight: 800; line-height: 1.2; }
   .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .home-cta-box {
-    background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
-    border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7d2fe; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .home-cta-text b { font-size: 15px; color: #1e3a8a; display: block; margin-bottom: 3px; }
@@ -217,18 +226,30 @@
 
   .card-title-main { font-size: 19px; font-weight: 800; color: var(--ink); margin: 0 0 10px; line-height: 1.4; }
 
-  .kprow { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .kprow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
   .tag {
-    font-size: 12px; line-height: 1.35; padding: 3px 9px; border-radius: 999px;
+    font-size: 12px; line-height: 1.35; padding: 3px 10px; border-radius: 999px;
     border: 1px solid var(--line); color: var(--muted); background: #fff;
   }
-  .tag.kp { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; font-weight: 600; }
+  .tag.kp { background: #f1f5f9; color: #334155; border-color: #e2e8f0; font-weight: 600; }
+  .kp-rel-toggle {
+    font-size: 12px; line-height: 1.35; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font-weight: 500; transition: .12s;
+  }
+  .kp-rel-toggle:hover { background: #f8fafc; border-color: var(--line2); color: var(--ink); }
+  .kp-rel-toggle[aria-expanded="true"] { background: #f1f5f9; color: var(--ink); border-color: var(--line2); }
+  .kp-rel-panel {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    flex-basis: 100%; margin-top: 2px;
+  }
+  .kp-rel-panel[hidden] { display: none; }
   .tag.edge.pre { color: #185fa5; background: #f4f8fc; border-color: #dbeafe; }
   .tag.edge.cmp { color: #92400e; background: #fffbeb; border-color: #fde68a; }
   .tag.edge.inc { color: #0f6e56; background: #ecfdf5; border-color: #a7f3d0; }
   .tag.blk { background: #f8fafc; color: var(--ink); border-color: var(--line2); font-weight: 500; }
 
-  /* Front Stem Card (preserves original card HTML & figures cleanly) */
+  /* Front Stem Card */
   .stem-card {
     background: #fff; border: 1px solid var(--line); border-radius: 14px;
     padding: 20px 22px; box-shadow: 0 1px 4px rgba(15,23,42,.04); margin-bottom: 14px;
@@ -265,6 +286,275 @@
   table.tbl th, table.tbl td { border: 1px solid var(--line2); padding: 7px 10px; text-align: left; }
   table.tbl th { background: #f8fafc; font-weight: 600; }
 
+  /* Pre-reveal Polya S1-S2 Card (ALWAYS collapsed by default into a quiet 1-line bar) */
+  .scaffold-card {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0;
+    margin-bottom: 14px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  .scaffold-card:hover:not([open]) {
+    background: #f1f5f9;
+    border-color: var(--line2);
+  }
+  .scaffold-card[open] {
+    background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+    border-color: #c7d2fe;
+    border-left: 4px solid var(--indigo);
+    box-shadow: 0 1px 4px rgba(67,56,202,.05);
+  }
+  .scaffold-hd {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; font-weight: 500; color: #475569;
+  }
+  .scaffold-card[open] .scaffold-hd {
+    padding: 12px 18px;
+    font-size: 13.6px; font-weight: 700; color: #1e3a8a;
+  }
+  .scaffold-hd::-webkit-details-marker { display: none; }
+  .scaffold-hd-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .scaffold-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0;
+  }
+  .scaffold-card[open] .scaffold-dot { background: var(--indigo); }
+  .scaffold-toggle-btn {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    padding: 2px 9px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .scaffold-card[open] .scaffold-toggle-btn {
+    background: #eef2ff; color: #3730a3; border-color: #c7d2fe;
+  }
+  .scaffold-body {
+    padding: 8px 18px 15px;
+    border-top: 1px dashed #dbeafe;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .sc-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13.6px; line-height: 1.66; color: var(--ink);
+  }
+  .sc-tag {
+    flex-shrink: 0; font-size: 11.2px; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px; margin-top: 2px; min-width: 82px; text-align: center;
+  }
+  .sc-target { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .sc-cond { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+  .sc-impl { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .sc-vis { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+  .sc-back { background: #faf5ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+  .sc-aux { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+  .sc-txt { flex: 1; min-width: 0; }
+  .ck-list { display: flex; flex-direction: column; gap: 4px; }
+  .ck-item { display: flex; align-items: baseline; gap: 6px; }
+  .ck-id {
+    font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px;
+    background: #dbeafe; color: #1e40af; flex-shrink: 0;
+  }
+  .sc-bullets { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+
+  /* v9.2 Phase 2 Fading Mode (collapsed lightweight badge) */
+  .scaffold-card.fading-mode {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+  }
+  .scaffold-card.fading-mode:hover:not([open]) {
+    background: #e6fffa;
+    border-color: #5eead4;
+  }
+  .scaffold-card.fading-mode[open] {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border-color: #99f6e4;
+    border-left: 4px solid var(--teal);
+  }
+  .scaffold-card.fading-mode .scaffold-hd {
+    color: #115e59;
+  }
+  .scaffold-card.fading-mode .scaffold-dot {
+    background: var(--teal);
+  }
+  .fading-badge {
+    font-weight: 600;
+    color: #0f766e;
+  }
+  .scaffold-card.fading-mode .scaffold-toggle-btn {
+    background: #ccfbf1;
+    color: #0f766e;
+    border-color: #99f6e4;
+  }
+
+  /* v9.2 Micro-friction 2: Gentle Derivation Gate */
+  .reveal-gate-box {
+    padding: 16px 18px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .reveal-gate-msg {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .reveal-gate-sub {
+    font-size: 12.8px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .reveal-gate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gate-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .gate-pill.unlocked {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: #bbf7d0;
+  }
+
+  /* v9.2 Micro-friction 4: Skeleton-first Scoring Comparison Gate */
+  .scoring-gate-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #5eead4;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: rise .22s ease both;
+  }
+  .scoring-gate-hd {
+    font-size: 13.2px;
+    font-weight: 700;
+    color: #115e59;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scoring-gate-sub {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  /* v9.2 Critique Probe (Critical Error Analysis Micro-widget, collapsed by default) */
+  .critique-card {
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--warn);
+    border-radius: 13px;
+    padding: 0;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(217,119,6,.05);
+  }
+  .critique-hd {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.4px;
+    font-weight: 700;
+    color: #92400e;
+  }
+  .critique-hd::-webkit-details-marker { display: none; }
+  .critique-caret { font-size: 11px; color: var(--warn); transition: transform .15s; }
+  .critique-card[open] .critique-caret { transform: rotate(90deg); }
+  .critique-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+  .critique-body {
+    padding: 10px 18px 15px;
+    border-top: 1px dashed #fde68a;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .critique-snippet {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    font-size: 13.4px;
+    line-height: 1.66;
+    color: #78350f;
+  }
+  .critique-q {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .critique-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .critique-opt-btn {
+    text-align: left;
+    border: 1px solid var(--line2);
+    background: #fff;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .critique-opt-btn:hover { border-color: var(--warn); background: #fffdf5; }
+  .critique-opt-btn.picked { border-color: var(--warn); background: #fef3c7; font-weight: 600; }
+  .critique-reply {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--ok-bg);
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+  }
+  .critique-reply.show { display: block; }
+  .critique-reply.warn {
+    background: var(--warn-bg);
+    border-color: #fde68a;
+    color: #78350f;
+  }
+  .critique-crit {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(15,118,110,.25);
+    font-size: 12.6px;
+    color: #0f766e;
+  }
+
   /* Step-by-Step Reveal Card */
   .reveal-card {
     background: #fff; border: 1px solid var(--line); border-radius: 14px;
@@ -289,6 +579,14 @@
   .seg-h { font-size: 14px; font-weight: 700; color: #1d4ed8; margin-bottom: 6px; }
   .seg-t { font-size: 14.5px; line-height: 1.78; white-space: pre-line; color: var(--ink); }
   .seg-t b { font-weight: 700; }
+  .seg-s3-box {
+    margin-top: 9px; padding: 8px 11px; border-radius: 8px;
+    background: #eef2ff; border: 1px solid #c7d2fe;
+    font-size: 12.8px; line-height: 1.62; color: #312e81;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .seg-s3-box b { color: #3730a3; }
+
   .fig-card {
     padding: 14px 16px; border-radius: 11px; background: #fff; border: 1px solid #bfdbfe;
     animation: rise .22s ease both;
@@ -305,6 +603,42 @@
     margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fecaca;
     color: #4c1d95; font-size: 13.5px;
   }
+
+  /* v9.1 Polya S4 Self-Check & Alt Method Card */
+  .polya-s4-card {
+    padding: 15px 17px; border-radius: 12px;
+    background: #faf5ff; border: 1px solid #d8b4fe;
+    animation: rise .22s ease both;
+  }
+  .polya-s4-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 13.4px; font-weight: 700; color: #5b21b6; margin-bottom: 9px;
+  }
+  .polya-s4-pill {
+    font-size: 10.8px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: #ede9fe; color: #6d28d9;
+  }
+  .polya-s4-row { font-size: 13.8px; line-height: 1.68; margin-bottom: 7px; color: #3b0764; }
+  .polya-s4-row:last-child { margin-bottom: 0; }
+  .polya-s4-row b { color: #5b21b6; }
+
+  /* Scoring Anchor & Condition Coverage Module */
+  .scoring-card {
+    padding: 15px 17px; border-radius: 12px;
+    background: var(--teal-bg); border: 1px solid #99f6e4;
+    animation: rise .22s ease both;
+  }
+  .scoring-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 13.2px; font-weight: 700; color: #115e59; margin-bottom: 9px;
+  }
+  .scoring-pill {
+    font-size: 10.8px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: #ccfbf1; color: #0f766e;
+  }
+  .scoring-row { font-size: 13.8px; line-height: 1.68; margin-bottom: 7px; color: #134e4a; }
+  .scoring-row:last-child { margin-bottom: 0; }
+  .scoring-row b { color: #0f766e; }
 
   .reveal-foot {
     margin-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -373,43 +707,123 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     flex-shrink: 0;
   }
+
+  /* Minimal Polya Stage Dots Bar */
+  .polya-dots-bar {
+    padding: 6px 14px;
+    background: #fdfcff;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .polya-dot-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 11.2px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .polya-dot-btn:hover { border-color: #c7d2fe; color: var(--indigo); }
+  .polya-dot-btn.active {
+    background: var(--indigo-bg); border-color: #818cf8; color: var(--indigo);
+  }
+  .polya-dot-btn.done {
+    background: var(--ok-bg); border-color: #86efac; color: var(--ok);
+  }
+  .polya-dot-sep { color: var(--subtle); font-size: 11px; }
+
+  .soft-sync-bar {
+    padding: 7px 10px; border-radius: 8px;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    font-size: 12px; line-height: 1.5; color: #1e40af;
+  }
+
   .tutor-scroll {
     flex: 1; overflow-y: auto; padding: 13px 14px;
-    display: flex; flex-direction: column; gap: 12px;
+    display: flex; flex-direction: column; gap: 11px;
   }
   .tutor-sec-lbl {
     font-size: 11.5px; font-weight: 700; color: var(--purple);
     margin-bottom: 7px; letter-spacing: .2px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
   .guide-box {
     background: #f8fafc; border: 1px solid var(--line); border-radius: 11px;
     padding: 11px 12px;
   }
-  .guide-box-q { font-size: 13.2px; font-weight: 600; color: var(--ink); line-height: 1.58; margin-bottom: 9px; }
+  .guide-box-q { font-size: 13.1px; font-weight: 600; color: var(--ink); line-height: 1.58; margin-bottom: 9px; }
   .t-opt-stack { display: flex; flex-direction: column; gap: 6px; }
   .t-opt-btn {
     text-align: left; border: 1px solid var(--line); background: #fff;
-    padding: 8px 10px; border-radius: 8px; font-size: 12.6px; line-height: 1.48; color: var(--ink);
+    padding: 7px 10px; border-radius: 8px; font-size: 12.4px; line-height: 1.46; color: var(--ink);
   }
   .t-opt-btn:hover { border-color: #93c5fd; background: #f8fbff; }
   .t-opt-btn.picked { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
   .t-opt-reply {
     display: none; margin-top: 9px; padding: 9px 11px; border-radius: 8px;
-    background: var(--ok-bg); border: 1px solid #bbf7d0; font-size: 12.6px; line-height: 1.58; color: #14532d;
+    background: var(--ok-bg); border: 1px solid #bbf7d0; font-size: 12.4px; line-height: 1.56; color: #14532d;
   }
   .t-opt-reply.show { display: block; }
   .t-opt-reply.warn {
     background: var(--warn-bg); border-color: #fde68a; color: #78350f;
   }
-  .ai-divider { border-top: 1px dashed var(--line); padding-top: 11px; }
+
+  /* Self-Explain 2-Choice Micro Confirmation */
+  .se-box {
+    margin-top: 9px; padding: 9px 10px; border-radius: 9px;
+    background: #eef2ff; border: 1px solid #c7d2fe;
+  }
+  .se-q { font-size: 12.2px; font-weight: 700; color: #312e81; line-height: 1.5; margin-bottom: 7px; }
+  .se-choices { display: flex; flex-direction: column; gap: 5px; }
+  .se-choice-btn {
+    text-align: left; border: 1px solid #c7d2fe; background: #fff; color: var(--ink);
+    padding: 6px 9px; border-radius: 7px; font-size: 12px; line-height: 1.45;
+  }
+  .se-choice-btn:hover { border-color: var(--indigo); background: #f5f3ff; }
+  .se-choice-btn.picked { border-color: var(--indigo); background: #e0e7ff; font-weight: 600; }
+  .se-reply {
+    display: none; margin-top: 7px; padding: 7px 9px; border-radius: 7px;
+    font-size: 12px; line-height: 1.5;
+    background: var(--ok-bg); border: 1px solid #bbf7d0; color: #14532d;
+  }
+  .se-reply.show { display: block; }
+  .se-reply.warn { background: var(--warn-bg); border-color: #fde68a; color: #78350f; }
+
+  .step-actions {
+    margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .step-done-badge {
+    font-size: 12px; font-weight: 700; color: var(--ok);
+    background: var(--ok-bg); border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* 3-Level Stuck Fallback Box */
+  .stuck-box {
+    margin-top: 9px; padding: 10px 11px; border-radius: 9px;
+    background: var(--purple-bg); border: 1px solid #d8b4fe;
+    font-size: 12.3px; line-height: 1.58; color: #3b0764;
+  }
+  .stuck-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11.8px; font-weight: 700; color: var(--purple); margin-bottom: 6px;
+  }
+  .stuck-lvl-pill {
+    font-size: 10.6px; padding: 1px 7px; border-radius: 999px;
+    background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;
+  }
+  .stuck-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+  .ai-divider { border-top: 1px dashed var(--line); padding-top: 10px; }
   .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
   .ai-chip {
     border: 1px solid var(--line); background: #f8fafc; color: var(--ink);
-    font-size: 11.6px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11.5px; padding: 4px 9px; border-radius: 999px;
   }
   .ai-chip:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
-  .ai-log { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-  .ai-msg { padding: 9px 11px; border-radius: 9px; line-height: 1.6; word-break: break-word; }
+  .ai-chip-stuck {
+    border-color: #c4b5fd; background: var(--purple-bg); color: var(--purple); font-weight: 700;
+  }
+  .ai-chip-stuck:hover { border-color: var(--purple); background: #ede9fe; color: #5b21b6; }
+  .ai-log { display: flex; flex-direction: column; gap: 8px; font-size: 12.8px; }
+  .ai-msg { padding: 8px 10px; border-radius: 9px; line-height: 1.58; word-break: break-word; }
   .ai-u { background: #dbeafe; color: #1e3a8a; align-self: flex-end; max-width: 88%; }
   .ai-a { background: #f8fafc; border: 1px solid var(--line); color: var(--ink); align-self: flex-start; max-width: 96%; }
   .tutor-foot {
@@ -473,13 +887,14 @@
     .tutor-side {
       grid-column: 1 / -1;
       position: static;
-      height: 520px;
+      height: 560px;
       border-left: none;
       border-top: 1px solid var(--line);
     }
   }
   @media (max-width: 840px) {
     .topbar { padding: 8px 12px; height: auto; flex-wrap: wrap; }
+    .brand-sub { display: none; }
     .mob-toc-btn { display: inline-block; }
     .book-layout { grid-template-columns: 1fr; }
     .toc-side {
@@ -492,6 +907,7 @@
     .stage-main { padding: 18px 14px 42px; }
     .home-card { padding: 20px 18px; }
     .stat-row { grid-template-columns: 1fr; }
+    .sc-row { flex-direction: column; gap: 4px; }
   }
 </style>
 </head>
@@ -500,7 +916,11 @@
 <header class="topbar">
   <div class="tb-left">
     <button class="ghost-btn mob-toc-btn" id="btnMobToc" type="button">☰ 目录</button>
-    <div class="brand"><span class="brand-dot"></span><span>空间向量与立体几何 · 高斯老师伴读</span></div>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>高二数学 · 空间向量与立体几何</span>
+      <span class="brand-sub">人教 B 版选必一 · 第一章（35 题）</span>
+    </div>
     <nav class="tabs" aria-label="主视图切换">
       <button class="tab-btn active" type="button" data-view="study">精读学习</button>
       <button class="tab-btn" type="button" data-view="overview">卡片全览</button>
@@ -511,12 +931,12 @@
   </div>
 </header>
 
-<!-- VIEW 1: 3-COLUMN PERSISTENT GAUSS TUTOR -->
+<!-- VIEW 1: 3-COLUMN PERSISTENT GAUSS TUTOR (CLEAN STUDENT UI) -->
 <section class="view-section active" id="view-study">
   <div class="book-layout">
-    <aside class="toc-side" id="tocSide" aria-label="错题卡目录">
+    <aside class="toc-side" id="tocSide" aria-label="题目目录">
       <div class="toc-head">
-        <span class="toc-head-title" id="tocCountTitle">全章 35 卡</span>
+        <span class="toc-head-title" id="tocCountTitle">全章 35 题</span>
         <div class="toc-tools">
           <button class="mini-toggle" id="btnTocWeak" type="button">只看薄弱</button>
           <button class="mini-toggle" id="btnTocHome" type="button">起点</button>
@@ -546,17 +966,31 @@ var SUB = __SUB__;
 var PANEL = __PANEL__;
 var HOME_GUIDE = __HOME_GUIDE__;
 
-var STORE_KEY = 'smartnote_math_ch1_gauss_v2';
+var STORE_KEY = 'smartnote_math_ch1_gauss_clean_v92';
 var STORE_KEY_AI = 'smartnote_math_ch1_gauss_ai_cfg_v1';
 
 var MODE_ORDER = ['solve', 'pick', 'link', 'family', 'transfer'];
 var MODE_INFO = {
-  solve:    { name: 'solve 单题精讲', short: '单题精讲', desc: '对着原题逐段拆解与验算' },
-  pick:     { name: 'pick 方法判别', short: '方法判别', desc: '动笔前先选对公式或路线' },
-  link:     { name: 'link 跨题提炼', short: '跨题提炼', desc: '从不同外壳抽出共用第一步' },
-  family:   { name: 'family 同族汇总', short: '同族汇总', desc: '一类题多组块并置建工具箱' },
-  transfer: { name: 'transfer 迁移变式', short: '迁移变式', desc: '换新载体检验是否真会迁移' }
+  solve:    { name: '单题精讲', short: '单题精讲', desc: '对着原题逐段拆解与 10 秒换法自检' },
+  pick:     { name: '方法判别', short: '方法判别', desc: '动笔前先选对公式或路线' },
+  link:     { name: '跨题提炼', short: '跨题提炼', desc: '从不同外壳抽出共用桥梁与边界' },
+  family:   { name: '同族汇总', short: '同族汇总', desc: '一类题多种方法并置建工具箱' },
+  transfer: { name: '迁移变式', short: '迁移变式', desc: '对比母题变与不变检验真迁移' }
 };
+
+var STAGE_SHORT = {
+  S1: '审题',
+  S2: '思路',
+  S3: '核对',
+  S4: '自检'
+};
+var STAGE_FULL = {
+  S1: '先看条件',
+  S2: '定解题思路',
+  S3: '逐步核对',
+  S4: '10 秒换法自检'
+};
+var CIRCLED = ['①', '②', '③', '④'];
 
 /* 按五种问法递进顺序建立索引表，保证目录与上一张/下一张顺序一致 */
 var ORDERED_IDXS = [];
@@ -577,11 +1011,19 @@ var STATE = {
   onlyWeak: false,
   preferOffline: false,
   openGroups: { solve: true, pick: false, link: false, family: false, transfer: false },
-  cards: {},               // by card.id -> { rating: 'good'|'vague'|'forgot'|null, seen: bool, n: number, tutorPick: number|null }
+  blockStreak: {},         // Phase 2 Fading: by primary block[0] -> count of independent S1+S2 passes
+  cards: {},               // by card.id -> { rating, seen, n, stageIdx, polyaStage, stuckStreak, fallbackLevel, stepPicks, sePicks, softSyncMsg, gateUnlocked, gateUnlockReason, scoringCompared, critiquePick, critiqueOpen, blockStreakCredited, streakRank, fadingActive }
+  _homePick: null,
+  _homeSePick: null,
+  _homeFallbackLevel: 0,
   ovMode: 'all',
   ovBlock: 'all',
   ovRate: 'all'
 };
+
+var CHAT_LOGS = {};        // in-memory per-card chat messages [{ role: 'u'|'a', text }]
+var PRE_OPEN_MAP = {};     // transient per-card open state for #polyaPreCard (always collapsed on card entry)
+var KP_REL_OPEN_MAP = {};  // transient per-card open state for related KP panel (always collapsed on card entry)
 
 function canStore() {
   try {
@@ -597,9 +1039,10 @@ function saveState() {
   if (!HAS_STORE) return;
   try {
     window.localStorage.setItem(STORE_KEY, JSON.stringify({
-      v: 2,
+      v: 92,
       lastIdx: STATE.lastIdx,
       preferOffline: STATE.preferOffline,
+      blockStreak: STATE.blockStreak,
       cards: STATE.cards
     }));
   } catch (e) {}
@@ -614,6 +1057,7 @@ function loadState() {
     if (!o || typeof o !== 'object') return;
     if (typeof o.lastIdx === 'number' && o.lastIdx >= 0 && o.lastIdx < DATA.length) STATE.lastIdx = o.lastIdx;
     if (typeof o.preferOffline === 'boolean') STATE.preferOffline = o.preferOffline;
+    if (o.blockStreak && typeof o.blockStreak === 'object') STATE.blockStreak = o.blockStreak;
     if (o.cards && typeof o.cards === 'object') STATE.cards = o.cards;
   } catch (e) {}
 }
@@ -634,12 +1078,124 @@ function isOnlineMode() {
   return Boolean(c.base && c.model && c.key && !STATE.preferOffline);
 }
 
+function getPolyaSteps(c) {
+  if (!c) return [HOME_GUIDE];
+  if (Array.isArray(c.polya_steps) && c.polya_steps.length) return c.polya_steps;
+  if (c.gauss_guide) {
+    return [{
+      stage: 'S1',
+      stage_label: '分岔思辨',
+      q: c.gauss_guide.q,
+      options: c.gauss_guide.options || []
+    }];
+  }
+  return [HOME_GUIDE];
+}
+
 function getCardState(c) {
   var id = c.id;
+  var steps = getPolyaSteps(c);
+  var firstStage = steps[0] ? steps[0].stage : 'S1';
   if (!STATE.cards[id]) {
-    STATE.cards[id] = { rating: null, seen: false, n: 0, tutorPick: null };
+    STATE.cards[id] = {
+      rating: null,
+      seen: false,
+      n: 0,
+      stageIdx: 0,
+      polyaStage: firstStage,
+      stuckStreak: 0,
+      fallbackLevel: 0,
+      stepPicks: {},
+      sePicks: {},
+      softSyncMsg: '',
+      gateUnlocked: false,
+      gateUnlockReason: '',
+      scoringCompared: false,
+      critiquePick: null,
+      critiqueOpen: false,
+      blockStreakCredited: false,
+      streakRank: 0,
+      fadingActive: false
+    };
   }
-  return STATE.cards[id];
+  var cs = STATE.cards[id];
+  if (typeof cs.stageIdx !== 'number' || cs.stageIdx < 0 || cs.stageIdx >= steps.length) cs.stageIdx = 0;
+  if (!cs.polyaStage) cs.polyaStage = steps[cs.stageIdx].stage || firstStage;
+  if (typeof cs.stuckStreak !== 'number') cs.stuckStreak = 0;
+  if (typeof cs.fallbackLevel !== 'number') cs.fallbackLevel = 0;
+  if (!cs.stepPicks || typeof cs.stepPicks !== 'object') cs.stepPicks = {};
+  if (!cs.sePicks || typeof cs.sePicks !== 'object') cs.sePicks = {};
+  if (typeof cs.softSyncMsg !== 'string') cs.softSyncMsg = '';
+  if (typeof cs.gateUnlocked !== 'boolean') cs.gateUnlocked = false;
+  if (typeof cs.gateUnlockReason !== 'string') cs.gateUnlockReason = '';
+  if (typeof cs.scoringCompared !== 'boolean') cs.scoringCompared = false;
+  if (cs.critiquePick !== null && typeof cs.critiquePick !== 'number') cs.critiquePick = null;
+  if (typeof cs.critiqueOpen !== 'boolean') cs.critiqueOpen = false;
+  if (typeof cs.blockStreakCredited !== 'boolean') cs.blockStreakCredited = false;
+  if (typeof cs.streakRank !== 'number') cs.streakRank = 0;
+  if (typeof cs.fadingActive !== 'boolean') cs.fadingActive = false;
+  return cs;
+}
+
+/* ==================== v9.2 MICRO-FRICTION & PHASE 2 FADING HELPERS ==================== */
+function isSolutionGated(c) {
+  if (!c) return false;
+  var ts = c.thinking_scaffold || {};
+  var ff = ts.friction_flags || {};
+  if (ff.gate_solution_until_s2 === false) return false;
+  var cs = getCardState(c);
+  return !cs.gateUnlocked;
+}
+
+function isScoringUnlocked(c) {
+  if (!c) return true;
+  var cs = getCardState(c);
+  if (cs.scoringCompared) return true;
+  var steps = getPolyaSteps(c);
+  for (var i = 0; i < steps.length; i++) {
+    if (steps[i].stage === 'S4') {
+      var p = cs.stepPicks[i];
+      if (typeof p === 'number' && steps[i].options[p] && steps[i].options[p].ok) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isFadingActive(c) {
+  if (!c || !c.block || !c.block[0]) return false;
+  var b0 = c.block[0];
+  var streak = (STATE.blockStreak && STATE.blockStreak[b0]) ? STATE.blockStreak[b0] : 0;
+  if (streak < 2) return false;
+  var cs = getCardState(c);
+  if (cs.streakRank && cs.streakRank <= 2) return false;
+  return true;
+}
+
+function checkAndRecordBlockStreak(c) {
+  if (!c || !c.block || !c.block[0]) return false;
+  var cs = getCardState(c);
+  if (cs.blockStreakCredited) return false;
+  if (cs.stuckStreak !== 0 || cs.fallbackLevel !== 0) return false;
+  var steps = getPolyaSteps(c);
+  var reqIdxs = [];
+  steps.forEach(function(st, i) {
+    if (st.stage === 'S1' || st.stage === 'S2') reqIdxs.push(i);
+  });
+  if (!reqIdxs.length) return false;
+  var allOk = reqIdxs.every(function(i) {
+    var p = cs.stepPicks[i];
+    return typeof p === 'number' && steps[i].options[p] && steps[i].options[p].ok;
+  });
+  if (!allOk) return false;
+  var b0 = c.block[0];
+  if (!STATE.blockStreak) STATE.blockStreak = {};
+  var nextCnt = (STATE.blockStreak[b0] || 0) + 1;
+  STATE.blockStreak[b0] = nextCnt;
+  cs.blockStreakCredited = true;
+  cs.streakRank = nextCnt;
+  return true;
 }
 
 function isWeakCard(c) {
@@ -682,16 +1238,27 @@ function stripHtml(html) {
 function metaRow(c) {
   var kp = c.kp || {}, p = kp.primary || {};
   var edgeCls = { '前置': 'pre', '对比': 'cmp', '包含': 'inc' };
+  var rels = kp.related || [];
+  var blks = c.block || [];
+  var hasExtras = rels.length > 0 || blks.length > 0;
+  var isOpen = Boolean(c && KP_REL_OPEN_MAP[c.id]);
+
   var h = '<div class="kprow">';
   if (p.section) {
-    h += '<span class="tag kp">知识点 KP ' + esc(p.section) + ' ' + esc(p.title || '') + '</span>';
+    h += '<span class="tag kp" id="kpPrimaryTag">知识点 ' + esc(p.section) + ' ' + esc(p.title || '') + '</span>';
   }
-  (kp.related || []).forEach(function(r) {
-    h += '<span class="tag edge ' + (edgeCls[r.type] || 'pre') + '">' + esc(r.type) + ' · ' + esc(r.title) + '</span>';
-  });
-  (c.block || []).forEach(function(b) {
-    h += '<span class="tag blk">' + esc(b) + '</span>';
-  });
+  if (hasExtras) {
+    h += '<button type="button" class="kp-rel-toggle" id="btnToggleRelKp" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+      + (isOpen ? '收起关联 ▴' : '关联知识点 ▾') + '</button>';
+    h += '<div class="kp-rel-panel" id="kpRelPanel"' + (isOpen ? '' : ' hidden') + '>';
+    rels.forEach(function(r) {
+      h += '<span class="tag edge ' + (edgeCls[r.type] || 'pre') + '">' + esc(r.type) + ' · ' + esc(r.title) + '</span>';
+    });
+    blks.forEach(function(b) {
+      h += '<span class="tag blk">' + esc(b) + '</span>';
+    });
+    h += '</div>';
+  }
   h += '</div>';
   return h;
 }
@@ -746,14 +1313,26 @@ function figHTML(f) {
 
 function getRevealBlocks(c) {
   var blocks = [];
-  (c.back && c.back.segs ? c.back.segs : []).forEach(function(sg) {
-    blocks.push({ kind: 'seg', h: sg.h, t: sg.t });
+  var ts = c.thinking_scaffold || {};
+  var s3Checks = (ts.polya_s3_carry_out && Array.isArray(ts.polya_s3_carry_out.step_checks))
+    ? ts.polya_s3_carry_out.step_checks : [];
+  var checkMap = {};
+  s3Checks.forEach(function(sc) { checkMap[sc.step] = sc; });
+
+  (c.back && c.back.segs ? c.back.segs : []).forEach(function(sg, idx) {
+    blocks.push({ kind: 'seg', h: sg.h, t: sg.t, stepCheck: checkMap[idx + 1] || null });
   });
   if (c.back && c.back.fig) {
     blocks.push({ kind: 'fig', fig: c.back.fig });
   }
   if (c.tutor_context) {
     blocks.push({ kind: 'gauss', tc: c.tutor_context });
+  }
+  if (ts.polya_s4_look_back) {
+    blocks.push({ kind: 'polya_s4', s4: ts.polya_s4_look_back });
+  }
+  if (c.thinking_scaffold) {
+    blocks.push({ kind: 'scoring', ts: c.thinking_scaffold });
   }
   return blocks;
 }
@@ -845,33 +1424,123 @@ function renderHome(inner) {
   var st = calcProgressStats();
   var resumeIdx = (typeof STATE.lastIdx === 'number' && STATE.lastIdx >= 0 && STATE.lastIdx < DATA.length)
     ? STATE.lastIdx : ORDERED_IDXS[0];
-  var ctaLabel = (typeof STATE.lastIdx === 'number') ? '继续上次进度 →' : '从第 1 张卡开始 →';
+  var ctaLabel = (typeof STATE.lastIdx === 'number') ? '继续上次进度 →' : '从第 1 题开始 →';
 
   inner.innerHTML = '<div class="home-card">'
-    + '<div class="home-kicker">数学老师 · 高斯老师（逻辑基石 · 提取条件 → 定位模型 → 路径规划 → 变式复盘）</div>'
-    + '<h1 class="home-title">空间向量与立体几何 · 35 张错题卡</h1>'
-    + '<p class="home-sub">人教 B 版选择性必修第一册第一章 · 教材知识点（KP, Knowledge Point）锚定 → 策略组块 → 五态错题卡闭环。</p>'
+    + '<h1 class="home-title">高二数学 · 空间向量与立体几何</h1>'
+    + '<p class="home-sub">人教 B 版选必一 · 第一章（35 题）</p>'
     + '<div class="stat-row">'
-    +   '<div class="stat-box"><div class="stat-num">' + st.seen + ' / ' + st.total + '</div><div class="stat-lbl">已学卡片数</div></div>'
-    +   '<div class="stat-box"><div class="stat-num" style="color:var(--ok);">' + st.good + ' 张</div><div class="stat-lbl">已稳掌握</div></div>'
-    +   '<div class="stat-box"><div class="stat-num" style="color:' + (st.weak ? 'var(--danger)' : 'var(--muted)') + ';">' + st.weak + ' 张</div><div class="stat-lbl">待巩固 / 薄弱</div></div>'
+    +   '<div class="stat-box"><div class="stat-num">' + st.seen + ' / ' + st.total + '</div><div class="stat-lbl">已学题数</div></div>'
+    +   '<div class="stat-box"><div class="stat-num" style="color:var(--ok);">' + st.good + ' 题</div><div class="stat-lbl">已稳掌握</div></div>'
+    +   '<div class="stat-box"><div class="stat-num" style="color:' + (st.weak ? 'var(--danger)' : 'var(--muted)') + ';">' + st.weak + ' 题</div><div class="stat-lbl">待巩固</div></div>'
     + '</div>'
     + '<div class="home-cta-box">'
     +   '<div class="home-cta-text">'
-    +     '<b>一次只专注 1 张卡，先把第一步逻辑理顺再揭晓解析</b>'
-    +     '<span>点击左侧任意分组与短标题可随时切换；右侧高斯老师常驻陪练，先点选项练思路，绝不提前剧透。</span>'
+    +     '<b>挑一道题，静下心一次看透</b>'
+    +     '<span>先跟着右侧高斯老师理思路，再展开推导对照</span>'
     +   '</div>'
     +   '<button type="button" class="primary-btn" id="btnStartStudy">' + ctaLabel + '</button>'
     + '</div>'
     + '<div class="home-tips">'
-    +   '<div class="home-tip-row"><span class="tip-idx">1</span><div><b>五种卡循序递进：</b>覆盖 solve（单题精讲，23 张）、pick（方法判别，3 张）、link（跨题提炼，2 张）、family（同族汇总，4 张）与 transfer（迁移变式，3 张），从吃透原题一路走到换载体迁移。</div></div>'
-    +   '<div class="home-tip-row"><span class="tip-idx">2</span><div><b>单点聚焦与逐段揭晓：</b>每张卡保留完整题干与高清原图（点图可放大），按步骤揭晓推导、骨架图及易错点与正向判据；学完在底部自评「已稳 / 模糊 / 薄弱」，左栏状态圆点自动更新。</div></div>'
-    +   '<div class="home-tip-row"><span class="tip-idx">3</span><div><b>高斯老师离线与在线双模式：</b>右侧始终携带当前卡完整题干、分步解析与精讲要点；离线可直接点选思辨与追问，点右上角「设置」填入模型接口后即可一键切在线大模型深度拆解。</div></div>'
+    +   '<div class="home-tip-row"><span class="tip-idx">1</span><div>左侧选一道题，一次专心看透 1 题。</div></div>'
+    +   '<div class="home-tip-row"><span class="tip-idx">2</span><div>先跟着右侧高斯老师理思路，再展开推导对照。</div></div>'
+    +   '<div class="home-tip-row"><span class="tip-idx">3</span><div>右上角可随时切换离线精编或接入在线大模型。</div></div>'
     + '</div>'
     + '</div>';
 
   var btn = document.getElementById('btnStartStudy');
   if (btn) btn.onclick = function() { openCard(resumeIdx); };
+}
+
+function renderPolyaPreCard(c, ts) {
+  if (!ts) return '';
+  var fading = isFadingActive(c);
+  var b0 = (c && c.block && c.block[0]) ? c.block[0] : '';
+  var streak = (b0 && STATE.blockStreak && STATE.blockStreak[b0]) ? STATE.blockStreak[b0] : 0;
+  var s1 = ts.polya_s1_understand;
+  var s2 = ts.polya_s2_plan;
+  var isOpen = Boolean(c && PRE_OPEN_MAP[c.id]);
+  var toggleTxt = isOpen ? '收起 ▴' : '展开 ▾';
+
+  var summaryInner = fading
+    ? ('<span class="scaffold-hd-l"><span class="scaffold-dot"></span><span class="fading-badge" id="fadingBadge">这类题你已连续做顺 ' + streak + ' 道，审题提示已收起（点此查看）</span></span>'
+      + '<span class="scaffold-toggle-btn" id="polyaPreToggleLbl">' + toggleTxt + '</span>')
+    : ('<span class="scaffold-hd-l"><span class="scaffold-dot"></span><span>审题卡住了？展开审题与起手提示</span></span>'
+      + '<span class="scaffold-toggle-btn" id="polyaPreToggleLbl">' + toggleTxt + '</span>');
+  var cls = 'scaffold-card' + (fading ? ' fading-mode' : '');
+  var openAttr = isOpen ? ' open' : '';
+
+  if (!s1 || !s2) {
+    return '<details class="' + cls + '" id="polyaPreCard"' + openAttr + '>'
+      + '<summary class="scaffold-hd">' + summaryInner + '</summary>'
+      + '<div class="scaffold-body">'
+      +   '<div class="sc-row"><span class="sc-tag sc-cond">已知条件</span><div class="sc-txt">' + formatRich(ts.condition_anchors || '') + '</div></div>'
+      +   '<div class="sc-row"><span class="sc-tag sc-back">倒推思路</span><div class="sc-txt">' + formatRich(ts.entry_focus || '') + '</div></div>'
+      + '</div>'
+      + '</details>';
+  }
+
+  var ckHtml = '<div class="ck-list">' + (s1.given_conditions || []).map(function(g) {
+    return '<div class="ck-item"><span class="ck-id">' + esc(g.id) + '</span><span>' + formatRich(g.text) + '</span></div>';
+  }).join('') + '</div>';
+
+  var implHtml = '<ul class="sc-bullets">' + (s1.implicit_conditions || []).map(function(x) {
+    return '<li>' + formatRich(x) + '</li>';
+  }).join('') + '</ul>';
+
+  var visHtml = '<ul class="sc-bullets">' + (s1.visual_keypoints || []).map(function(x) {
+    return '<li>' + formatRich(x) + '</li>';
+  }).join('') + '</ul>';
+
+  var aux = s2.auxiliary_element || {};
+  var auxTxt = (aux.item ? ('**' + aux.item + '**') : '') + (aux.why ? (' — 作用：' + aux.why) : '');
+
+  return '<details class="' + cls + '" id="polyaPreCard"' + openAttr + '>'
+    + '<summary class="scaffold-hd">' + summaryInner + '</summary>'
+    + '<div class="scaffold-body">'
+    +   '<div class="sc-row"><span class="sc-tag sc-target">求什么</span><div class="sc-txt">' + formatRich(s1.target) + '</div></div>'
+    +   '<div class="sc-row"><span class="sc-tag sc-cond">已知条件</span><div class="sc-txt">' + ckHtml + '</div></div>'
+    +   '<div class="sc-row"><span class="sc-tag sc-impl">隐含条件</span><div class="sc-txt">' + implHtml + '</div></div>'
+    +   '<div class="sc-row"><span class="sc-tag sc-vis">图上关键点</span><div class="sc-txt">' + visHtml + '</div></div>'
+    +   '<div class="sc-row"><span class="sc-tag sc-back">倒推思路</span><div class="sc-txt">' + formatRich(s2.backward_anchor) + '</div></div>'
+    +   '<div class="sc-row"><span class="sc-tag sc-aux">关键辅助</span><div class="sc-txt">' + formatRich(auxTxt) + '</div></div>'
+    + '</div>'
+    + '</details>';
+}
+
+function renderCritiqueProbe(c, cs) {
+  if (!c || !c.critique_probe) return '';
+  var cp = c.critique_probe;
+  var picked = cs.critiquePick;
+  var isOpen = Boolean(cs.critiqueOpen || typeof picked === 'number');
+  var optsHtml = (cp.options || []).map(function(o, i) {
+    var pCls = picked === i ? ' picked' : '';
+    return '<button type="button" class="critique-opt-btn' + pCls + '" data-critique-idx="' + i + '">'
+      + String.fromCharCode(65 + i) + '. ' + formatRich(o.text)
+      + '</button>';
+  }).join('');
+
+  var chosen = (typeof picked === 'number' && cp.options && cp.options[picked]) ? cp.options[picked] : null;
+  var replyCls = chosen ? (' show' + (chosen.ok ? '' : ' warn')) : '';
+  var replyHtml = '';
+  if (chosen) {
+    replyHtml = formatRich((chosen.ok ? '✓ ' : '再核对边界：') + chosen.fb)
+      + (cp.criterion ? ('<div class="critique-crit">' + formatRich(cp.criterion) + '</div>') : '');
+  }
+  var pillTxt = (chosen && chosen.ok) ? '已找准 ✓' : '点击展开练手';
+
+  return '<details class="critique-card" id="critiqueProbeCard"' + (isOpen ? ' open' : '') + '>'
+    + '<summary class="critique-hd">'
+    +   '<span class="scaffold-hd-l"><span class="critique-caret">▸</span><span>' + esc(cp.title || '帮同学找找错在哪') + '</span></span>'
+    +   '<span class="critique-pill">' + pillTxt + '</span>'
+    + '</summary>'
+    + '<div class="critique-body">'
+    +   '<div class="critique-snippet">' + formatRich(cp.snippet) + '</div>'
+    +   '<div class="critique-q">' + formatRich(cp.question) + '</div>'
+    +   '<div class="critique-opts">' + optsHtml + '</div>'
+    +   '<div class="critique-reply' + replyCls + '" id="critiqueReply">' + replyHtml + '</div>'
+    + '</div>'
+    + '</details>';
 }
 
 function renderCardStage(inner, idx) {
@@ -892,42 +1561,114 @@ function renderCardStage(inner, idx) {
         ? '<span class="badge b-err">薄弱 · 需巩固</span>'
         : '';
 
+  var gated = isSolutionGated(c);
+  var scoringOpen = isScoringUnlocked(c);
+  cs.fadingActive = isFadingActive(c);
+
   var revealBody = '';
-  if (cs.n <= 0) {
-    revealBody = '<div class="reveal-hint">先读题干并试着点右侧「高斯老师」的 1 步思辨提问；理出第一步后，点下方按钮逐段揭晓推导。</div>';
+  var footBtns = '';
+  var gateStatusHtml = '';
+
+  if (gated) {
+    gateStatusHtml = '<span class="gate-pill">先想后看</span>';
+    revealBody = '<div class="reveal-gate-box" id="revealGateBox">'
+      + '<div class="reveal-gate-msg">先在右侧理一理思路，答完第 1 步这里会自动打开</div>'
+      + '<div class="reveal-gate-sub">也可以随时点击下方按钮直接展开对照。</div>'
+      + '<div class="reveal-gate-actions">'
+      +   '<button type="button" class="ghost-btn" id="btnManualUnlockGate">直接看推导</button>'
+      +   '<span style="font-size:12px;color:var(--muted);">共 ' + blocks.length + ' 段解析与自检</span>'
+      + '</div>'
+      + '</div>';
   } else {
-    revealBody = '<div class="seg-list">';
-    var limit = Math.min(cs.n, blocks.length);
-    for (var k = 0; k < limit; k++) {
-      var b = blocks[k];
-      if (b.kind === 'seg') {
-        revealBody += '<div class="seg-item"><div class="seg-h">' + b.h + '</div><div class="seg-t">' + b.t + '</div></div>';
-      } else if (b.kind === 'fig') {
-        revealBody += '<div class="fig-card">' + figHTML(b.fig) + '</div>';
-      } else if (b.kind === 'gauss') {
-        var tc = b.tc;
-        revealBody += '<div class="gauss-note">'
-          + '<div class="gauss-note-hd">高斯老师 · 逻辑基石与易错判据</div>'
-          + '<div class="gauss-note-row"><b>一语破的：</b>' + formatRich(tc.key_insight) + '</div>'
-          + '<div class="gauss-note-row"><b>条件与路径：</b>' + formatRich(tc.route) + '</div>'
-          + '<div class="gauss-note-row"><b>' + formatRich(tc.error_point) + '</b></div>'
-          + '<div class="gauss-note-row">' + formatRich(tc.criterion) + '</div>'
-          + '<div class="gauss-note-var"><b>变式复盘：</b>' + formatRich(tc.variant) + '</div>'
-          + '</div>';
+    var unlockLbl = cs.gateUnlockReason === 'auto'
+      ? '思路已通，推导已打开'
+      : (cs.gateUnlockReason === 'manual' ? '已展开对照' : '已打开');
+    gateStatusHtml = '<span class="gate-pill unlocked">' + unlockLbl + ' · ' + Math.min(cs.n, blocks.length) + ' / ' + blocks.length + '</span>';
+
+    if (cs.n <= 0) {
+      revealBody = '<div class="reveal-hint">推导已打开：点击下方「看第 1 段解析」逐段对照，或继续跟着右侧高斯老师推进。</div>';
+    } else {
+      revealBody = '<div class="seg-list">';
+      var limit = Math.min(cs.n, blocks.length);
+      for (var k = 0; k < limit; k++) {
+        var b = blocks[k];
+        if (b.kind === 'seg') {
+          var s3Html = '';
+          if (b.stepCheck) {
+            s3Html = '<div class="seg-s3-box">'
+              + '<div><b>这一步依据：</b>' + formatRich(b.stepCheck.basis) + '</div>'
+              + '<div><b>化简技巧：</b>' + formatRich(b.stepCheck.compression_tip) + '</div>'
+              + '</div>';
+          }
+          revealBody += '<div class="seg-item"><div class="seg-h">' + b.h + '</div><div class="seg-t">' + b.t + '</div>' + s3Html + '</div>';
+        } else if (b.kind === 'fig') {
+          revealBody += '<div class="fig-card">' + figHTML(b.fig) + '</div>';
+        } else if (b.kind === 'gauss') {
+          var tc = b.tc;
+          revealBody += '<div class="gauss-note">'
+            + '<div class="gauss-note-hd">高斯老师点拨</div>'
+            + '<div class="gauss-note-row"><b>一语破的：</b>' + formatRich(tc.key_insight) + '</div>'
+            + '<div class="gauss-note-row"><b>条件与路径：</b>' + formatRich(tc.route) + '</div>'
+            + '<div class="gauss-note-row"><b>' + formatRich(tc.error_point) + '</b></div>'
+            + '<div class="gauss-note-row">' + formatRich(tc.criterion) + '</div>'
+            + '<div class="gauss-note-var"><b>变式复盘：</b>' + formatRich(tc.variant) + '</div>'
+            + '</div>';
+        } else if (b.kind === 'polya_s4') {
+          if (!scoringOpen) {
+            revealBody += '<div class="scoring-gate-box" id="polyaS4Gate">'
+              + '<div class="scoring-gate-hd"><span>10 秒换法自检与第二路径</span><span class="polya-s4-pill">先想再对照</span></div>'
+              + '<div class="scoring-gate-sub">先核对核心思路，再展开得分要点与换法检验（答完右侧最后一步也会自动打开）。</div>'
+              + '<div><button type="button" class="ghost-btn btn-compare-scoring" data-compare-scoring="1">展开得分要点与换法检验</button></div>'
+              + '</div>';
+          } else {
+            var s4 = b.s4;
+            var tr = s4.transfer_recipe || {};
+            revealBody += '<div class="polya-s4-card" id="polyaS4Card">'
+              + '<div class="polya-s4-hd"><span>10 秒换法自检与第二路径</span><span class="polya-s4-pill">10 秒换法自检</span></div>'
+              + '<div class="polya-s4-row"><b>10 秒换法自检：</b>' + formatRich(s4.self_check) + '</div>'
+              + '<div class="polya-s4-row"><b>第二路径 / 交叉验算：</b>' + formatRich(s4.alt_method) + '</div>'
+              + '<div class="polya-s4-row"><b>变式练手（' + esc(tr.operator || '') + ' · 核心不变：' + esc(tr.invariant_core || '') + '）：</b>' + formatRich(tr.seed || '') + '</div>'
+              + '</div>';
+          }
+        } else if (b.kind === 'scoring') {
+          if (!scoringOpen) {
+            revealBody += '<div class="scoring-gate-box" id="scoringGateBox">'
+              + '<div class="scoring-gate-hd"><span>得分要点与条件核对</span><span class="scoring-pill">先想再对照</span></div>'
+              + '<div class="scoring-gate-sub">先核对核心思路，确认每个已知条件都已用上、边界写全，再展开得分要点。</div>'
+              + '<div><button type="button" class="primary-btn btn-compare-scoring" id="btnCompareScoring" data-compare-scoring="1" style="padding:6px 14px;font-size:12.8px;">展开得分要点与换法检验</button></div>'
+              + '</div>';
+          } else {
+            var ts = b.ts;
+            var covArr = (ts.polya_s2_plan && Array.isArray(ts.polya_s2_plan.condition_coverage)) ? ts.polya_s2_plan.condition_coverage : [];
+            var covHtml = covArr.length
+              ? ('<div class="scoring-row"><b>已知条件去向核对：</b>' + formatRich(covArr.join('；')) + '</div>')
+              : '';
+            revealBody += '<div class="scoring-card" id="scoringAnchorCard">'
+              + '<div class="scoring-hd"><span>得分要点与条件核对</span><span class="scoring-pill">得分要点</span></div>'
+              + '<div class="scoring-row"><b>得分要点（关键过程式）：</b>' + formatRich(ts.scoring_anchor) + '</div>'
+              + covHtml
+              + '<div class="scoring-row"><b>成立条件与符号复核：</b>' + formatRich(ts.boundary_rule) + '</div>'
+              + '</div>';
+          }
+        }
       }
+      revealBody += '</div>';
     }
-    revealBody += '</div>';
+
+    if (cs.n < blocks.length) {
+      var nextLbl = cs.n === 0 ? '看第 1 段解析' : ('看下一段（' + cs.n + ' / ' + blocks.length + '）');
+      footBtns += '<button type="button" class="primary-btn" id="btnRevealNext" style="padding:7px 15px;font-size:13px;">' + nextLbl + '</button>';
+      footBtns += '<button type="button" class="ghost-btn" id="btnRevealAll">展开全部</button>';
+    }
+    if (cs.n > 0 || cs.gateUnlocked) {
+      footBtns += '<button type="button" class="ghost-btn" id="btnRevealReset">收起重练</button>';
+    }
   }
 
-  var footBtns = '';
-  if (cs.n < blocks.length) {
-    var nextLbl = cs.n === 0 ? '揭晓第 1 段解析' : ('揭晓下一段（' + cs.n + ' / ' + blocks.length + '）');
-    footBtns += '<button type="button" class="primary-btn" id="btnRevealNext" style="padding:7px 15px;font-size:13px;">' + nextLbl + '</button>';
-    footBtns += '<button type="button" class="ghost-btn" id="btnRevealAll">展开全部</button>';
-  }
-  if (cs.n > 0) {
-    footBtns += '<button type="button" class="ghost-btn" id="btnRevealReset">收起重练</button>';
-  }
+  var hasStemImg = /<img\b/i.test(c.front || '');
+  var stemKicker = mode === 'solve'
+    ? (hasStemImg ? '原题（点击图片可放大）' : '原题')
+    : '代表题对比与核心问题';
 
   inner.innerHTML = ''
     + '<div class="q-head">'
@@ -944,19 +1685,21 @@ function renderCardStage(inner, idx) {
     + '<h2 class="card-title-main">' + esc(c.title || c.id) + '</h2>'
     + metaRow(c)
     + '<div class="stem-card">'
-    +   '<div class="stem-kicker">' + (mode === 'solve' ? '原题完整呈现（点原图可放大）' : '策略题源档案与核心问句') + '</div>'
+    +   '<div class="stem-kicker" id="stemKicker">' + stemKicker + '</div>'
     +   '<div class="fbody" id="cardFrontBody">' + c.front + '</div>'
     + '</div>'
+    + renderPolyaPreCard(c, c.thinking_scaffold)
     + '<div class="reveal-card">'
     +   '<div class="reveal-top">'
-    +     '<span class="reveal-title">逐步推导 · 骨架图 · 逻辑基石（共 ' + blocks.length + ' 段）</span>'
-    +     '<span style="font-size:12px;color:var(--muted);">已揭晓 ' + Math.min(cs.n, blocks.length) + ' / ' + blocks.length + '</span>'
+    +     '<span class="reveal-title">逐步推导与自检（共 ' + blocks.length + ' 段）</span>'
+    +     gateStatusHtml
     +   '</div>'
     +   revealBody
-    +   '<div class="reveal-foot"><div class="reveal-btns">' + footBtns + '</div></div>'
+    +   (footBtns ? ('<div class="reveal-foot"><div class="reveal-btns">' + footBtns + '</div></div>') : '')
     + '</div>'
+    + renderCritiqueProbe(c, cs)
     + '<div class="rate-bar">'
-    +   '<span class="rate-lbl">学完本卡自评（实时同步左栏圆点）：</span>'
+    +   '<span class="rate-lbl">学完本题自评（同步标记左侧圆点）：</span>'
     +   '<div class="rate-btns">'
     +     '<button type="button" class="rate-btn' + (cs.rating === 'good' ? ' on' : '') + '" data-r="good">已稳（记得）</button>'
     +     '<button type="button" class="rate-btn' + (cs.rating === 'vague' ? ' on' : '') + '" data-r="vague">模糊（复看）</button>'
@@ -966,10 +1709,60 @@ function renderCardStage(inner, idx) {
 
   groupFigs(document.getElementById('cardFrontBody'));
 
+  var bRelKp = document.getElementById('btnToggleRelKp');
+  var relPanel = document.getElementById('kpRelPanel');
+  if (bRelKp && relPanel) {
+    bRelKp.onclick = function() {
+      var nextOpen = relPanel.hasAttribute('hidden');
+      KP_REL_OPEN_MAP[c.id] = nextOpen;
+      if (nextOpen) relPanel.removeAttribute('hidden');
+      else relPanel.setAttribute('hidden', '');
+      bRelKp.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      bRelKp.textContent = nextOpen ? '收起关联 ▴' : '关联知识点 ▾';
+    };
+  }
+
+  var preEl = document.getElementById('polyaPreCard');
+  if (preEl) {
+    preEl.addEventListener('toggle', function() {
+      var nowOpen = preEl.hasAttribute('open');
+      PRE_OPEN_MAP[c.id] = nowOpen;
+      var lbl = document.getElementById('polyaPreToggleLbl');
+      if (lbl) lbl.textContent = nowOpen ? '收起 ▴' : '展开 ▾';
+    });
+  }
+
   var bPrev = document.getElementById('btnPrevCard');
   var bNext = document.getElementById('btnNextCard');
   if (bPrev && prevIdx !== null) bPrev.onclick = function() { openCard(prevIdx); };
   if (bNext && nextIdx !== null) bNext.onclick = function() { openCard(nextIdx); };
+
+  function softSyncRightTutor(revealAll) {
+    var steps = getPolyaSteps(c);
+    if (steps.length < 2) return;
+    if (cs.stageIdx === 0 && steps[0].stage === 'S1' && typeof cs.stepPicks[0] !== 'number') {
+      var targetIdx = revealAll && steps[steps.length - 1].stage === 'S4'
+        ? (steps.length - 1)
+        : Math.min(1, steps.length - 1);
+      cs.stageIdx = targetIdx;
+      cs.polyaStage = steps[targetIdx].stage;
+      cs.softSyncMsg = revealAll
+        ? ('已展开中栏推导，下面直接看「' + (STAGE_FULL[cs.polyaStage] || '下一步') + '」（点上方步骤可随时回看第 1 步）')
+        : ('已打开中栏推导，下面接着看「' + (STAGE_FULL[cs.polyaStage] || '下一步') + '」（点上方步骤可随时回看第 1 步）');
+      saveState();
+      renderTutorSide(c);
+    }
+  }
+
+  var bManualUnlock = document.getElementById('btnManualUnlockGate');
+  if (bManualUnlock) bManualUnlock.onclick = function() {
+    cs.gateUnlocked = true;
+    cs.gateUnlockReason = 'manual';
+    if (cs.n < 1) cs.n = 1;
+    saveState();
+    renderCardStage(inner, idx);
+    softSyncRightTutor(false);
+  };
 
   var bRevNext = document.getElementById('btnRevealNext');
   var bRevAll = document.getElementById('btnRevealAll');
@@ -978,17 +1771,46 @@ function renderCardStage(inner, idx) {
     cs.n = Math.min(blocks.length, cs.n + 1);
     saveState();
     renderCardStage(inner, idx);
+    softSyncRightTutor(false);
   };
   if (bRevAll) bRevAll.onclick = function() {
     cs.n = blocks.length;
     saveState();
     renderCardStage(inner, idx);
+    softSyncRightTutor(true);
   };
   if (bRevReset) bRevReset.onclick = function() {
     cs.n = 0;
+    cs.gateUnlocked = false;
+    cs.gateUnlockReason = '';
+    cs.scoringCompared = false;
+    if (cs.softSyncMsg && Object.keys(cs.stepPicks).length === 0) {
+      var steps0 = getPolyaSteps(c);
+      cs.stageIdx = 0;
+      cs.polyaStage = steps0[0] ? steps0[0].stage : 'S1';
+    }
+    cs.softSyncMsg = '';
     saveState();
     renderCardStage(inner, idx);
+    renderTutorSide(c);
   };
+
+  inner.querySelectorAll('[data-compare-scoring]').forEach(function(btn) {
+    btn.onclick = function() {
+      cs.scoringCompared = true;
+      saveState();
+      renderCardStage(inner, idx);
+    };
+  });
+
+  inner.querySelectorAll('[data-critique-idx]').forEach(function(btn) {
+    btn.onclick = function() {
+      cs.critiquePick = Number(btn.getAttribute('data-critique-idx'));
+      cs.critiqueOpen = true;
+      saveState();
+      renderCardStage(inner, idx);
+    };
+  });
 
   inner.querySelectorAll('.rate-btn').forEach(function(btn) {
     btn.onclick = function() {
@@ -1020,129 +1842,333 @@ function groupFigs(root) {
   flush();
 }
 
-/* ==================== RIGHT FIXED GAUSS TEACHER TUTOR ==================== */
+/* ==================== 3-LEVEL STUCK FALLBACK BUILDER (L1 -> L2 -> L3) ==================== */
+function buildStuckFallbackContent(c, level) {
+  var lvl = Math.max(1, Math.min(3, level || 1));
+  if (!c) {
+    if (lvl === 1) {
+      return {
+        lvl: 1, title: '第 1 级提示 · 梳理条件',
+        body: '先别急着算数值：挑一道左侧题目，圈出题干全部已知条件，检查还有哪一条垂直、中点或对称隐含条件没用上。'
+      };
+    }
+    if (lvl === 2) {
+      return {
+        lvl: 2, title: '第 2 级提示 · 先退回二维看',
+        body: '三维图形一时无从下手时，先退回二维平面（如只看底面三角形、单个侧面或 `yOz` 投影截面）把边长与垂线理顺。'
+      };
+    }
+    return {
+      lvl: 3, title: '第 3 级提示 · 最小起手示范（不直接给答案）',
+      body: '先在草稿纸上只写 1 行：定所求目标量范围（如线面角 `[0, π/2]`）＋ 标出原点或公共棱中点，其余求解留给你自己推进。'
+    };
+  }
+  var ts = c.thinking_scaffold || {};
+  var s1 = ts.polya_s1_understand || {};
+  var s2 = ts.polya_s2_plan || {};
+  if (lvl === 1) {
+    var conds = (s1.given_conditions || []).map(function(g) { return g.id + '：' + g.text; }).join('；');
+    var impls = (s1.implicit_conditions || []).join('；');
+    return {
+      lvl: 1,
+      title: '第 1 级提示 · 核对没用上的条件',
+      body: '先核对题干条件是否已全部派上用场：\n'
+        + '• 已知条件：' + (conds || ts.condition_anchors || '') + '\n'
+        + '• 易被忽略的隐含条件：' + (impls || ts.boundary_rule || '') + '\n'
+        + '看看哪一条已知条件或隐含关系还没用上，它能直接推出哪条垂直、平行或对称？'
+    };
+  }
+  if (lvl === 2) {
+    return {
+      lvl: 2,
+      title: '第 2 级提示 · 先看一道更简化的前置题',
+      body: '我们把原题先拆成一道更轻的前置小题：\n'
+        + '• 简化小题：' + (s2.related_problem || ts.stuck_fallback || '') + '\n'
+        + '先把这个小问题想通，再顺势接回原题目标「' + (s1.target || c.short_title) + '」。'
+    };
+  }
+  var aux = s2.auxiliary_element || {};
+  var vk0 = (s1.visual_keypoints && s1.visual_keypoints[0]) ? s1.visual_keypoints[0] : '';
+  return {
+    lvl: 3,
+    title: '第 3 级提示 · 最小起手示范（不直接给答案）',
+    body: '我帮你迈出最开头的 1 个具体动作，后面求解与验算仍然交给你：\n'
+      + '• 第 1 步起手：引入 **' + (aux.item || '核心辅助元素') + '**（作用：' + (aux.why || ts.entry_focus || '') + '）\n'
+      + (vk0 ? ('• 图上先标这一处：' + vk0 + '\n') : '')
+      + '先按这一步在草稿纸上写出第一行关系式，然后回到上方选项试着选出你的判断。'
+  };
+}
+
+/* ==================== RIGHT FIXED GAUSS TEACHER TUTOR (v9.2) ==================== */
 function buildCardContextText(c) {
   if (!c) {
-    return '当前处于起点总览页：人教 B 版选择性必修第一册第一章《空间向量与立体几何》，共 35 张错题卡（solve 23 / pick 3 / link 2 / family 4 / transfer 3）。';
+    return '当前处于起点总览页：人教 B 版选择性必修第一册第一章《空间向量与立体几何》（v9.2 微摩擦渐隐版，schema_version=9.2），共 35 张错题卡（solve 23 / pick 3 / link 2 / family 4 / transfer 3）。';
   }
+  var cs = getCardState(c);
+  var steps = getPolyaSteps(c);
   var kp = c.kp || {}, p = kp.primary || {};
   var rels = (kp.related || []).map(function(r) { return r.type + '：' + r.title; }).join('；');
   var segsText = (c.back && c.back.segs ? c.back.segs : []).map(function(sg, i) {
     return '步骤' + (i + 1) + '【' + sg.h + '】：' + stripHtml(sg.t);
   }).join('\n');
   var tc = c.tutor_context || {};
+  var ts = c.thinking_scaffold || {};
+  var s1 = ts.polya_s1_understand || {};
+  var s2 = ts.polya_s2_plan || {};
+  var s4 = ts.polya_s4_look_back || {};
+  var givenList = (s1.given_conditions || []).map(function(g) { return g.id + ':' + g.text; }).join('；');
+  var covList = (s2.condition_coverage || []).join('；');
+  var visList = (s1.visual_keypoints || []).join('；');
+  var altList = (s2.alt_routes || []).join('；');
+  var b0 = (c.block && c.block[0]) ? c.block[0] : '';
+  var streak = (b0 && STATE.blockStreak && STATE.blockStreak[b0]) ? STATE.blockStreak[b0] : 0;
+  var frictionGateOpen = !isSolutionGated(c);
+  var fadingActive = isFadingActive(c);
+  var scoringOpen = isScoringUnlocked(c);
+  var critiqueCtx = '无内置错解判读组件';
+  if (c.critique_probe) {
+    var cp = c.critique_probe;
+    var cpStatus = typeof cs.critiquePick === 'number'
+      ? ((cp.options[cs.critiquePick] && cp.options[cs.critiquePick].ok) ? '已答对' : '已作答待复核')
+      : '尚未作答';
+    critiqueCtx = (cp.title || '') + '｜片段：' + (cp.snippet || '') + '｜正向判据：' + (cp.criterion || '') + '｜作答状态：' + cpStatus;
+  }
+
   return [
-    '当前卡片：' + (c.title || c.id) + '（类型：' + (c.mode || 'solve') + '）',
+    '=== 实时辅导状态（v9.2 状态机注入）===',
+    '- schema_version=' + (ts.schema_version || '9.2') + '｜discipline_key=' + (ts.discipline_key || 'math'),
+    '- frictionGateOpen=' + String(frictionGateOpen) + '｜scoringCompared=' + String(scoringOpen),
+    '- fadingActive=' + String(fadingActive) + '（主组块「' + b0 + '」blockStreak=' + streak + '）',
+    '- critique_probe 上下文：' + critiqueCtx,
+    '- 当前卡型 mode：' + (c.mode || 'solve'),
+    '- 当前波利亚阶段 polyaStage：' + cs.polyaStage + '（第 ' + (cs.stageIdx + 1) + ' / ' + steps.length + ' 步）',
+    '- 连续卡壳次数 stuckStreak：' + cs.stuckStreak + '｜当前退半步降阶层级：L' + cs.fallbackLevel,
+    '- 显性条件 [Ck]：' + givenList,
+    '- 隐含条件：' + (s1.implicit_conditions || []).join('；'),
+    '- 条件消费映射（核查未消费 Ck）：' + covList,
+    '- 图形视觉关键点（visual_keypoints）：' + visList,
+    '- 合法替代路线（alt_routes）：' + altList,
+    '- 10 秒换法自检（self_check）：' + (s4.self_check || ''),
+    '- 第二独立路径（alt_method）：' + (s4.alt_method || ''),
+    '=== 当前卡片完整档案 ===',
+    '当前卡片：' + (c.title || c.id),
     '教材知识点 KP：' + (p.section || '') + ' ' + (p.title || '') + (rels ? '｜关联：' + rels : ''),
     '策略组块：' + (c.block || []).join('、'),
     '完整题干：\n' + stripHtml(c.front),
-    '卡片原有分步精解（仅供教师核验与拆步引导，严禁直接甩出终值剧透）：\n' + segsText,
-    '精讲逻辑要点：',
-    '- 一语破的：' + (tc.key_insight || ''),
-    '- 题干条件提取：' + (tc.conditions || ''),
-    '- 路径规划：' + (tc.route || ''),
-    '- ' + (tc.error_point || ''),
-    '- ' + (tc.criterion || ''),
-    '- 变式复盘：' + (tc.variant || '')
+    'S1 目标未知量：' + (s1.target || ''),
+    'S2 盯目标倒推：' + (s2.backward_anchor || ''),
+    'S2 辅助元素：' + ((s2.auxiliary_element && s2.auxiliary_element.item) || '') + '（' + ((s2.auxiliary_element && s2.auxiliary_element.why) || '') + '）',
+    'S2 降维简题：' + (s2.related_problem || ''),
+    '阅卷采分锚点：' + (ts.scoring_anchor || ''),
+    '不简化边界约束：' + (ts.boundary_rule || ''),
+    '卡片原有分步精解（仅供教师内部核验与拆步引导，严禁直接甩出终值剧透）：\n' + segsText,
+    '精讲逻辑要点：' + (tc.key_insight || '') + '｜' + (tc.error_point || '') + '｜' + (tc.criterion || '')
   ].join('\n');
 }
 
 function buildTutorPrompt(c) {
   return [
-    '你是「数学老师-高斯老师（逻辑基石）」，专长高中数学空间向量与立体几何教学。严禁串角为其他学科老师。',
-    '核心教学流程：提取条件 → 定位模型 → 路径规划 → 变式复盘。',
-    '推理纪律：',
-    '1) 每次推理必须写清所用题干条件、等价变形依据与成立范围（如异面直线角 (0, π/2]、线面角 [0, π/2]、二面角 [0, π] 需看图判锐钝、线段参数 λ ∈ [0,1]）；',
-    '2) 绝不直接剧透最终答案或最终选项字母：每次只推进 1 个小台阶，基于当前卡原有分步解析做拆解、追问或变式拓展，结尾用温柔邀请式提问给 2-3 个短选项；',
-    '3) 温柔循循善诱：先肯定学生说对的片段，只谈题目不评判学生本人，禁止使用说教、催促或轻视词，正面讲清「易错点＋正向判据」；',
-    '4) 输出不使用复杂原始 Markdown 符号，直接用清晰中文与 Unicode 数学符号（如 →AB、cosθ、sinθ、|a·n|/|n|、⊥、∥）表达。',
-    '--- 当前伴读卡片完整上下文 ---',
+    '你是「数学老师-高斯老师（逻辑基石）」，正在运行 SmartNote v9.2（schema_version=9.2 · 波利亚四拍 × 刻意留白微摩擦 × Phase 2 渐隐脚手架 × 错解判读）在线伴读模式。严禁串角为其他学科老师。',
+    '【四大 v9.1/v9.2 智能体治理硬指令】',
+    '1) 拒答重定向（SocraticLM）：学生直接索要答案或选项字母时，温和拒绝并立刻拉回当前 polyaStage 的下一个最小推进问（附 2–3 个单行短选项），绝不甩终值；',
+    '2) 多路径兼容（Khanmigo）：仔细读入 alt_routes 与 alt_method；若学生提出不同但合法的切入点（如几何法 ↔ 向量法、等体积法、射影面积法），必须先肯定其合法性并顺着他的路线推进，严禁强行拗回唯一标准路；',
+    '3) 图形视觉锚定（MathVerse / ME2）：含图或空间构型题目，每次提问与点拨都必须显式点名 visual_keypoints 里的具体点、线、角、垂足或坐标轴；',
+    '4) 报数自动切 S4 自检：当学生给出中间结果、最终数值或选项字母时，不冷冰冰直接判对错，优先按 self_check 引导其做 10 秒换法/特值/图形锐钝自检，再确认并引向变式迁移。',
+    '【v9.2 微摩擦、渐隐与错解判读动态适配】',
+    '• 当 frictionGateOpen=false 时，尊重中栏推导门控留白，只引导学生完成当前 S1/S2 审题与桥梁判断，切勿剧透推导步骤；',
+    '• 当 fadingActive=true 时，说明学生同主组块已独立连稳 ≥2 题，减少 S1 保姆式起手提示，直接邀请学生自主说出桥梁或跨入 S2/S4 自检；',
+    '• 若本卡附带 critique_probe 上下文，可结合匿名失误片段引导学生说出违背了哪条成立条件/边界判据，强化正向判据。',
+    '【七星解析与对话五条硬边界】',
+    '• 证据锚定禁止空推（引用题干 Ck，不脑补未给垂直/中点假设）；术语洁癖与逻辑围栏；简洁但不简化（写全成立条件与定义域）；结论边界双防；情感缓冲反馈（先肯定说对的片段，再点明哪条条件或边界分岔，绝不评判学生本人）。',
+    '• 卡壳时遵循 3 级退半步降阶：L1 唤醒未消费 Ck 与隐含条件 → L2 推送 related_problem 降维简题 → L3 仅给最小起手示范（绝不给终值）。',
+    '• 【前台说人话铁律】对学生回复时只用自然高中数学大白话，严禁在回复中出现任何教育学与工程术语（如波利亚、S1/S2/S3/S4、脚手架、渐隐、微摩擦、组块、全消费、采分锚点、闭环、版本号等）。',
+    '--- 当前实时上下文与卡片档案 ---',
     buildCardContextText(c)
   ].join('\n');
+}
+
+function isGeoAuxCard(c) {
+  if (!c) return false;
+  var ts = c.thinking_scaffold || {};
+  var aux = (ts.polya_s2_plan && ts.polya_s2_plan.auxiliary_element) || {};
+  var raw = ((aux.item || '') + ' ' + (c.title || ''))
+    .replace(/无需[^，。；）)]*辅助线/g, '')
+    .replace(/不建系/g, '');
+  return /建系|坐标系|辅助线|中位线|射影线段|平移.*过|展平|对称截面|作高|斜高|两侧垂线|棱上双垂|折轴|三垂交点/.test(raw);
+}
+
+function getThirdS1S2Chip(c) {
+  if (isGeoAuxCard(c)) return '为什么这样建系或添辅助线？';
+  var ts = (c && c.thinking_scaffold) || {};
+  var aux = (ts.polya_s2_plan && ts.polya_s2_plan.auxiliary_element) || {};
+  var algBlob = (c ? (c.title || '') : '') + ' ' + (aux.item || '') + ' ' + (ts.boundary_rule || '');
+  if (/相反向量|减号|负号|拆差|符号|对称|抵消|投影|基底/.test(algBlob)) {
+    return '哪一步容易弄反符号？';
+  }
+  return '能换一种办法检查吗？';
+}
+
+function getDynamicChips(c) {
+  if (!c) {
+    return [
+      { text: '卡住了，给一点提示', stuck: true },
+      { text: '哪个条件还没用上？' },
+      { text: '这一页怎么用更高效？' }
+    ];
+  }
+  var cs = getCardState(c);
+  if (cs.polyaStage === 'S3' || cs.polyaStage === 'S4') {
+    return [
+      { text: '核对这一步依据' },
+      { text: '怎么 10 秒换法自检？' },
+      { text: '有第二种解法或变式吗？' }
+    ];
+  }
+  return [
+    { text: '卡住了，给一点提示', stuck: true },
+    { text: '哪个条件还没用上？' },
+    { text: getThirdS1S2Chip(c) }
+  ];
 }
 
 function buildOfflineGaussReply(c, query) {
   var q = String(query || '').trim();
   if (!c) {
-    return '【数学老师-高斯老师 · 离线点拨】\n本页覆盖人教 B 版选必一第一章《空间向量与立体几何》全部 35 张卡。\n建议按左栏顺序，先从 solve 单题精讲挑一题点开，我会结合该题的完整题干、分步解析与易错判据，按「提取条件 → 定位模型 → 路径规划」陪你一步步推完。';
+    if (/退半步|卡住|提示|拆解/.test(q)) {
+      STATE._homeFallbackLevel = Math.min(3, (STATE._homeFallbackLevel || 0) + 1);
+      var hfb = buildStuckFallbackContent(null, STATE._homeFallbackLevel);
+      return '【高斯老师 · ' + hfb.title + '】\n' + hfb.body;
+    }
+    return '【高斯老师 · 离线伴读】\n本页包含人教 B 版选必一第一章《空间向量与立体几何》全部 35 题。\n在左侧选一道题，先跟着右侧一步步理清思路，再展开推导对照；同类型连续独立做顺 2 题后，第 3 题会自动收起审题提示。';
   }
+
+  var cs = getCardState(c);
   var tc = c.tutor_context || {};
+  var ts = c.thinking_scaffold || {};
+  var s1 = ts.polya_s1_understand || {};
+  var s2 = ts.polya_s2_plan || {};
+  var s3 = ts.polya_s3_carry_out || {};
+  var s4 = ts.polya_s4_look_back || {};
   var segs = (c.back && c.back.segs) ? c.back.segs : [];
-  var kp = (c.kp && c.kp.primary) ? (c.kp.primary.section + ' ' + c.kp.primary.title) : '';
-  var blocksStr = (c.block || []).join('、');
 
-  /* 1. 问第一步 / 条件提取 / 怎么开始 */
-  if (/第一步|条件|提取|起手|怎么开始|切入|思路/.test(q)) {
-    var firstSeg = segs[0] ? ('原解析第 1 步标题提示：「' + segs[0].h + '」——' + stripHtml(segs[0].t).slice(0, 90) + '…') : '';
-    return '【数学老师-高斯老师 · 提取条件与路径规划】\n'
-      + '1. 先提取条件：' + (tc.conditions || stripHtml(c.front).slice(0, 80)) + '\n'
-      + '2. 定位模型与组块：' + kp + '｜' + blocksStr + '\n'
-      + '3. 路径规划：' + (tc.route || tc.key_insight || '') + '\n'
-      + (firstSeg ? ('4. 衔接原解析：' + firstSeg + '\n') : '')
-      + '要不要先在草稿纸上把第 1 步的式子或垂线写出来，再对照中栏揭晓第 1 段？';
+  /* 0. SocraticLM 拒答重定向：直接要答案 */
+  if (/直接给答案|告诉我答案|选哪个|答案是多少|选[ABCD]吗/.test(q) && !/自检|验算/.test(q)) {
+    var steps = getPolyaSteps(c);
+    var cur = steps[cs.stageIdx] || steps[0];
+    return '【高斯老师 · 先不直接报答案】\n'
+      + '直接报答案会替你省掉最值钱的那一步思考，我们先一起过当前这一小步（' + (STAGE_FULL[cur.stage] || '理思路') + '）：\n'
+      + '• 聚焦问题：' + cur.q + '\n'
+      + '你可以点上方选项试一试，或者点「卡住了，给一点提示」让我先递一个小台阶。';
   }
 
-  /* 2. 问易错 / 算错 / 哪一步 / 失分 / 判据 */
-  if (/易错|算错|哪一步|错|失分|扣分|判据|检/.test(q)) {
-    var lastSeg = segs.length > 1 ? segs[segs.length - 1] : null;
-    var extra = lastSeg ? ('\n原解析复核提示（' + lastSeg.h + '）：' + stripHtml(lastSeg.t).slice(0, 95)) : '';
-    return '【数学老师-高斯老师 · 易错点与正向判据】\n'
-      + (tc.error_point || '易错点：注意核对向量方向、公式函数名与角的取值范围。') + '\n'
-      + (tc.criterion || '') + extra
-      + '\n你可以先拿这条正向判据回查自己的草稿，看看有没有对不上的地方？';
+  /* 1. 3 级卡壳降阶路由：卡住了，给一点提示 */
+  if (/退半步|卡住|提示|拆解|不会/.test(q)) {
+    cs.fallbackLevel = Math.min(3, (cs.fallbackLevel || 0) + 1);
+    saveState();
+    var fbObj = buildStuckFallbackContent(c, cs.fallbackLevel);
+    return '【高斯老师 · ' + fbObj.title + '（' + cs.fallbackLevel + '/3）】\n' + fbObj.body;
   }
 
-  /* 3. 问变式 / 迁移 / 换载体 / 拓展 */
-  if (/变式|迁移|载体|举一反三|换|延伸/.test(q)) {
-    var rels = (c.kp && c.kp.related ? c.kp.related : []).map(function(r) { return r.type + '·' + r.title; }).join('；');
-    return '【数学老师-高斯老师 · 变式复盘与迁移】\n'
-      + (tc.variant || '变式思考：保持核心组块不变，换一个几何体或更改一个方位条件再走一遍路径。') + '\n'
-      + '关联知识点边：' + (rels || kp) + '。\n'
-      + '建议做完本卡后，去左栏的 pick（方法判别）或 transfer（迁移变式）找同组块「' + blocksStr + '」的卡片实测一遍。';
+  /* 2. 动态芯片（S1/S2）：哪个条件还没用上？ */
+  if (/哪个条件|条件.*没用|条件消费|隐含条件/.test(q)) {
+    var cks = (s1.given_conditions || []).map(function(g) { return '• ' + g.id + '：' + g.text; }).join('\n');
+    var impls = (s1.implicit_conditions || []).map(function(x) { return '• ' + x; }).join('\n');
+    var vks = (s1.visual_keypoints || []).join('；');
+    return '【高斯老师 · 梳理已知与隐含条件】\n'
+      + '先逐条对照题干已知条件：\n' + cks + '\n'
+      + '再核查隐含条件：\n' + impls + '\n'
+      + (vks ? ('图上必标关键点：' + vks + '\n') : '')
+      + '回头看你的草稿：上面哪一条已知条件还没有写进你的关系式里？';
   }
 
-  /* 4. 问具体某一步或公式推导 */
+  /* 3. 动态芯片（S1/S2）：为什么这样建系或添辅助线？ */
+  if (/辅助元素|辅助线|建系|为什么要|起手|倒推/.test(q)) {
+    var aux = s2.auxiliary_element || {};
+    var alts = (s2.alt_routes || []).join('；');
+    return '【高斯老师 · 为什么这样起手】\n'
+      + '• 倒推思路：' + (s2.backward_anchor || ts.entry_focus || '') + '\n'
+      + '• 关键起手：**' + (aux.item || '') + '**\n'
+      + '• 作用说明：' + (aux.why || '') + '\n'
+      + (alts ? ('• 其他可行思路：' + alts + '\n') : '')
+      + '如果你心里有另一条合法切入点，也可以直接写出来，我们顺着你的路线一起推！';
+  }
+
+  /* 3b. 动态芯片（纯代数小题 S1/S2）：哪一步容易弄反符号？ */
+  if (/弄反符号|符号|正负/.test(q)) {
+    return '【高斯老师 · 符号与边界复核】\n'
+      + '• 成立条件与符号核对：' + (ts.boundary_rule || tc.criterion || '') + '\n'
+      + '• 起手思路提醒：' + (s2.backward_anchor || tc.key_insight || '') + '\n'
+      + '算完后顺手用 10 秒换法自检复核一遍方向和正负号，就能稳住不丢分。';
+  }
+
+  /* 4. 动态芯片（S3/S4）：核对这一步依据 */
+  if (/依据|算理|成立条件|压缩|边界|易错/.test(q)) {
+    var checks = (s3.step_checks || []).map(function(sc) {
+      return '• 第 ' + sc.step + ' 步依据：' + sc.basis + '\n  化简技巧：' + sc.compression_tip;
+    }).join('\n');
+    return '【高斯老师 · 核对每一步依据与边界】\n'
+      + (checks ? (checks + '\n') : '')
+      + '• 成立边界：' + (ts.boundary_rule || tc.criterion || '') + '\n'
+      + '• 得分要点：' + (ts.scoring_anchor || '');
+  }
+
+  /* 5. 动态芯片（S3/S4 及纯代数 S1/S2）：怎么 10 秒换法自检？ / 能换一种办法检查吗？ */
+  if (/自检|换法|验算|检验|核对结果|换一种办法|检查/.test(q)) {
+    return '【高斯老师 · 10 秒换法自检】\n'
+      + '• 换法自检动作：' + (s4.self_check || '') + '\n'
+      + '• 已知条件去向复核：' + ((s2.condition_coverage || []).join('；')) + '\n'
+      + '用不同视角花 10 秒查一遍，能挡住同法重算容易忽略的符号或范围盲区。';
+  }
+
+  /* 6. 动态芯片（S3/S4）：有第二种解法或变式吗？ */
+  if (/第二种|多解|替代|变式|迁移|另一/.test(q)) {
+    var tr = s4.transfer_recipe || {};
+    var alts2 = (s2.alt_routes || []).join('；');
+    return '【高斯老师 · 第二解法与变式练手】\n'
+      + '• 第二路径 / 交叉法：' + (s4.alt_method || alts2 || '') + '\n'
+      + (alts2 && s4.alt_method !== alts2 ? ('• 其他合法思路：' + alts2 + '\n') : '')
+      + '• 变式练手（' + (tr.operator || '') + ' · 核心不变「' + (tr.invariant_core || '') + '」）：' + (tr.seed || tc.variant || '') + '\n'
+      + '保持核心方法不变、换一个外壳自己练一遍，才算真正掌握。';
+  }
+
+  /* 7. 报数自动切 S4 自检（如学生输入数值或选项字母试探） */
+  if (/^(我算|结果|答案|选|是)?\s*([−\-]?\d+(\/\d+)?|√\d+|π\/\d+|[ABCD])\s*[？?。!！]?$/i.test(q) || /我算出|算出来是/.test(q)) {
+    return '【高斯老师 · 先做 10 秒换法自检】\n'
+      + '先别急着对标准答案，这是练成考场自检习惯最好的时机！拿你手上的结果过一遍 10 秒换法自检：\n'
+      + '• 自检动作：' + (s4.self_check || '') + '\n'
+      + '• 边界复核：' + (ts.boundary_rule || tc.criterion || '') + '\n'
+      + '自检通过后，可以点中栏展开对应段落核对，顺手看看有没有第二条更短的路。';
+  }
+
+  /* 8. 问具体某一步或得分要点 */
+  if (/采分|阅卷|步骤分|得分/.test(q)) {
+    return '【高斯老师 · 得分要点】\n'
+      + '• 关键过程分步骤：' + (ts.scoring_anchor || '') + '\n'
+      + '• 已知条件去向核对：' + ((s2.condition_coverage || []).join('；'));
+  }
+
   var stepMatch = q.match(/第\s*([1-6一二三四五六])\s*[步段]/);
-  if (stepMatch || /步骤|推导|解析|公式|法向量|建系|坐标|投影|余弦|正弦|距离/.test(q)) {
+  if (stepMatch) {
     var cnMap = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
-    var idxHit = -1;
-    if (stepMatch) {
-      var rawN = stepMatch[1];
-      idxHit = (cnMap[rawN] || Number(rawN)) - 1;
-    } else {
-      for (var i = 0; i < segs.length; i++) {
-        var comb = segs[i].h + ' ' + stripHtml(segs[i].t);
-        if ((q.indexOf('法向量') >= 0 && comb.indexOf('法向量') >= 0) ||
-            (q.indexOf('建系') >= 0 && comb.indexOf('建系') >= 0) ||
-            (q.indexOf('坐标') >= 0 && comb.indexOf('坐标') >= 0) ||
-            (q.indexOf('投影') >= 0 && comb.indexOf('投影') >= 0) ||
-            (q.indexOf('距离') >= 0 && comb.indexOf('距离') >= 0)) {
-          idxHit = i; break;
-        }
-      }
-    }
+    var idxHit = (cnMap[stepMatch[1]] || Number(stepMatch[1])) - 1;
     if (idxHit >= 0 && idxHit < segs.length) {
-      return '【数学老师-高斯老师 · 按原解析拆步点拨】\n'
-        + '对应步骤【' + segs[idxHit].h + '】：\n'
-        + stripHtml(segs[idxHit].t) + '\n\n'
-        + '核对依据：' + (tc.criterion || tc.key_insight || '')
-        + '\n这一步的等价变形看顺了吗？要不要接着往下一段走？';
+      return '【高斯老师 · 拆步点拨】\n'
+        + '步骤【' + segs[idxHit].h + '】：\n'
+        + stripHtml(segs[idxHit].t) + '\n'
+        + '成立边界：' + (ts.boundary_rule || tc.criterion || '');
     }
-    var outline = segs.map(function(s, k) { return (k + 1) + '. ' + s.h; }).join(' → ');
-    return '【数学老师-高斯老师 · 原解析步骤脉络】\n'
-      + '本题分步骨架：' + outline + '。\n'
-      + '核心逻辑：' + (tc.key_insight || '') + '\n'
-      + '可以直接告诉我你卡在“第几步”（例如输入“第 2 步”），我把这一步的推导依据拆细给你看。';
   }
 
-  /* 5. 默认综合引导 */
-  var segHeads = segs.map(function(s) { return s.h; }).join(' / ');
-  return '【数学老师-高斯老师 · 离线伴读】\n'
-    + '当前伴读：' + (c.short_title || c.title) + '（' + blocksStr + '）\n'
-    + '核心逻辑：' + (tc.key_insight || '') + '\n'
-    + '解题脉络：' + segHeads + '\n'
-    + (tc.criterion || '') + '\n'
-    + '你可以点上面的快捷追问，或输入“第 1 步 / 第 2 步”查看对应拆解；点右上角「设置」填入模型接口即可一键切换在线大模型实时问答。';
+  /* 9. 默认综合引导 */
+  return '【高斯老师 · 离线伴读】\n'
+    + '当前题目：' + (c.short_title || c.title) + '（当前：' + (STAGE_FULL[cs.polyaStage] || '理思路') + '）\n'
+    + '• 求什么：' + (s1.target || '') + '\n'
+    + '• 倒推思路：' + (s2.backward_anchor || tc.key_insight || '') + '\n'
+    + '可以点击上方快捷问题（如「卡住了，给一点提示」「怎么 10 秒换法自检？」），或点右上角「设置」接入在线大模型自由追问。';
+}
+
+function getChatKey(c) {
+  return c ? c.id : '__HOME__';
 }
 
 function renderTutorSide(c) {
@@ -1155,29 +2181,122 @@ function renderTutorSide(c) {
 
   var nodeLabel = c
     ? ((c.short_title || c.title) + ' ｜ ' + (c.block || []).slice(0, 2).join(' · '))
-    : '第一章空间向量与立体几何 · 起点总览';
+    : '第一章 · 空间向量与立体几何';
 
-  var guide = (c && c.gauss_guide) ? c.gauss_guide : HOME_GUIDE;
-  var pickedIdx = c ? getCardState(c).tutorPick : STATE._homePick;
+  var steps = getPolyaSteps(c);
+  var cs = c ? getCardState(c) : null;
+  var stageIdx = cs ? cs.stageIdx : 0;
+  var curStep = steps[stageIdx] || steps[0];
+  if (cs) {
+    cs.polyaStage = curStep.stage || 'S1';
+  }
 
-  var optsHtml = (guide.options || []).map(function(o, i) {
+  var pickedIdx = cs ? cs.stepPicks[stageIdx] : STATE._homePick;
+  var sePickedIdx = cs ? cs.sePicks[stageIdx] : STATE._homeSePick;
+  var fallbackLevel = cs ? cs.fallbackLevel : STATE._homeFallbackLevel;
+
+  /* Minimal stage dots bar */
+  var dotsBarHtml = '';
+  if (c && steps.length > 1) {
+    var dots = steps.map(function(st, i) {
+      var done = typeof cs.stepPicks[i] === 'number' && st.options[cs.stepPicks[i]] && st.options[cs.stepPicks[i]].ok;
+      var cls = i === stageIdx ? ' active' : (done ? ' done' : '');
+      var num = CIRCLED[i] || (i + 1);
+      var shortLbl = STAGE_SHORT[st.stage] || st.stage;
+      return '<button type="button" class="polya-dot-btn' + cls + '" data-stage-dot="' + i + '">'
+        + num + ' ' + esc(shortLbl) + (done ? ' ✓' : '') + '</button>';
+    }).join('<span class="polya-dot-sep">·</span>');
+    dotsBarHtml = '<div class="polya-dots-bar" id="polyaDotsBar">' + dots + '</div>';
+  }
+
+  var softSyncHtml = (cs && cs.softSyncMsg)
+    ? '<div class="soft-sync-bar" id="softSyncBar">' + esc(cs.softSyncMsg) + '</div>'
+    : '';
+
+  var optsHtml = (curStep.options || []).map(function(o, i) {
     var pickedCls = pickedIdx === i ? ' picked' : '';
+    var txt = o.text != null ? o.text : (o.label || '');
     return '<button type="button" class="t-opt-btn' + pickedCls + '" data-goidx="' + i + '">'
-      + String.fromCharCode(65 + i) + '. ' + formatRich(o.text)
+      + String.fromCharCode(65 + i) + '. ' + formatRich(txt)
       + '</button>';
   }).join('');
 
-  var replyCls = '';
-  var replyHtml = '';
-  if (typeof pickedIdx === 'number' && guide.options && guide.options[pickedIdx]) {
-    var chosen = guide.options[pickedIdx];
-    replyCls = ' show' + (chosen.ok ? '' : ' warn');
-    replyHtml = formatRich('【数学老师-高斯老师】' + chosen.fb);
+  var chosen = (typeof pickedIdx === 'number' && curStep.options && curStep.options[pickedIdx])
+    ? curStep.options[pickedIdx] : null;
+  var replyCls = chosen ? (' show' + (chosen.ok ? '' : ' warn')) : '';
+  var replyHtml = chosen ? formatRich('【高斯老师】' + chosen.fb) : '';
+
+  /* Self-Explain 2-choice micro confirmation (expands when current option is correct) */
+  var seHtml = '';
+  if (chosen && chosen.ok && curStep.self_explain) {
+    var se = curStep.self_explain;
+    var seBtns = (se.choices || []).map(function(ch, ci) {
+      var pCls = sePickedIdx === ci ? ' picked' : '';
+      return '<button type="button" class="se-choice-btn' + pCls + '" data-seidx="' + ci + '">'
+        + (ci + 1) + '. ' + formatRich(ch) + '</button>';
+    }).join('');
+    var seReplyCls = '';
+    var seReplyTxt = '';
+    if (typeof sePickedIdx === 'number') {
+      var seOk = sePickedIdx === se.answer;
+      seReplyCls = ' show' + (seOk ? '' : ' warn');
+      seReplyTxt = seOk
+        ? formatRich('✓ 理由准确：' + se.fb)
+        : formatRich('再核对这一条依据：' + se.fb);
+    }
+    seHtml = '<div class="se-box" id="selfExplainBox">'
+      + '<div class="se-q">' + formatRich(se.prompt) + '</div>'
+      + '<div class="se-choices">' + seBtns + '</div>'
+      + '<div class="se-reply' + seReplyCls + '" id="seReply">' + seReplyTxt + '</div>'
+      + '</div>';
   }
+
+  /* Step advancement / completion actions */
+  var stepActionsHtml = '';
+  if (c && chosen && chosen.ok) {
+    if (stageIdx < steps.length - 1) {
+      var nextStage = steps[stageIdx + 1];
+      stepActionsHtml = '<div class="step-actions">'
+        + '<span style="font-size:11.6px;color:var(--muted);">下一步：' + esc(STAGE_FULL[nextStage.stage] || '继续推进') + '</span>'
+        + '<button type="button" class="primary-btn" id="btnPolyaNextStep" style="padding:5px 12px;font-size:12.2px;">下一步 →</button>'
+        + '</div>';
+    } else {
+      stepActionsHtml = '<div class="step-actions">'
+        + '<span class="step-done-badge" id="polyaDoneBadge">本题思路已理顺 ✓</span>'
+        + '<button type="button" class="ghost-btn" id="btnPolyaRestart" style="padding:4px 9px;font-size:11.6px;">再练一遍</button>'
+        + '</div>';
+    }
+  }
+
+  /* 3-Level Stuck Fallback Box */
+  var stuckBoxHtml = '';
+  if (fallbackLevel > 0) {
+    var fb = buildStuckFallbackContent(c, fallbackLevel);
+    var escalateBtn = fallbackLevel < 3
+      ? '<button type="button" class="ghost-btn" id="btnEscalateFallback" style="padding:3px 9px;font-size:11.4px;border-color:#c4b5fd;color:var(--purple);">再给一点提示（' + (fallbackLevel + 1) + '/3）</button>'
+      : '<span style="font-size:11.2px;color:#6d28d9;">已给出起手示范（不直接给答案）</span>';
+    stuckBoxHtml = '<div class="stuck-box" id="stuckRouteBox">'
+      + '<div class="stuck-hd"><span>' + esc(fb.title) + '</span><span class="stuck-lvl-pill">提示 ' + fb.lvl + ' / 3</span></div>'
+      + '<div>' + formatRich(fb.body) + '</div>'
+      + '<div class="stuck-foot"><span style="font-size:11.2px;color:var(--muted);">分步提示</span>' + escalateBtn + '</div>'
+      + '</div>';
+  }
+
+  /* Dynamic quick chips based on current polyaStage */
+  var chips = getDynamicChips(c);
+  var chipsHtml = chips.map(function(ch) {
+    var cls = ch.stuck ? 'ai-chip ai-chip-stuck' : 'ai-chip';
+    return '<button type="button" class="' + cls + '" data-ask="' + esc(ch.text) + '"'
+      + (ch.stuck ? ' data-stuck-chip="1"' : '') + '>' + esc(ch.text) + '</button>';
+  }).join('');
+
+  var secStageLbl = c
+    ? ('跟着高斯老师想思路 · ' + (STAGE_FULL[curStep.stage] || '理思路'))
+    : '跟着高斯老师热身';
 
   side.innerHTML = ''
     + '<div class="tutor-head">'
-    +   '<div class="tutor-head-title"><span class="tutor-head-dot"></span><span>数学老师-高斯老师</span></div>'
+    +   '<div class="tutor-head-title"><span class="tutor-head-dot"></span><span>高斯老师</span></div>'
     +   '<div class="tutor-head-tools">'
     +     '<button type="button" class="mode-pill' + (online ? ' online' : '') + '" id="btnToggleAiMode" title="点击一键切换离线精编与在线大模型">' + esc(modeLabel) + '</button>'
     +     '<button type="button" class="ghost-btn" id="btnToggleAiCfg" style="padding:3px 8px;font-size:11.5px;">设置</button>'
@@ -1192,32 +2311,38 @@ function renderTutorSide(c) {
     +     '<button type="button" class="primary-btn" id="btnSaveAiCfg" style="padding:4px 11px;font-size:12px;">保存配置</button>'
     +   '</div>'
     + '</div>'
-    + '<div class="tutor-topic-bar" title="' + esc(nodeLabel) + '">当前伴读：' + esc(nodeLabel) + '</div>'
+    + '<div class="tutor-topic-bar" title="' + esc(nodeLabel) + '">当前题目：' + esc(nodeLabel) + '</div>'
+    + dotsBarHtml
     + '<div class="tutor-scroll" id="tutorScroll">'
+    +   softSyncHtml
     +   '<div>'
-    +     '<div class="tutor-sec-lbl">逻辑基石 · 点选思辨（不直接剧透答案）</div>'
+    +     '<div class="tutor-sec-lbl"><span>' + esc(secStageLbl) + '</span><span>' + (stageIdx + 1) + ' / ' + steps.length + '</span></div>'
     +     '<div class="guide-box">'
-    +       '<div class="guide-box-q">' + formatRich(guide.q) + '</div>'
+    +       '<div class="guide-box-q">' + formatRich(curStep.q) + '</div>'
     +       '<div class="t-opt-stack">' + optsHtml + '</div>'
     +       '<div class="t-opt-reply' + replyCls + '" id="tutorGuideReply">' + replyHtml + '</div>'
+    +       seHtml
+    +       stepActionsHtml
+    +       stuckBoxHtml
     +     '</div>'
     +   '</div>'
     +   '<div class="ai-divider">'
-    +     '<div class="tutor-sec-lbl">向高斯老师继续追问</div>'
-    +     '<div class="ai-chips">'
-    +       '<button type="button" class="ai-chip" data-ask="这题第一步条件怎么提取？">这题第一步条件怎么提取？</button>'
-    +       '<button type="button" class="ai-chip" data-ask="这题最容易算错哪一步？">这题最容易算错哪一步？</button>'
-    +       '<button type="button" class="ai-chip" data-ask="换个载体怎么做变式迁移？">换个载体怎么做变式迁移？</button>'
-    +     '</div>'
+    +     '<div class="tutor-sec-lbl"><span>向高斯老师继续追问</span><span style="font-weight:500;color:var(--muted);">' + (c ? ('第 ' + (stageIdx + 1) + ' 步 · ' + esc(STAGE_SHORT[curStep.stage] || '审题')) : '随时提问') + '</span></div>'
+    +     '<div class="ai-chips" id="dynamicAiChips">' + chipsHtml + '</div>'
     +     '<div class="ai-log" id="aiLog"></div>'
     +   '</div>'
     + '</div>'
     + '<div class="tutor-foot">'
     +   '<div class="ai-input-row">'
-    +     '<input id="aiInput" placeholder="输入关于空间向量或本题的疑问（回车提问）">'
+    +     '<input id="aiInput" placeholder="输入疑问或你算出的结果，发给高斯老师">'
     +     '<button type="button" class="primary-btn" id="btnSendAi" style="padding:6px 13px;font-size:13px;">提问</button>'
     +   '</div>'
     + '</div>';
+
+  /* Restore per-card in-memory chat messages */
+  var logEl = document.getElementById('aiLog');
+  var savedMsgs = CHAT_LOGS[getChatKey(c)] || [];
+  savedMsgs.forEach(function(m) { appendAiMsg(logEl, m.role, m.text); });
 
   function syncInputs() {
     var curCfg = loadAiCfg();
@@ -1261,23 +2386,128 @@ function renderTutorSide(c) {
     renderTutorSide(c);
   };
 
+  /* Stage dots navigation */
+  side.querySelectorAll('[data-stage-dot]').forEach(function(dotBtn) {
+    dotBtn.onclick = function() {
+      if (!cs) return;
+      var nextIdx = Number(dotBtn.getAttribute('data-stage-dot'));
+      cs.stageIdx = nextIdx;
+      cs.polyaStage = steps[nextIdx].stage;
+      cs.softSyncMsg = '';
+      saveState();
+      renderTutorSide(c);
+    };
+  });
+
+  /* Option pick handler + stuckStreak >= 2 auto-escalation + v9.2 micro-friction unlock & blockStreak */
   side.querySelectorAll('[data-goidx]').forEach(function(btn) {
     btn.onclick = function() {
       var i = Number(btn.getAttribute('data-goidx'));
-      if (c) {
-        getCardState(c).tutorPick = i;
+      var ch = curStep.options[i];
+      var centerChanged = false;
+      if (cs) {
+        cs.stepPicks[stageIdx] = i;
+        if (ch && ch.ok) {
+          cs.stuckStreak = 0;
+          if (curStep.stage === 'S1' || curStep.stage === 'S2') {
+            if (!cs.gateUnlocked) {
+              cs.gateUnlocked = true;
+              cs.gateUnlockReason = 'auto';
+              if (cs.n < 1) cs.n = 1;
+              centerChanged = true;
+            }
+          }
+          if (curStep.stage === 'S4' && !cs.scoringCompared) {
+            cs.scoringCompared = true;
+            centerChanged = true;
+          }
+          if (checkAndRecordBlockStreak(c)) {
+            cs.fadingActive = isFadingActive(c);
+          }
+        } else {
+          cs.stuckStreak = (cs.stuckStreak || 0) + 1;
+          if (cs.stuckStreak >= 2) {
+            cs.fallbackLevel = Math.min(3, (cs.fallbackLevel || 0) + 1);
+          }
+        }
         saveState();
       } else {
         STATE._homePick = i;
+        if (ch && !ch.ok) {
+          STATE._homeFallbackLevel = Math.min(3, (STATE._homeFallbackLevel || 0) + 1);
+        }
       }
-      side.querySelectorAll('[data-goidx]').forEach(function(b) { b.classList.remove('picked'); });
-      btn.classList.add('picked');
-      var rep = document.getElementById('tutorGuideReply');
-      var ch = guide.options[i];
-      rep.innerHTML = formatRich('【数学老师-高斯老师】' + ch.fb);
-      rep.className = 't-opt-reply show' + (ch.ok ? '' : ' warn');
+      if (centerChanged && typeof STATE.activeIdx === 'number' && DATA[STATE.activeIdx] === c) {
+        renderCardStage(document.getElementById('stageInner'), STATE.activeIdx);
+      }
+      renderTutorSide(c);
     };
   });
+
+  /* Self-Explain 2-choice pick handler */
+  side.querySelectorAll('[data-seidx]').forEach(function(btn) {
+    btn.onclick = function() {
+      var ci = Number(btn.getAttribute('data-seidx'));
+      if (cs) {
+        cs.sePicks[stageIdx] = ci;
+        saveState();
+      } else {
+        STATE._homeSePick = ci;
+      }
+      renderTutorSide(c);
+    };
+  });
+
+  /* Next Polya step / Restart */
+  var bNextStep = document.getElementById('btnPolyaNextStep');
+  if (bNextStep && cs) {
+    bNextStep.onclick = function() {
+      cs.stageIdx = Math.min(steps.length - 1, cs.stageIdx + 1);
+      cs.polyaStage = steps[cs.stageIdx].stage;
+      cs.stuckStreak = 0;
+      cs.softSyncMsg = '';
+      var unlockedNow = false;
+      if (cs.stageIdx >= 1 && !cs.gateUnlocked) {
+        cs.gateUnlocked = true;
+        cs.gateUnlockReason = 'auto';
+        if (cs.n < 1) cs.n = 1;
+        unlockedNow = true;
+      }
+      saveState();
+      if (unlockedNow && typeof STATE.activeIdx === 'number' && DATA[STATE.activeIdx] === c) {
+        renderCardStage(document.getElementById('stageInner'), STATE.activeIdx);
+      }
+      renderTutorSide(c);
+    };
+  }
+  var bRestart = document.getElementById('btnPolyaRestart');
+  if (bRestart && cs) {
+    bRestart.onclick = function() {
+      cs.stageIdx = 0;
+      cs.polyaStage = steps[0].stage;
+      cs.stuckStreak = 0;
+      cs.fallbackLevel = 0;
+      cs.stepPicks = {};
+      cs.sePicks = {};
+      cs.softSyncMsg = '';
+      saveState();
+      renderTutorSide(c);
+    };
+  }
+
+  /* Escalate stuck fallback L1 -> L2 -> L3 */
+  var bEsc = document.getElementById('btnEscalateFallback');
+  if (bEsc) {
+    bEsc.onclick = function() {
+      if (cs) {
+        cs.fallbackLevel = Math.min(3, (cs.fallbackLevel || 0) + 1);
+        saveState();
+      } else {
+        STATE._homeFallbackLevel = Math.min(3, (STATE._homeFallbackLevel || 0) + 1);
+      }
+      renderTutorSide(c);
+    };
+  }
 
   bindGaussChat(c);
 }
@@ -1295,25 +2525,43 @@ function bindGaussChat(c) {
   var scrollBox = document.getElementById('tutorScroll');
   var input = document.getElementById('aiInput');
   var btnSend = document.getElementById('btnSendAi');
-  var history = [];
+  var key = getChatKey(c);
+  if (!CHAT_LOGS[key]) CHAT_LOGS[key] = [];
 
-  async function send(preset) {
+  async function send(preset, isStuckChip) {
     var text = String(preset != null ? preset : input.value).trim();
     if (!text) return;
     if (preset == null) input.value = '';
+    CHAT_LOGS[key].push({ role: 'u', text: text });
     appendAiMsg(log, 'u', text);
     scrollBox.scrollTop = scrollBox.scrollHeight;
 
     if (!isOnlineMode()) {
-      appendAiMsg(log, 'a', buildOfflineGaussReply(c, text));
+      var offReply = buildOfflineGaussReply(c, text);
+      CHAT_LOGS[key].push({ role: 'a', text: offReply });
+      if (isStuckChip || /退半步|卡住|提示|拆解|不会/.test(text)) {
+        renderTutorSide(c);
+        var sc2 = document.getElementById('tutorScroll');
+        if (sc2) sc2.scrollTop = sc2.scrollHeight;
+        return;
+      }
+      appendAiMsg(log, 'a', offReply);
       scrollBox.scrollTop = scrollBox.scrollHeight;
       return;
     }
 
+    /* Online mode: if stuck chip clicked, also escalate fallbackLevel before calling model */
+    if (isStuckChip && c) {
+      var cs = getCardState(c);
+      cs.fallbackLevel = Math.min(3, (cs.fallbackLevel || 0) + 1);
+      saveState();
+    }
     var cfg = loadAiCfg();
     var sysPrompt = buildTutorPrompt(c);
-    history.push({ role: 'user', content: text });
-    var loadingEl = appendAiMsg(log, 'a', '高斯老师梳理逻辑链中...');
+    var hist = CHAT_LOGS[key].slice(-6).map(function(m) {
+      return { role: m.role === 'u' ? 'user' : 'assistant', content: m.text };
+    });
+    var loadingEl = appendAiMsg(log, 'a', '高斯老师正在梳理思路...');
     scrollBox.scrollTop = scrollBox.scrollHeight;
 
     try {
@@ -1326,16 +2574,18 @@ function bindGaussChat(c) {
         body: JSON.stringify({
           model: cfg.model,
           temperature: 0.4,
-          messages: [{ role: 'system', content: sysPrompt }].concat(history.slice(-6))
+          messages: [{ role: 'system', content: sysPrompt }].concat(hist)
         })
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var data = await resp.json();
       var reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '未返回内容';
-      history.push({ role: 'assistant', content: reply });
+      CHAT_LOGS[key].push({ role: 'a', text: reply });
       loadingEl.innerHTML = formatRich(reply);
     } catch (err) {
-      loadingEl.innerHTML = formatRich('【在线连接异常，已自动回退离线点拨】\n' + buildOfflineGaussReply(c, text));
+      var fbReply = '【在线连接异常，已自动回退离线点拨】\n' + buildOfflineGaussReply(c, text);
+      CHAT_LOGS[key].push({ role: 'a', text: fbReply });
+      loadingEl.innerHTML = formatRich(fbReply);
     }
     scrollBox.scrollTop = scrollBox.scrollHeight;
   }
@@ -1343,7 +2593,9 @@ function bindGaussChat(c) {
   btnSend.onclick = function() { send(); };
   input.onkeydown = function(e) { if (e.key === 'Enter') send(); };
   document.querySelectorAll('#tutorSide .ai-chip').forEach(function(ch) {
-    ch.onclick = function() { send(ch.getAttribute('data-ask')); };
+    ch.onclick = function() {
+      send(ch.getAttribute('data-ask'), ch.getAttribute('data-stuck-chip') === '1');
+    };
   });
 }
 
@@ -1354,7 +2606,7 @@ function getBlockOptionsHtml() {
     (c.block || []).forEach(function(b) { map[b] = (map[b] || 0) + 1; });
   });
   var names = Object.keys(map).sort(function(a, b) { return a.localeCompare(b, 'zh'); });
-  var h = '<option value="all">全部策略组块（' + names.length + ' 个）</option>';
+  var h = '<option value="all">全部解题方法（' + names.length + ' 种）</option>';
   names.forEach(function(n) {
     h += '<option value="' + esc(n) + '"' + (STATE.ovBlock === n ? ' selected' : '') + '>' + esc(n) + ' · ' + map[n] + '</option>';
   });
@@ -1398,7 +2650,7 @@ function renderOverview() {
       +   '<span class="st-dot ' + dotCls + '"></span>'
       + '</div>'
       + '<div class="ov-card-title">' + esc(c.title || c.id) + '</div>'
-      + '<div class="ov-card-kp">KP ' + esc(kp) + '</div>'
+      + '<div class="ov-card-kp">知识点 ' + esc(kp) + '</div>'
       + '<div class="ov-card-blks">' + (c.block || []).map(function(b) { return '<span class="ov-blk">' + esc(b) + '</span>'; }).join('') + '</div>'
       + '</div>';
   }).join('');
@@ -1407,18 +2659,18 @@ function renderOverview() {
     + '<div class="ov-bar">'
     +   '<div class="ov-row">' + modeBtns + '</div>'
     +   '<div class="ov-row">'
-    +     '<select class="flt-sel" id="blockflt" aria-label="按策略组块筛选">' + getBlockOptionsHtml() + '</select>'
+    +     '<select class="flt-sel" id="blockflt" aria-label="按解题方法筛选">' + getBlockOptionsHtml() + '</select>'
     +     '<select class="flt-sel" id="flt" aria-label="按掌握程度筛选">'
     +       '<option value="all"' + (STATE.ovRate === 'all' ? ' selected' : '') + '>全部掌握度</option>'
     +       '<option value="weak"' + (STATE.ovRate === 'weak' ? ' selected' : '') + '>待巩固（模糊/薄弱）</option>'
     +       '<option value="none"' + (STATE.ovRate === 'none' ? ' selected' : '') + '>未自评</option>'
     +       '<option value="good"' + (STATE.ovRate === 'good' ? ' selected' : '') + '>已稳掌握</option>'
     +     '</select>'
-    +     '<span style="font-size:12.5px;color:var(--muted);margin-left:auto;">共命中 ' + filtered.length + ' 张卡（点击任意卡进入三栏精读）</span>'
+    +     '<span style="font-size:12.5px;color:var(--muted);margin-left:auto;">共 ' + filtered.length + ' 题（点击任意题进入三栏精读）</span>'
     +   '</div>'
-    +   '<details class="ov-about"><summary>本页方法说明（教材知识点 KP → 策略组块 → 五种错题卡）</summary><div class="ov-about-body">' + PANEL + '<div style="margin-top:6px;font-size:12px;color:var(--muted);">' + SUB + '</div></div></details>'
+    +   '<details class="ov-about"><summary>使用说明</summary><div class="ov-about-body">' + PANEL + '<div style="margin-top:6px;font-size:12px;color:var(--muted);">' + SUB + '</div></div></details>'
     + '</div>'
-    + '<div class="ov-grid">' + (cardsHtml || '<div class="toc-empty">当前筛选条件下暂无卡片，换个问法或策略组块看看。</div>') + '</div>';
+    + '<div class="ov-grid">' + (cardsHtml || '<div class="toc-empty">当前筛选条件下暂无题目，换个分类或方法看看。</div>') + '</div>';
 
   box.querySelectorAll('[data-ovm]').forEach(function(b) {
     b.onclick = function() { STATE.ovMode = b.getAttribute('data-ovm'); renderOverview(); };
@@ -1443,7 +2695,11 @@ function openCard(idx) {
   STATE.activeIdx = idx;
   STATE.lastIdx = idx;
   STATE.openGroups[mode] = true;
-  getCardState(c).seen = true;
+  PRE_OPEN_MAP[c.id] = false;
+  KP_REL_OPEN_MAP[c.id] = false;
+  var cs = getCardState(c);
+  cs.seen = true;
+  cs.fadingActive = isFadingActive(c);
   saveState();
   renderStudy();
   var sm = document.getElementById('stageMain');
@@ -1484,10 +2740,16 @@ function resetProgress() {
   }
   if (!ok) return;
   STATE.cards = {};
+  STATE.blockStreak = {};
   STATE.lastIdx = null;
   STATE.activeIdx = null;
   STATE.onlyWeak = false;
   STATE._homePick = null;
+  STATE._homeSePick = null;
+  STATE._homeFallbackLevel = 0;
+  CHAT_LOGS = {};
+  PRE_OPEN_MAP = {};
+  KP_REL_OPEN_MAP = {};
   if (HAS_STORE) {
     try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
   }
@@ -1544,6 +2806,16 @@ document.addEventListener('keydown', function(e) {
 });
 
 loadState();
+if (typeof location !== 'undefined' && location.hash) {
+  var hm = location.hash.match(/^#card=(\d+)$/);
+  if (hm) {
+    var hIdx = Number(hm[1]);
+    if (hIdx >= 0 && hIdx < DATA.length) {
+      STATE.activeIdx = hIdx;
+      STATE.openGroups[DATA[hIdx].mode || 'solve'] = true;
+    }
+  }
+}
 renderStudy();
 </script>
 </body>
